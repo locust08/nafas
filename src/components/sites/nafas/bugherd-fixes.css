@@ -330,3 +330,6 @@ body .sustainability-page .sustainability-report>.media img{object-fit:cover!imp
 
 /* Bigger invisible tap area around the small home-map dots on touch screens */
 @media(pointer:coarse){body .home-map-marker:before{content:'';position:absolute;inset:-10px;border-radius:50%}}
+
+/* BugHerd #54 follow-up: the report year tab sits on the left, level with the report card */
+body .sustainability-page .report-years{justify-content:flex-start}
