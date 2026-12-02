@@ -13,3 +13,23 @@
 @media(max-width:767px){.career-stories-layout{grid-template-columns:1fr;gap:30px}.career-story-note{grid-column:1}.career-story-carousel{margin-inline:12px}.career-story-slide{grid-template-columns:1fr;gap:26px;padding:30px}.career-story-avatar{margin-bottom:16px}.career-stories-layout>h2{font-size:32px}.career-read-more{margin-top:24px}}
 @media(prefers-reduced-motion:reduce){.career-story-slide{animation:none}}
 .career-page .career-opening>.media{height:auto;aspect-ratio:4/3}.career-page .career-opening>.media img{object-fit:cover;object-position:center}.career-gallery-frame img{object-fit:cover;object-position:center}
+
+/* Side-to-side testimonial slider: all slides share one grid cell, so the stage is as tall as the tallest card */
+.career-story-stage{display:grid;overflow:hidden;border-radius:12px}
+body .career-story-stage .career-story-slide{grid-area:1/1;visibility:hidden;opacity:0;animation:none;transform:none}
+body .career-story-stage .career-story-slide.is-active{visibility:visible;opacity:1}
+body .career-story-stage .career-story-slide.is-leaving{visibility:visible;pointer-events:none}
+body .career-story-stage .enter-from-right{animation:career-slide-in-right .5s cubic-bezier(.22,.61,.36,1) both}
+body .career-story-stage .enter-from-left{animation:career-slide-in-left .5s cubic-bezier(.22,.61,.36,1) both}
+body .career-story-stage .leave-to-left{animation:career-slide-out-left .35s cubic-bezier(.22,.61,.36,1) both}
+body .career-story-stage .leave-to-right{animation:career-slide-out-right .35s cubic-bezier(.22,.61,.36,1) both}
+@keyframes career-slide-in-right{from{transform:translateX(18%);opacity:0}to{transform:none;opacity:1}}
+@keyframes career-slide-in-left{from{transform:translateX(-18%);opacity:0}to{transform:none;opacity:1}}
+@keyframes career-slide-out-left{from{transform:none;opacity:1}to{transform:translateX(-18%);opacity:0}}
+@keyframes career-slide-out-right{from{transform:none;opacity:1}to{transform:translateX(18%);opacity:0}}
+@media(prefers-reduced-motion:reduce){
+  @keyframes career-slide-in-right{from{opacity:0}to{opacity:1}}
+  @keyframes career-slide-in-left{from{opacity:0}to{opacity:1}}
+  @keyframes career-slide-out-left{from{opacity:1}to{opacity:0}}
+  @keyframes career-slide-out-right{from{opacity:1}to{opacity:0}}
+}

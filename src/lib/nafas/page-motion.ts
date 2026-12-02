@@ -105,7 +105,7 @@ export function registerPageMotion(root: HTMLElement, register: Register) {
   groups('.career-film,.career-marquee,.career-empty,.career-missing-inner', 'up');
   groups('.career-benefit', 'diagonal-left', 120);
   groups('.career-stories-layout>h2', 'up');
-  root.querySelectorAll<HTMLElement>('.testimonial-copy,.career-story-slide').forEach(slide => {
+  root.querySelectorAll<HTMLElement>('.testimonial-copy').forEach(slide => {
     const carousel = slide.closest<HTMLElement>('.testimonial-feature,.career-story-carousel');
     const changed = carousel?.dataset.motionCarouselSeen === 'true' && !slide.dataset.motionRegistered;
     unit(slide, changed ? 'up' : 'right', 0, changed ? 1000 : 1200);

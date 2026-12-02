@@ -288,7 +288,7 @@ body .home-map-marker:hover .home-map-label,body .home-map-marker:focus .home-ma
 body .home-map-marker:focus-visible{outline:2px solid #005a44;outline-offset:6px}
 
 /* BugHerd #51: department photos supplied by the client are pre-cropped, so drop the old per-card offsets */
-body .about-page .department-card:not(:nth-child(3)) .media img{top:0;height:100%;object-fit:cover;object-position:center 20%}
+body .about-page .department-card .media img{top:0;height:100%;object-fit:cover;object-position:center 20%}
 
 /* BugHerd #49: Figma places the photo at 160.81% height, -11.11% top (natural 3:2 ratio at 1920px). The inline fill styles from next/image
    were overriding it and squeezing the photo to the section height, which cut the heads off. */
@@ -333,3 +333,6 @@ body .sustainability-page .sustainability-report>.media img{object-fit:cover!imp
 
 /* BugHerd #54 follow-up: the report year tab sits on the left, level with the report card */
 body .sustainability-page .report-years{justify-content:flex-start}
+
+/* BugHerd #57: five perks, so centre the second row instead of leaving an empty cell */
+@media(min-width:901px){body .career-benefit-grid{grid-template-columns:repeat(6,minmax(0,1fr))}body .career-benefit-grid .career-benefit{grid-column:span 2}body .career-benefit-grid .career-benefit:nth-child(4){grid-column:2/span 2}body .career-benefit-grid .career-benefit:nth-child(5){grid-column:4/span 2}}

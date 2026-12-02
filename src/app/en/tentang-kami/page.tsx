@@ -38,7 +38,7 @@ const aboutLocations = [
 const departments = [
   { name: "Sales and Marketing Division", image: 'department-sales.jpg' },
   { name: "Logistics, Procurement and Warehousing Division", image: 'department-operations.jpg' },
-  { name: "Account and Finance Division", image: 'department-finance.png' },
+  { name: "Account and Finance Division", image: 'department-finance.jpg' },
   { name: "Agronomy Division", image: 'department-agronomy.jpg' },
   { name: "Management and Administration Division", image: 'department-management.jpg' },
 ];
@@ -120,7 +120,7 @@ export default function AboutPage() {
     </section>
 
     <section id="carta-organisasi" className="content-section leadership-section">
-      <div className="container"><SectionHeading label="Organisation Chart" center><span className="accent">Leadership</span> Driving Our Operations</SectionHeading><p className="center">NAFAS Bajakimia&apos;s leadership combines strategic, operational and agronomic expertise to achieve shared goals.</p><article className="ceo-panel"><Media src="/sites/nafas/figma/ceo.png" className="hero-background" alt="Zalifudin bin Md Arshad, Chief Executive Officer" /><div><h3>Chief Executive Officer</h3><p>Zalifudin bin Md Arshad</p></div></article></div>
+      <div className="container"><SectionHeading label="Organisation Chart" center><span className="accent">Leadership</span> Driving Our Operations</SectionHeading><p className="center">NAFAS Bajakimia&apos;s leadership combines strategic, operational and agronomic expertise to achieve shared goals.</p><article className="ceo-panel"><Media src="/sites/nafas/figma/ceo-portrait.png" className="hero-background" alt="Zalifudin bin Md Arshad, Chief Executive Officer" /><div><h3>Chief Executive Officer</h3><p>Zalifudin bin Md Arshad</p></div></article></div>
       <div className="wide-container department-grid">{departments.map(({ name, image }) => <article className="department-card" key={name}><Media src={`/sites/nafas/figma/${image}`} alt={`Team ${name}`} sizes="(max-width: 767px) 100vw, 20vw" /><h3>{name}</h3></article>)}</div>
     </section>
 
