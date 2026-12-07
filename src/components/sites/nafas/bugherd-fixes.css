@@ -336,3 +336,13 @@ body .sustainability-page .report-years{justify-content:flex-start}
 
 /* BugHerd #57: five perks, so centre the second row instead of leaving an empty cell */
 @media(min-width:901px){body .career-benefit-grid{grid-template-columns:repeat(6,minmax(0,1fr))}body .career-benefit-grid .career-benefit{grid-column:span 2}body .career-benefit-grid .career-benefit:nth-child(4){grid-column:2/span 2}body .career-benefit-grid .career-benefit:nth-child(5){grid-column:4/span 2}}
+
+/* BugHerd #58/#59/#66/#74: Kerjaya banner - no shadow, Tentang Kami body colour, photo shifted right, button never clipped */
+body main .career-page .career-banner{background:#fff}
+body main .career-page .career-banner .hero-copy,body main .career-page .career-banner .hero-copy p{text-shadow:none}
+body main .career-page .career-banner .hero-copy>div p{color:var(--muted)}
+@media(min-width:768px){body main .career-page .career-banner .hero-background img{transform:translateX(12%);mask-image:linear-gradient(90deg,transparent,#000 24%)}}
+@media(max-width:1099px){
+  body main .career-page .page-hero.career-banner{height:auto;min-height:600px;max-height:none}
+  body main .career-page .career-banner .hero-copy{height:auto;padding-bottom:64px}
+}
