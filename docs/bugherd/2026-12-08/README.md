@@ -27,3 +27,8 @@ down to stay clear of the text.
 
 Known limit: between 1024px and 1439px the Kerjaya photo is zoomed 10% to keep leaves off the text, and the person
 on the far right is cut off.
+
+## Footer corners (direct request)
+
+On `/kerjaya` and `/en/kerjaya` the footer overlaps the testimonial section by 30px, so that section's colour shows
+behind the rounded corners.

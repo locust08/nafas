@@ -366,3 +366,5 @@ body main .career-page .career-banner .hero-copy>div p{color:var(--muted)}
 @media(min-width:1600px){body main .career-page .career-banner .hero-background img{object-position:80% 50%}}
 /* Laptop widths: drop the foreground leaves below the Kerjaya text */
 @media(min-width:1024px) and (max-width:1439px){body main .career-page .career-banner .hero-background img{transform:scale(1.1);transform-origin:60% 0}}
+/* Kerjaya footer overlaps the testimonials by its corner radius, so their colour shows behind the rounded corners */
+main:has(.career-page)+.site-footer{position:relative;margin-top:-30px}
