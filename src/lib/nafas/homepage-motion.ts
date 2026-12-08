@@ -42,8 +42,4 @@ export function registerHomepageMotion(
   groups('.home-news-side', 'right');
   groups('.news-section .center>.button', 'up');
   groups('.cta', 'up');
-
-  const footer = document.querySelector<HTMLElement>('.site-footer');
-  if (footer) register(footer, [target(footer, 'up')]);
-
 }

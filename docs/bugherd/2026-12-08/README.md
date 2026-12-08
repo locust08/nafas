@@ -12,3 +12,18 @@
 
 Banner height and button visibility measured from 320px to 1512px wide, BM and EN. Pengedar banner checked at
 1280px and 1920px. No console errors; ESLint and TypeScript pass for the changed source files.
+
+## Second round
+
+| Task | Page | Change |
+|---|---|---|
+| #80, #81 | `/pengedar`, `/en/pengedar` | Original banner photo extended 550px to the left; the #75 shift and fade are removed |
+| #82 | all pages | Footer no longer fades in on scroll (this was the "background animation" that #77 meant) |
+| Direct request | `/kerjaya`, `/en/kerjaya` | Original banner photo extended 400px to the left; the shift and fade are removed |
+
+The extensions were outpainted with Nano Banana Pro on DBee, with the original pixels composited back over the
+result apart from a blend strip at the left edge. On the Kerjaya extension the foreground leaves were also moved
+down to stay clear of the text.
+
+Known limit: between 1024px and 1439px the Kerjaya photo is zoomed 10% to keep leaves off the text, and the person
+on the far right is cut off.

@@ -337,11 +337,9 @@ body .sustainability-page .report-years{justify-content:flex-start}
 /* BugHerd #57: five perks, so centre the second row instead of leaving an empty cell */
 @media(min-width:901px){body .career-benefit-grid{grid-template-columns:repeat(6,minmax(0,1fr))}body .career-benefit-grid .career-benefit{grid-column:span 2}body .career-benefit-grid .career-benefit:nth-child(4){grid-column:2/span 2}body .career-benefit-grid .career-benefit:nth-child(5){grid-column:4/span 2}}
 
-/* BugHerd #58/#59/#66/#74: Kerjaya banner - no shadow, Tentang Kami body colour, photo shifted right, button never clipped */
-body main .career-page .career-banner{background:#fff}
+/* BugHerd #58/#59/#66/#74: Kerjaya banner - no shadow, Tentang Kami body colour, button never clipped */
 body main .career-page .career-banner .hero-copy,body main .career-page .career-banner .hero-copy p{text-shadow:none}
 body main .career-page .career-banner .hero-copy>div p{color:var(--muted)}
-@media(min-width:768px){body main .career-page .career-banner .hero-background img{transform:translateX(12%);mask-image:linear-gradient(90deg,transparent,#000 24%)}}
 /* BugHerd #78: same banner height as other pages on tablet and mobile; tighter copy keeps the button visible (#66) */
 @media(max-width:1099px){
   body main .career-page .career-banner .hero-copy{padding-top:112px;padding-bottom:0}
@@ -362,6 +360,9 @@ body main .career-page .career-banner .hero-copy>div p{color:var(--muted)}
   body main .career-page .career-banner .hero-copy>div p{margin-bottom:8px}
 }
 
-/* BugHerd #75: Pengedar banner photo shifted right so the heading is clear of the warehouse */
-body main .distributor-page .distributor-banner{background:#fff}
-@media(min-width:768px){body main .distributor-page .distributor-banner .hero-background img{transform:translateX(13%);mask-image:linear-gradient(90deg,transparent,#000 24%)}}
+/* BugHerd #80/#81: Pengedar heading wraps early so it stays over the open sky of the new photo */
+@media(min-width:768px){body main .distributor-page .distributor-banner .hero-copy h1{max-width:11.5em}}
+/* Wide screens: keep the whole team in frame on the extended Kerjaya photo */
+@media(min-width:1600px){body main .career-page .career-banner .hero-background img{object-position:80% 50%}}
+/* Laptop widths: drop the foreground leaves below the Kerjaya text */
+@media(min-width:1024px) and (max-width:1439px){body main .career-page .career-banner .hero-background img{transform:scale(1.1);transform-origin:60% 0}}

@@ -132,8 +132,4 @@ export function registerPageMotion(root: HTMLElement, register: Register) {
     const followsHeading = element.matches('p:not(.eyebrow)') && !!element.parentElement?.querySelector(':scope>.section-heading,:scope>h1,:scope>h2');
     unit(element, 'up', followsHeading ? 150 : 0);
   });
-
-  const footer = document.querySelector<HTMLElement>('.site-footer');
-  if (footer) register(footer, [target(footer, 'up')]);
-
 }
