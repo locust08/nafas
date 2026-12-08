@@ -1,0 +1,28 @@
+---
+import Site from "@/layouts/Site.astro";
+import Image from 'next/image';
+import ButtonLink from "@/components/astro/ButtonLink.astro";
+import CallToAction from "@/components/astro/CallToAction.astro";
+import Media from "@/components/astro/Media.astro";
+import PageHero from "@/components/astro/PageHero.astro";
+import SectionHeading from "@/components/astro/SectionHeading.astro";
+import '@/components/sites/nafas/inner-pages.css';
+import { MonthlyPosters, ReportLibrary } from "@/components/sites/nafas/en/education-resources";
+import { getEducationContent } from "@/lib/cms";
+
+const title = 'Sustainability';
+const description = "NAFAS Bajakimia's commitment to sustainable agriculture, responsible operations and community education.";
+const content = await getEducationContent("en", Astro);
+const approaches = [{title:"Controlled Operations",text:"We follow clearly controlled operating processes to ensure efficiency, safety and compliance.",icon:'approach-operations'},{title:"Sustainable Supply Chain",text:"Diversified sourcing and nationwide logistics support responsible fertilizer supply.",icon:'approach-supply'},{title:"Standards Compliance",text:"Internal inspections and quality controls ensure products meet industry requirements.",icon:'approach-standards'}];
+---
+
+<Site title={title} description={description}>
+<div class="nafas-inner sustainability-page figma-page">
+    <PageHero title="Our Commitment to Sustainable Agriculture" image="/sites/nafas/figma/sustainability-hero.png"><Fragment slot="action"><ButtonLink href="#laporan">Download Sustainability Report 2025</ButtonLink></Fragment><p>NAFAS Bajakimia Sdn. Bhd. is committed to supporting agricultural sustainability through responsible operations, structured supply chain management and compliance with industry standards. Our approach emphasises supply continuity, resource efficiency and long-term support for national food security.</p></PageHero>
+    <blockquote class="quote container sustainability-quote">“ <small>We</small> <strong>believe sustainability is achieved</strong> <small>through</small> <strong>strong governance,</strong> resource efficiency <small>and</small> <strong>continued commitment</strong> <small>to</small> <strong>industry standards.</strong> ”<cite>— NAFAS Bajakimia Sdn. Bhd.</cite></blockquote>
+    <section class="sustainability-approach container"><div class="approach-copy"><SectionHeading label="Our Approach"><span class="accent">How</span> We Integrate Sustainability</SectionHeading><p>NAFAS Bajakimia&apos;s sustainability approach focuses on structured operations and resource efficiency.</p><div class="approach-list">{approaches.map(({title,text,icon}) => <article><span class="approach-icon"><Image src={`/sites/nafas/figma/${icon}.svg`} alt="" width={icon === 'approach-standards' ? 36 : icon === 'approach-operations' ? 44.838 : 44} height={44} /></span><div><h3>{title}</h3><p>{text}</p></div></article>)}</div></div><div class="sustainability-farmer"><Media src="/sites/nafas/figma/sustainability-ghost.png" class="sustainability-ghost reveal" /><Media src="/sites/nafas/figma/sustainability-farmer.png" alt="Farmer inspecting crops" class="sustainability-front reveal" /></div></section>
+    <section id="poster-bulanan" class="educational-section content-section"><div class="container"><SectionHeading label="Education & Community" center>Monthly Posters</SectionHeading><p class="center">Through our regular publications, NAFAS Bajakimia shares knowledge that inspires environmental awareness in the community.</p><MonthlyPosters client:visible items={content.posters} /></div></section>
+    <section id="laporan" class="educational-section content-section"><div class="container"><SectionHeading label="Education & Community" center>Sustainability Reports</SectionHeading><p class="center">Learn more about our sustainability efforts and their impact on the environment and community.</p><ReportLibrary client:visible items={content.reports} /></div></section>
+    <CallToAction />
+  </div>
+</Site>

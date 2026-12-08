@@ -1,0 +1,3957 @@
+{
+	"$schema": "https://emdashcms.com/seed.schema.json",
+	"version": "1",
+	"defaultLocale": "ms",
+	"meta": {
+		"name": "NAFAS Bajakimia",
+		"description": "NAFAS Bajakimia Sdn Bhd corporate site",
+		"author": "NAFAS Bajakimia Sdn Bhd"
+	},
+	"settings": {
+		"title": "NAFAS Bajakimia Sdn Bhd",
+		"tagline": "Daripada Peladang untuk Peladang",
+		"timezone": "Asia/Kuala_Lumpur"
+	},
+	"collections": [
+		{
+			"slug": "product_categories",
+			"label": "Product Categories",
+			"labelSingular": "Product Category",
+			"icon": "folder",
+			"sortOrder": 2,
+			"supports": [
+				"drafts",
+				"revisions",
+				"seo"
+			],
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Name",
+					"type": "string",
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "sort_order",
+					"label": "Sort order",
+					"type": "integer",
+					"translatable": false
+				},
+				{
+					"slug": "intro",
+					"label": "Hero introduction",
+					"type": "text",
+					"searchable": true
+				}
+			]
+		},
+		{
+			"slug": "products",
+			"label": "Products",
+			"labelSingular": "Product",
+			"icon": "package",
+			"sortOrder": 1,
+			"supports": [
+				"drafts",
+				"revisions",
+				"search",
+				"seo"
+			],
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Name",
+					"type": "string",
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "category",
+					"label": "Category",
+					"type": "select",
+					"required": true,
+					"translatable": false,
+					"validation": {
+						"options": [
+							"baja-tunggal",
+							"baja-gred-tinggi",
+							"baja-sebatian",
+							"baja-sebatian-kompak",
+							"baja-foliar",
+							"baja-organik",
+							"baja-campuran"
+						]
+					}
+				},
+				{
+					"slug": "sort_order",
+					"label": "Sort order",
+					"type": "integer",
+					"translatable": false
+				},
+				{
+					"slug": "specs",
+					"label": "Specifications",
+					"type": "repeater",
+					"validation": {
+						"subFields": [
+							{
+								"slug": "label",
+								"label": "Label",
+								"type": "string",
+								"required": true
+							},
+							{
+								"slug": "value",
+								"label": "Value",
+								"type": "string",
+								"required": true
+							}
+						]
+					}
+				},
+				{
+					"slug": "description",
+					"label": "Description",
+					"type": "text",
+					"searchable": true
+				},
+				{
+					"slug": "note",
+					"label": "Note",
+					"type": "text"
+				},
+				{
+					"slug": "image",
+					"label": "Front image",
+					"type": "image",
+					"translatable": false
+				},
+				{
+					"slug": "back_image",
+					"label": "Back image",
+					"type": "image",
+					"translatable": false
+				},
+				{
+					"slug": "brochure",
+					"label": "Brochure (PDF)",
+					"type": "file"
+				}
+			]
+		},
+		{
+			"slug": "news",
+			"label": "News & Media",
+			"labelSingular": "Article",
+			"icon": "newspaper",
+			"sortOrder": 3,
+			"supports": [
+				"drafts",
+				"revisions",
+				"search",
+				"seo",
+				"scheduling"
+			],
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Title",
+					"type": "string",
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "category",
+					"label": "Category label",
+					"type": "string"
+				},
+				{
+					"slug": "excerpt",
+					"label": "Excerpt",
+					"type": "text",
+					"searchable": true
+				},
+				{
+					"slug": "featured_image",
+					"label": "Featured image",
+					"type": "image",
+					"translatable": false
+				},
+				{
+					"slug": "content",
+					"label": "Content",
+					"type": "portableText",
+					"searchable": true
+				}
+			]
+		},
+		{
+			"slug": "distributors",
+			"label": "Distributors",
+			"labelSingular": "Distributor",
+			"icon": "map-pin",
+			"sortOrder": 4,
+			"routable": false,
+			"supports": [
+				"drafts",
+				"revisions",
+				"search"
+			],
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Company name",
+					"type": "string",
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "state",
+					"label": "State",
+					"type": "select",
+					"required": true,
+					"validation": {
+						"options": [
+							"kedah",
+							"perak",
+							"selangor",
+							"melaka",
+							"pahang",
+							"labuan",
+							"sarawak",
+							"sabah"
+						]
+					}
+				},
+				{
+					"slug": "sort_order",
+					"label": "Sort order",
+					"type": "integer"
+				},
+				{
+					"slug": "address",
+					"label": "Address",
+					"type": "text",
+					"required": true
+				},
+				{
+					"slug": "postcode",
+					"label": "Postcode",
+					"type": "string"
+				},
+				{
+					"slug": "phones",
+					"label": "Phone numbers",
+					"type": "repeater",
+					"validation": {
+						"subFields": [
+							{
+								"slug": "number",
+								"label": "Number",
+								"type": "string",
+								"required": true
+							}
+						]
+					}
+				},
+				{
+					"slug": "email",
+					"label": "Email",
+					"type": "string"
+				},
+				{
+					"slug": "registrar",
+					"label": "Registrar",
+					"type": "string"
+				},
+				{
+					"slug": "reg_no",
+					"label": "Registration no.",
+					"type": "string"
+				},
+				{
+					"slug": "map_url",
+					"label": "Google Maps link",
+					"type": "url"
+				}
+			]
+		},
+		{
+			"slug": "posters",
+			"label": "Monthly Posters",
+			"labelSingular": "Poster",
+			"icon": "image",
+			"sortOrder": 5,
+			"routable": false,
+			"supports": [
+				"drafts",
+				"revisions"
+			],
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Title",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "year",
+					"label": "Year",
+					"type": "integer",
+					"required": true,
+					"translatable": false
+				},
+				{
+					"slug": "month",
+					"label": "Month (1-12)",
+					"type": "integer",
+					"required": true,
+					"translatable": false
+				},
+				{
+					"slug": "description",
+					"label": "Description",
+					"type": "text"
+				},
+				{
+					"slug": "image",
+					"label": "Poster image",
+					"type": "image",
+					"translatable": false
+				},
+				{
+					"slug": "image_path",
+					"label": "Poster image path (legacy)",
+					"type": "string",
+					"translatable": false
+				},
+				{
+					"slug": "sample",
+					"label": "Sample content",
+					"type": "boolean",
+					"translatable": false
+				}
+			]
+		},
+		{
+			"slug": "reports",
+			"label": "Sustainability Reports",
+			"labelSingular": "Report",
+			"icon": "file-text",
+			"sortOrder": 6,
+			"routable": false,
+			"supports": [
+				"drafts",
+				"revisions"
+			],
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Title",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "year",
+					"label": "Year",
+					"type": "integer",
+					"required": true,
+					"translatable": false
+				},
+				{
+					"slug": "description",
+					"label": "Description",
+					"type": "text"
+				},
+				{
+					"slug": "cover",
+					"label": "Cover image",
+					"type": "image"
+				},
+				{
+					"slug": "cover_path",
+					"label": "Cover image path (legacy)",
+					"type": "string"
+				},
+				{
+					"slug": "pdf",
+					"label": "Report PDF",
+					"type": "file"
+				},
+				{
+					"slug": "pdf_path",
+					"label": "Report PDF path (legacy)",
+					"type": "string"
+				}
+			]
+		},
+		{
+			"slug": "testimonials",
+			"label": "Testimonials",
+			"labelSingular": "Testimonial",
+			"icon": "quote",
+			"sortOrder": 7,
+			"routable": false,
+			"supports": [
+				"drafts",
+				"revisions"
+			],
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Heading",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "quote",
+					"label": "Quote",
+					"type": "text",
+					"required": true
+				},
+				{
+					"slug": "attribution",
+					"label": "Name",
+					"type": "string"
+				},
+				{
+					"slug": "role",
+					"label": "Role",
+					"type": "string"
+				},
+				{
+					"slug": "location",
+					"label": "Location",
+					"type": "string"
+				},
+				{
+					"slug": "sort_order",
+					"label": "Sort order",
+					"type": "integer",
+					"translatable": false
+				},
+				{
+					"slug": "sample",
+					"label": "Sample (not yet verified)",
+					"type": "boolean",
+					"translatable": false
+				}
+			]
+		}
+	],
+	"content": {
+		"product_categories": [
+			{
+				"id": "cat-baja-tunggal:ms",
+				"slug": "baja-tunggal",
+				"status": "published",
+				"locale": "ms",
+				"data": {
+					"title": "Baja Tunggal",
+					"sort_order": 1
+				}
+			},
+			{
+				"id": "cat-baja-tunggal:en",
+				"slug": "baja-tunggal",
+				"status": "published",
+				"locale": "en",
+				"translationOf": "cat-baja-tunggal:ms",
+				"data": {
+					"title": "Straight Fertilizers",
+					"sort_order": 1
+				}
+			},
+			{
+				"id": "cat-baja-gred-tinggi:ms",
+				"slug": "baja-gred-tinggi",
+				"status": "published",
+				"locale": "ms",
+				"data": {
+					"title": "Baja Gred Tinggi",
+					"sort_order": 2
+				}
+			},
+			{
+				"id": "cat-baja-gred-tinggi:en",
+				"slug": "baja-gred-tinggi",
+				"status": "published",
+				"locale": "en",
+				"translationOf": "cat-baja-gred-tinggi:ms",
+				"data": {
+					"title": "High Grade Fertilizers",
+					"sort_order": 2
+				}
+			},
+			{
+				"id": "cat-baja-sebatian:ms",
+				"slug": "baja-sebatian",
+				"status": "published",
+				"locale": "ms",
+				"data": {
+					"title": "Baja Sebatian",
+					"sort_order": 3
+				}
+			},
+			{
+				"id": "cat-baja-sebatian:en",
+				"slug": "baja-sebatian",
+				"status": "published",
+				"locale": "en",
+				"translationOf": "cat-baja-sebatian:ms",
+				"data": {
+					"title": "Compound Fertilizers",
+					"sort_order": 3
+				}
+			},
+			{
+				"id": "cat-baja-sebatian-kompak:ms",
+				"slug": "baja-sebatian-kompak",
+				"status": "published",
+				"locale": "ms",
+				"data": {
+					"title": "Baja Sebatian Kompak",
+					"sort_order": 4
+				}
+			},
+			{
+				"id": "cat-baja-sebatian-kompak:en",
+				"slug": "baja-sebatian-kompak",
+				"status": "published",
+				"locale": "en",
+				"translationOf": "cat-baja-sebatian-kompak:ms",
+				"data": {
+					"title": "Compacted Compound Fertilizers",
+					"sort_order": 4
+				}
+			},
+			{
+				"id": "cat-baja-foliar:ms",
+				"slug": "baja-foliar",
+				"status": "published",
+				"locale": "ms",
+				"data": {
+					"title": "Baja Foliar",
+					"sort_order": 5
+				}
+			},
+			{
+				"id": "cat-baja-foliar:en",
+				"slug": "baja-foliar",
+				"status": "published",
+				"locale": "en",
+				"translationOf": "cat-baja-foliar:ms",
+				"data": {
+					"title": "Foliar Fertilizers",
+					"sort_order": 5
+				}
+			},
+			{
+				"id": "cat-baja-organik:ms",
+				"slug": "baja-organik",
+				"status": "published",
+				"locale": "ms",
+				"data": {
+					"title": "Baja Organik",
+					"sort_order": 6
+				}
+			},
+			{
+				"id": "cat-baja-organik:en",
+				"slug": "baja-organik",
+				"status": "published",
+				"locale": "en",
+				"translationOf": "cat-baja-organik:ms",
+				"data": {
+					"title": "Organic Fertilizers",
+					"sort_order": 6
+				}
+			},
+			{
+				"id": "cat-baja-campuran:ms",
+				"slug": "baja-campuran",
+				"status": "published",
+				"locale": "ms",
+				"data": {
+					"title": "Baja Campuran",
+					"sort_order": 7
+				}
+			},
+			{
+				"id": "cat-baja-campuran:en",
+				"slug": "baja-campuran",
+				"status": "published",
+				"locale": "en",
+				"translationOf": "cat-baja-campuran:ms",
+				"data": {
+					"title": "Blended Fertilizers",
+					"sort_order": 7
+				}
+			}
+		],
+		"products": [
+			{
+				"id": "product-urea-prill-up:ms",
+				"slug": "urea-prill-up",
+				"status": "published",
+				"locale": "ms",
+				"data": {
+					"title": "Urea Prill (UP)",
+					"category": "baja-tunggal",
+					"sort_order": 1,
+					"specs": [
+						{
+							"label": "Kandungan Nutrien",
+							"value": "46% min (+ / - 0.5%)"
+						},
+						{
+							"label": "Kelembapan",
+							"value": "0.5% max"
+						},
+						{
+							"label": "Saiz",
+							"value": "0.85 - 2.80mm (90% min)"
+						},
+						{
+							"label": "Bentuk",
+							"value": "Prilled, free-flowing"
+						},
+						{
+							"label": "Negara Asal",
+							"value": "China / Indonesia"
+						}
+					],
+					"description": "Urea Prill (UP) ialah baja nitrogen berkepekatan tinggi yang digunakan secara meluas untuk menyokong pertumbuhan vegetatif tanaman. Ia sesuai untuk pelbagai jenis tanaman dan sistem pertanian di Malaysia."
+				}
+			},
+			{
+				"id": "product-urea-prill-up:en",
+				"slug": "urea-prill-up",
+				"status": "published",
+				"locale": "en",
+				"translationOf": "product-urea-prill-up:ms",
+				"data": {
+					"title": "Urea Prill (UP)",
+					"category": "baja-tunggal",
+					"sort_order": 1,
+					"specs": [
+						{
+							"label": "Nutrient Content",
+							"value": "46% min (+ / - 0.5%)"
+						},
+						{
+							"label": "Moisture",
+							"value": "0.5% max"
+						},
+						{
+							"label": "Size",
+							"value": "0.85 - 2.80mm (90% min)"
+						},
+						{
+							"label": "Form",
+							"value": "Prilled, free-flowing"
+						},
+						{
+							"label": "Country of Origin",
+							"value": "China / Indonesia"
+						}
+					],
+					"description": "Urea Prill (UP) is a concentrated nitrogen fertilizer widely used to support vegetative crop growth. It is suitable for various crops and agricultural systems in Malaysia."
+				}
+			},
+			{
+				"id": "product-urea-granular-ug:ms",
+				"slug": "urea-granular-ug",
+				"status": "published",
+				"locale": "ms",
+				"data": {
+					"title": "Urea Granular (UG)",
+					"category": "baja-tunggal",
+					"sort_order": 2,
+					"specs": [
+						{
+							"label": "Kandungan Nutrien",
+							"value": "46% min (+ / - 0.5%)"
+						},
+						{
+							"label": "Kelembapan",
+							"value": "0.5% max"
+						},
+						{
+							"label": "Saiz",
+							"value": "2 - 4 mm (90% min)"
+						},
+						{
+							"label": "Bentuk",
+							"value": "Granular, free-flowing"
+						},
+						{
+							"label": "Negara Asal",
+							"value": "Malaysia"
+						}
+					]
+				}
+			},
+			{
+				"id": "product-urea-granular-ug:en",
+				"slug": "urea-granular-ug",
+				"status": "published",
+				"locale": "en",
+				"translationOf": "product-urea-granular-ug:ms",
+				"data": {
+					"title": "Urea Granular (UG)",
+					"category": "baja-tunggal",
+					"sort_order": 2,
+					"specs": [
+						{
+							"label": "Nutrient Content",
+							"value": "46% min (+ / - 0.5%)"
+						},
+						{
+							"label": "Moisture",
+							"value": "0.5% max"
+						},
+						{
+							"label": "Size",
+							"value": "2 - 4 mm (90% min)"
+						},
+						{
+							"label": "Form",
+							"value": "Granular, free-flowing"
+						},
+						{
+							"label": "Country of Origin",
+							"value": "Malaysia"
+						}
+					]
+				}
+			},
+			{
+				"id": "product-muriate-of-potash-mop:ms",
+				"slug": "muriate-of-potash-mop",
+				"status": "published",
+				"locale": "ms",
+				"data": {
+					"title": "Muriate of Potash (MOP)",
+					"category": "baja-tunggal",
+					"sort_order": 3,
+					"specs": [
+						{
+							"label": "Kandungan Nutrien",
+							"value": "60% min (+ / - 0.5%)"
+						},
+						{
+							"label": "Kelembapan",
+							"value": "0.5% max"
+						},
+						{
+							"label": "Saiz",
+							"value": ">1% g/cm3"
+						},
+						{
+							"label": "Bentuk",
+							"value": "Red/Pink Crystal or Granular"
+						},
+						{
+							"label": "Negara Asal",
+							"value": "Russia / Canada"
+						}
+					]
+				}
+			},
+			{
+				"id": "product-muriate-of-potash-mop:en",
+				"slug": "muriate-of-potash-mop",
+				"status": "published",
+				"locale": "en",
+				"translationOf": "product-muriate-of-potash-mop:ms",
+				"data": {
+					"title": "Muriate of Potash (MOP)",
+					"category": "baja-tunggal",
+					"sort_order": 3,
+					"specs": [
+						{
+							"label": "Nutrient Content",
+							"value": "60% min (+ / - 0.5%)"
+						},
+						{
+							"label": "Moisture",
+							"value": "0.5% max"
+						},
+						{
+							"label": "Size",
+							"value": ">1% g/cm3"
+						},
+						{
+							"label": "Form",
+							"value": "Red/Pink Crystal or Granular"
+						},
+						{
+							"label": "Country of Origin",
+							"value": "Russia / Canada"
+						}
+					]
+				}
+			},
+			{
+				"id": "product-phosphate-rock:ms",
+				"slug": "phosphate-rock",
+				"status": "published",
+				"locale": "ms",
+				"data": {
+					"title": "Phosphate Rock (CIRP / ERP)",
+					"category": "baja-tunggal",
+					"sort_order": 4,
+					"specs": [
+						{
+							"label": "Kandungan Nutrien",
+							"value": "28 - 30% max (+ / - 0.5%)"
+						},
+						{
+							"label": "Kelembapan",
+							"value": "0.5 – 1.5% max"
+						},
+						{
+							"label": "Saiz",
+							"value": "Fine, Powder (MESH 100-500)"
+						},
+						{
+							"label": "Bentuk",
+							"value": "Brown"
+						},
+						{
+							"label": "Negara Asal",
+							"value": "Egypt / Australia"
+						}
+					]
+				}
+			},
+			{
+				"id": "product-phosphate-rock:en",
+				"slug": "phosphate-rock",
+				"status": "published",
+				"locale": "en",
+				"translationOf": "product-phosphate-rock:ms",
+				"data": {
+					"title": "Phosphate Rock (CIRP / ERP)",
+					"category": "baja-tunggal",
+					"sort_order": 4,
+					"specs": [
+						{
+							"label": "Nutrient Content",
+							"value": "28 - 30% max (+ / - 0.5%)"
+						},
+						{
+							"label": "Moisture",
+							"value": "0.5 – 1.5% max"
+						},
+						{
+							"label": "Size",
+							"value": "Fine, Powder (MESH 100-500)"
+						},
+						{
+							"label": "Form",
+							"value": "Brown"
+						},
+						{
+							"label": "Country of Origin",
+							"value": "Egypt / Australia"
+						}
+					]
+				}
+			},
+			{
+				"id": "product-ammonium-sulphate-as:ms",
+				"slug": "ammonium-sulphate-as",
+				"status": "published",
+				"locale": "ms",
+				"data": {
+					"title": "Ammonium Sulphate (AS)",
+					"category": "baja-tunggal",
+					"sort_order": 5,
+					"specs": [
+						{
+							"label": "Kandungan Nutrien",
+							"value": "N : 21% / S : 24% (+ / - 0.5%)"
+						},
+						{
+							"label": "Kelembapan",
+							"value": "1.0% max"
+						},
+						{
+							"label": "Saiz",
+							"value": ">1% g/cm3"
+						},
+						{
+							"label": "Bentuk",
+							"value": "Crystalline, white"
+						},
+						{
+							"label": "Negara Asal",
+							"value": "China"
+						}
+					]
+				}
+			},
+			{
+				"id": "product-ammonium-sulphate-as:en",
+				"slug": "ammonium-sulphate-as",
+				"status": "published",
+				"locale": "en",
+				"translationOf": "product-ammonium-sulphate-as:ms",
+				"data": {
+					"title": "Ammonium Sulphate (AS)",
+					"category": "baja-tunggal",
+					"sort_order": 5,
+					"specs": [
+						{
+							"label": "Nutrient Content",
+							"value": "N : 21% / S : 24% (+ / - 0.5%)"
+						},
+						{
+							"label": "Moisture",
+							"value": "1.0% max"
+						},
+						{
+							"label": "Size",
+							"value": ">1% g/cm3"
+						},
+						{
+							"label": "Form",
+							"value": "Crystalline, white"
+						},
+						{
+							"label": "Country of Origin",
+							"value": "China"
+						}
+					]
+				}
+			},
+			{
+				"id": "product-ammonium-chloride-ac:ms",
+				"slug": "ammonium-chloride-ac",
+				"status": "published",
+				"locale": "ms",
+				"data": {
+					"title": "Ammonium Chloride (AC)",
+					"category": "baja-tunggal",
+					"sort_order": 6,
+					"specs": [
+						{
+							"label": "Kandungan Nutrien",
+							"value": "25 – 26% max (+ / - 0.5%)"
+						},
+						{
+							"label": "Kelembapan",
+							"value": "1.0% max"
+						},
+						{
+							"label": "Saiz",
+							"value": "<1% g/cm3"
+						},
+						{
+							"label": "Bentuk",
+							"value": "Crystalline / powder"
+						},
+						{
+							"label": "Negara Asal",
+							"value": "China"
+						}
+					]
+				}
+			},
+			{
+				"id": "product-ammonium-chloride-ac:en",
+				"slug": "ammonium-chloride-ac",
+				"status": "published",
+				"locale": "en",
+				"translationOf": "product-ammonium-chloride-ac:ms",
+				"data": {
+					"title": "Ammonium Chloride (AC)",
+					"category": "baja-tunggal",
+					"sort_order": 6,
+					"specs": [
+						{
+							"label": "Nutrient Content",
+							"value": "25 – 26% max (+ / - 0.5%)"
+						},
+						{
+							"label": "Moisture",
+							"value": "1.0% max"
+						},
+						{
+							"label": "Size",
+							"value": "<1% g/cm3"
+						},
+						{
+							"label": "Form",
+							"value": "Crystalline / powder"
+						},
+						{
+							"label": "Country of Origin",
+							"value": "China"
+						}
+					]
+				}
+			},
+			{
+				"id": "product-borate:ms",
+				"slug": "borate",
+				"status": "published",
+				"locale": "ms",
+				"data": {
+					"title": "Borate (B)",
+					"category": "baja-tunggal",
+					"sort_order": 7,
+					"specs": [
+						{
+							"label": "Kandungan Nutrien",
+							"value": "10 – 15% max (+ / - 0.5%)"
+						},
+						{
+							"label": "Kelembapan",
+							"value": "1.0% max"
+						},
+						{
+							"label": "Saiz",
+							"value": "<1% g/cm3"
+						},
+						{
+							"label": "Bentuk",
+							"value": "Powder / crystalline"
+						},
+						{
+							"label": "Negara Asal",
+							"value": "China"
+						}
+					]
+				}
+			},
+			{
+				"id": "product-borate:en",
+				"slug": "borate",
+				"status": "published",
+				"locale": "en",
+				"translationOf": "product-borate:ms",
+				"data": {
+					"title": "Borate (B)",
+					"category": "baja-tunggal",
+					"sort_order": 7,
+					"specs": [
+						{
+							"label": "Nutrient Content",
+							"value": "10 – 15% max (+ / - 0.5%)"
+						},
+						{
+							"label": "Moisture",
+							"value": "1.0% max"
+						},
+						{
+							"label": "Size",
+							"value": "<1% g/cm3"
+						},
+						{
+							"label": "Form",
+							"value": "Powder / crystalline"
+						},
+						{
+							"label": "Country of Origin",
+							"value": "China"
+						}
+					]
+				}
+			},
+			{
+				"id": "product-zeolite:ms",
+				"slug": "zeolite",
+				"status": "published",
+				"locale": "ms",
+				"data": {
+					"title": "Zeolite (Zeo)",
+					"category": "baja-tunggal",
+					"sort_order": 8,
+					"specs": [
+						{
+							"label": "Kandungan Nutrien",
+							"value": "Cation Exchange Mineral"
+						},
+						{
+							"label": "Kelembapan",
+							"value": "5.0% max"
+						},
+						{
+							"label": "Saiz",
+							"value": "<1.1% g/cm3"
+						},
+						{
+							"label": "Bentuk",
+							"value": "Powder / granular"
+						},
+						{
+							"label": "Negara Asal",
+							"value": "China / Indonesia"
+						}
+					]
+				}
+			},
+			{
+				"id": "product-zeolite:en",
+				"slug": "zeolite",
+				"status": "published",
+				"locale": "en",
+				"translationOf": "product-zeolite:ms",
+				"data": {
+					"title": "Zeolite (Zeo)",
+					"category": "baja-tunggal",
+					"sort_order": 8,
+					"specs": [
+						{
+							"label": "Nutrient Content",
+							"value": "Cation Exchange Mineral"
+						},
+						{
+							"label": "Moisture",
+							"value": "5.0% max"
+						},
+						{
+							"label": "Size",
+							"value": "<1.1% g/cm3"
+						},
+						{
+							"label": "Form",
+							"value": "Powder / granular"
+						},
+						{
+							"label": "Country of Origin",
+							"value": "China / Indonesia"
+						}
+					]
+				}
+			},
+			{
+				"id": "product-ground-magnesium-limestone-gml:ms",
+				"slug": "ground-magnesium-limestone-gml",
+				"status": "published",
+				"locale": "ms",
+				"data": {
+					"title": "Ground Magnesium Limestone (GML)",
+					"category": "baja-tunggal",
+					"sort_order": 9,
+					"specs": [
+						{
+							"label": "Kandungan Nutrien",
+							"value": "CaCO₃ : >80%, MgCO₃ : 8 – 12% (+ / - 0.5%)"
+						},
+						{
+							"label": "Kelembapan",
+							"value": "1.0% max"
+						},
+						{
+							"label": "Saiz",
+							"value": "<1.3% g/cm3"
+						},
+						{
+							"label": "Bentuk",
+							"value": "Fine powder"
+						},
+						{
+							"label": "Negara Asal",
+							"value": "Malaysia"
+						}
+					]
+				}
+			},
+			{
+				"id": "product-ground-magnesium-limestone-gml:en",
+				"slug": "ground-magnesium-limestone-gml",
+				"status": "published",
+				"locale": "en",
+				"translationOf": "product-ground-magnesium-limestone-gml:ms",
+				"data": {
+					"title": "Ground Magnesium Limestone (GML)",
+					"category": "baja-tunggal",
+					"sort_order": 9,
+					"specs": [
+						{
+							"label": "Nutrient Content",
+							"value": "CaCO₃ : >80%, MgCO₃ : 8 – 12% (+ / - 0.5%)"
+						},
+						{
+							"label": "Moisture",
+							"value": "1.0% max"
+						},
+						{
+							"label": "Size",
+							"value": "<1.3% g/cm3"
+						},
+						{
+							"label": "Form",
+							"value": "Fine powder"
+						},
+						{
+							"label": "Country of Origin",
+							"value": "Malaysia"
+						}
+					]
+				}
+			},
+			{
+				"id": "product-dolomite:ms",
+				"slug": "dolomite",
+				"status": "published",
+				"locale": "ms",
+				"data": {
+					"title": "Calcium Magnesium Carbonate (Dolomite)",
+					"category": "baja-tunggal",
+					"sort_order": 10,
+					"specs": [
+						{
+							"label": "Kandungan Nutrien",
+							"value": "CaCO₃ : 56%, MgCO₃ : 44% (+ / - 0.5%)"
+						},
+						{
+							"label": "Kelembapan",
+							"value": "0.3% max"
+						},
+						{
+							"label": "Saiz",
+							"value": "<1.3% g/cm3"
+						},
+						{
+							"label": "Bentuk",
+							"value": "Fine powder"
+						},
+						{
+							"label": "Negara Asal",
+							"value": "Malaysia"
+						}
+					]
+				}
+			},
+			{
+				"id": "product-dolomite:en",
+				"slug": "dolomite",
+				"status": "published",
+				"locale": "en",
+				"translationOf": "product-dolomite:ms",
+				"data": {
+					"title": "Calcium Magnesium Carbonate (Dolomite)",
+					"category": "baja-tunggal",
+					"sort_order": 10,
+					"specs": [
+						{
+							"label": "Nutrient Content",
+							"value": "CaCO₃ : 56%, MgCO₃ : 44% (+ / - 0.5%)"
+						},
+						{
+							"label": "Moisture",
+							"value": "0.3% max"
+						},
+						{
+							"label": "Size",
+							"value": "<1.3% g/cm3"
+						},
+						{
+							"label": "Form",
+							"value": "Fine powder"
+						},
+						{
+							"label": "Country of Origin",
+							"value": "Malaysia"
+						}
+					]
+				}
+			},
+			{
+				"id": "product-kieserite:ms",
+				"slug": "kieserite",
+				"status": "published",
+				"locale": "ms",
+				"data": {
+					"title": "Kieserite (Kies)",
+					"category": "baja-tunggal",
+					"sort_order": 11,
+					"specs": [
+						{
+							"label": "Kandungan Nutrien",
+							"value": "MgO : 25–27%, S : 20% (+ / - 0.5%)"
+						},
+						{
+							"label": "Kelembapan",
+							"value": "3.0% max"
+						},
+						{
+							"label": "Saiz",
+							"value": "<1.3% g/cm3"
+						},
+						{
+							"label": "Bentuk",
+							"value": "Granular / crystalline"
+						},
+						{
+							"label": "Negara Asal",
+							"value": "German / China / Indonesia"
+						}
+					]
+				}
+			},
+			{
+				"id": "product-kieserite:en",
+				"slug": "kieserite",
+				"status": "published",
+				"locale": "en",
+				"translationOf": "product-kieserite:ms",
+				"data": {
+					"title": "Kieserite (Kies)",
+					"category": "baja-tunggal",
+					"sort_order": 11,
+					"specs": [
+						{
+							"label": "Nutrient Content",
+							"value": "MgO : 25–27%, S : 20% (+ / - 0.5%)"
+						},
+						{
+							"label": "Moisture",
+							"value": "3.0% max"
+						},
+						{
+							"label": "Size",
+							"value": "<1.3% g/cm3"
+						},
+						{
+							"label": "Form",
+							"value": "Granular / crystalline"
+						},
+						{
+							"label": "Country of Origin",
+							"value": "German / China / Indonesia"
+						}
+					]
+				}
+			},
+			{
+				"id": "product-magnesium-oxide-mgo:ms",
+				"slug": "magnesium-oxide-mgo",
+				"status": "published",
+				"locale": "ms",
+				"data": {
+					"title": "Magnesium Oxide (MgO)",
+					"category": "baja-tunggal",
+					"sort_order": 12,
+					"specs": [
+						{
+							"label": "Kandungan Nutrien",
+							"value": "80 – 90% max (+ / - 0.5%)"
+						},
+						{
+							"label": "Kelembapan",
+							"value": "1.0% max"
+						},
+						{
+							"label": "Saiz",
+							"value": "<1.4% g/cm3"
+						},
+						{
+							"label": "Bentuk",
+							"value": "Fine powder"
+						},
+						{
+							"label": "Negara Asal",
+							"value": "China"
+						}
+					]
+				}
+			},
+			{
+				"id": "product-magnesium-oxide-mgo:en",
+				"slug": "magnesium-oxide-mgo",
+				"status": "published",
+				"locale": "en",
+				"translationOf": "product-magnesium-oxide-mgo:ms",
+				"data": {
+					"title": "Magnesium Oxide (MgO)",
+					"category": "baja-tunggal",
+					"sort_order": 12,
+					"specs": [
+						{
+							"label": "Nutrient Content",
+							"value": "80 – 90% max (+ / - 0.5%)"
+						},
+						{
+							"label": "Moisture",
+							"value": "1.0% max"
+						},
+						{
+							"label": "Size",
+							"value": "<1.4% g/cm3"
+						},
+						{
+							"label": "Form",
+							"value": "Fine powder"
+						},
+						{
+							"label": "Country of Origin",
+							"value": "China"
+						}
+					]
+				}
+			},
+			{
+				"id": "product-di-ammonium-phosphate-dap:ms",
+				"slug": "di-ammonium-phosphate-dap",
+				"status": "published",
+				"locale": "ms",
+				"data": {
+					"title": "Di Ammonium Phosphate (DAP)",
+					"category": "baja-gred-tinggi",
+					"sort_order": 13,
+					"specs": [
+						{
+							"label": "Kandungan Nutrien",
+							"value": "N: 18% min / P205 : 46% min (+ / - 0.5%)"
+						},
+						{
+							"label": "Kelembapan",
+							"value": "1.5% max"
+						},
+						{
+							"label": "Saiz",
+							"value": "2 - 4 mm (90% min)"
+						},
+						{
+							"label": "Bentuk",
+							"value": "Light brown to grey granular"
+						},
+						{
+							"label": "Negara Asal",
+							"value": "China"
+						}
+					]
+				}
+			},
+			{
+				"id": "product-di-ammonium-phosphate-dap:en",
+				"slug": "di-ammonium-phosphate-dap",
+				"status": "published",
+				"locale": "en",
+				"translationOf": "product-di-ammonium-phosphate-dap:ms",
+				"data": {
+					"title": "Di Ammonium Phosphate (DAP)",
+					"category": "baja-gred-tinggi",
+					"sort_order": 13,
+					"specs": [
+						{
+							"label": "Nutrient Content",
+							"value": "N: 18% min / P205 : 46% min (+ / - 0.5%)"
+						},
+						{
+							"label": "Moisture",
+							"value": "1.5% max"
+						},
+						{
+							"label": "Size",
+							"value": "2 - 4 mm (90% min)"
+						},
+						{
+							"label": "Form",
+							"value": "Light brown to grey granular"
+						},
+						{
+							"label": "Country of Origin",
+							"value": "China"
+						}
+					]
+				}
+			},
+			{
+				"id": "product-mono-ammonium-phosphate-map:ms",
+				"slug": "mono-ammonium-phosphate-map",
+				"status": "published",
+				"locale": "ms",
+				"data": {
+					"title": "Mono Ammonium Phosphate (MAP)",
+					"category": "baja-gred-tinggi",
+					"sort_order": 14,
+					"specs": [
+						{
+							"label": "Kandungan Nutrien",
+							"value": "N: 10% min/ P205 : 50% min (+/ - 0.5%)"
+						},
+						{
+							"label": "Kelembapan",
+							"value": "2.5% max"
+						},
+						{
+							"label": "Saiz",
+							"value": "Min 90% passing 100 mesh (fine crystalline powder)"
+						},
+						{
+							"label": "Bentuk",
+							"value": "White to slightly yellowish powder"
+						},
+						{
+							"label": "Negara Asal",
+							"value": "China"
+						}
+					]
+				}
+			},
+			{
+				"id": "product-mono-ammonium-phosphate-map:en",
+				"slug": "mono-ammonium-phosphate-map",
+				"status": "published",
+				"locale": "en",
+				"translationOf": "product-mono-ammonium-phosphate-map:ms",
+				"data": {
+					"title": "Mono Ammonium Phosphate (MAP)",
+					"category": "baja-gred-tinggi",
+					"sort_order": 14,
+					"specs": [
+						{
+							"label": "Nutrient Content",
+							"value": "N: 10% min/ P205 : 50% min (+/ - 0.5%)"
+						},
+						{
+							"label": "Moisture",
+							"value": "2.5% max"
+						},
+						{
+							"label": "Size",
+							"value": "Min 90% passing 100 mesh (fine crystalline powder)"
+						},
+						{
+							"label": "Form",
+							"value": "White to slightly yellowish powder"
+						},
+						{
+							"label": "Country of Origin",
+							"value": "China"
+						}
+					]
+				}
+			},
+			{
+				"id": "product-triple-super-phosphate-tsp:ms",
+				"slug": "triple-super-phosphate-tsp",
+				"status": "published",
+				"locale": "ms",
+				"data": {
+					"title": "Triple Super Phosphate (TSP)",
+					"category": "baja-gred-tinggi",
+					"sort_order": 15,
+					"specs": [
+						{
+							"label": "Kandungan Nutrien",
+							"value": "46% min (+ / - 0.5%)"
+						},
+						{
+							"label": "Kelembapan",
+							"value": "3% max"
+						},
+						{
+							"label": "Saiz",
+							"value": "1 - 4 mm (90% min)"
+						},
+						{
+							"label": "Bentuk",
+							"value": "Grey to dark grey granular"
+						},
+						{
+							"label": "Negara Asal",
+							"value": "China"
+						}
+					]
+				}
+			},
+			{
+				"id": "product-triple-super-phosphate-tsp:en",
+				"slug": "triple-super-phosphate-tsp",
+				"status": "published",
+				"locale": "en",
+				"translationOf": "product-triple-super-phosphate-tsp:ms",
+				"data": {
+					"title": "Triple Super Phosphate (TSP)",
+					"category": "baja-gred-tinggi",
+					"sort_order": 15,
+					"specs": [
+						{
+							"label": "Nutrient Content",
+							"value": "46% min (+ / - 0.5%)"
+						},
+						{
+							"label": "Moisture",
+							"value": "3% max"
+						},
+						{
+							"label": "Size",
+							"value": "1 - 4 mm (90% min)"
+						},
+						{
+							"label": "Form",
+							"value": "Grey to dark grey granular"
+						},
+						{
+							"label": "Country of Origin",
+							"value": "China"
+						}
+					]
+				}
+			},
+			{
+				"id": "product-sebatian-55-c55:ms",
+				"slug": "sebatian-55-c55",
+				"status": "published",
+				"locale": "ms",
+				"data": {
+					"title": "Sebatian 55 (C55)",
+					"category": "baja-sebatian",
+					"sort_order": 16,
+					"specs": [
+						{
+							"label": "Kandungan Nutrien",
+							"value": "15/15/6/4MgO (+ / - 0.5%)"
+						},
+						{
+							"label": "Kelembapan",
+							"value": "1.5% max"
+						},
+						{
+							"label": "Saiz",
+							"value": "2 - 4 mm (90% min)"
+						},
+						{
+							"label": "Bentuk",
+							"value": "Granular"
+						},
+						{
+							"label": "Negara Asal",
+							"value": "Malaysia"
+						}
+					]
+				}
+			},
+			{
+				"id": "product-sebatian-55-c55:en",
+				"slug": "sebatian-55-c55",
+				"status": "published",
+				"locale": "en",
+				"translationOf": "product-sebatian-55-c55:ms",
+				"data": {
+					"title": "Compound 55 (C55)",
+					"category": "baja-sebatian",
+					"sort_order": 16,
+					"specs": [
+						{
+							"label": "Nutrient Content",
+							"value": "15/15/6/4MgO (+ / - 0.5%)"
+						},
+						{
+							"label": "Moisture",
+							"value": "1.5% max"
+						},
+						{
+							"label": "Size",
+							"value": "2 - 4 mm (90% min)"
+						},
+						{
+							"label": "Form",
+							"value": "Granular"
+						},
+						{
+							"label": "Country of Origin",
+							"value": "Malaysia"
+						}
+					]
+				}
+			},
+			{
+				"id": "product-sebatian-65-c65:ms",
+				"slug": "sebatian-65-c65",
+				"status": "published",
+				"locale": "ms",
+				"data": {
+					"title": "Sebatian 65 (C65)",
+					"category": "baja-sebatian",
+					"sort_order": 17,
+					"specs": [
+						{
+							"label": "Kandungan Nutrien",
+							"value": "15/15/15 (+ / - 0.5%)"
+						},
+						{
+							"label": "Kelembapan",
+							"value": "1.5% max"
+						},
+						{
+							"label": "Saiz",
+							"value": "2 - 4 mm (90% min)"
+						},
+						{
+							"label": "Bentuk",
+							"value": "Granular"
+						},
+						{
+							"label": "Negara Asal",
+							"value": "Malaysia"
+						}
+					]
+				}
+			},
+			{
+				"id": "product-sebatian-65-c65:en",
+				"slug": "sebatian-65-c65",
+				"status": "published",
+				"locale": "en",
+				"translationOf": "product-sebatian-65-c65:ms",
+				"data": {
+					"title": "Compound 65 (C65)",
+					"category": "baja-sebatian",
+					"sort_order": 17,
+					"specs": [
+						{
+							"label": "Nutrient Content",
+							"value": "15/15/15 (+ / - 0.5%)"
+						},
+						{
+							"label": "Moisture",
+							"value": "1.5% max"
+						},
+						{
+							"label": "Size",
+							"value": "2 - 4 mm (90% min)"
+						},
+						{
+							"label": "Form",
+							"value": "Granular"
+						},
+						{
+							"label": "Country of Origin",
+							"value": "Malaysia"
+						}
+					]
+				}
+			},
+			{
+				"id": "product-sebatian-45-c45:ms",
+				"slug": "sebatian-45-c45",
+				"status": "published",
+				"locale": "ms",
+				"data": {
+					"title": "Sebatian 45 (C45)",
+					"category": "baja-sebatian",
+					"sort_order": 18,
+					"specs": [
+						{
+							"label": "Kandungan Nutrien",
+							"value": "12/12/17/2MgO (+ / - 0.5%)"
+						},
+						{
+							"label": "Kelembapan",
+							"value": "1.5% max"
+						},
+						{
+							"label": "Saiz",
+							"value": "2 - 4 mm (90% min)"
+						},
+						{
+							"label": "Bentuk",
+							"value": "Granular"
+						},
+						{
+							"label": "Negara Asal",
+							"value": "Malaysia"
+						}
+					]
+				}
+			},
+			{
+				"id": "product-sebatian-45-c45:en",
+				"slug": "sebatian-45-c45",
+				"status": "published",
+				"locale": "en",
+				"translationOf": "product-sebatian-45-c45:ms",
+				"data": {
+					"title": "Compound 45 (C45)",
+					"category": "baja-sebatian",
+					"sort_order": 18,
+					"specs": [
+						{
+							"label": "Nutrient Content",
+							"value": "12/12/17/2MgO (+ / - 0.5%)"
+						},
+						{
+							"label": "Moisture",
+							"value": "1.5% max"
+						},
+						{
+							"label": "Size",
+							"value": "2 - 4 mm (90% min)"
+						},
+						{
+							"label": "Form",
+							"value": "Granular"
+						},
+						{
+							"label": "Country of Origin",
+							"value": "Malaysia"
+						}
+					]
+				}
+			},
+			{
+				"id": "product-sebatian-44-c44:ms",
+				"slug": "sebatian-44-c44",
+				"status": "published",
+				"locale": "ms",
+				"data": {
+					"title": "Sebatian 44 (C44)",
+					"category": "baja-sebatian",
+					"sort_order": 19,
+					"specs": [
+						{
+							"label": "Kandungan Nutrien",
+							"value": "12/6/22/3MgO (+ / - 0.5%)"
+						},
+						{
+							"label": "Kelembapan",
+							"value": "1.5% max"
+						},
+						{
+							"label": "Saiz",
+							"value": "2 - 4 mm (90% min)"
+						},
+						{
+							"label": "Bentuk",
+							"value": "Granular"
+						},
+						{
+							"label": "Negara Asal",
+							"value": "Malaysia"
+						}
+					]
+				}
+			},
+			{
+				"id": "product-sebatian-44-c44:en",
+				"slug": "sebatian-44-c44",
+				"status": "published",
+				"locale": "en",
+				"translationOf": "product-sebatian-44-c44:ms",
+				"data": {
+					"title": "Compound 44 (C44)",
+					"category": "baja-sebatian",
+					"sort_order": 19,
+					"specs": [
+						{
+							"label": "Nutrient Content",
+							"value": "12/6/22/3MgO (+ / - 0.5%)"
+						},
+						{
+							"label": "Moisture",
+							"value": "1.5% max"
+						},
+						{
+							"label": "Size",
+							"value": "2 - 4 mm (90% min)"
+						},
+						{
+							"label": "Form",
+							"value": "Granular"
+						},
+						{
+							"label": "Country of Origin",
+							"value": "Malaysia"
+						}
+					]
+				}
+			},
+			{
+				"id": "product-sebatian-25-c25:ms",
+				"slug": "sebatian-25-c25",
+				"status": "published",
+				"locale": "ms",
+				"data": {
+					"title": "Sebatian 25 (C25)",
+					"category": "baja-sebatian",
+					"sort_order": 20,
+					"specs": [
+						{
+							"label": "Kandungan Nutrien",
+							"value": "14/13/9/2.5MgO+TE (+ / - 0.5%)"
+						},
+						{
+							"label": "Kelembapan",
+							"value": "1.5% max"
+						},
+						{
+							"label": "Saiz",
+							"value": "2 - 4 mm (90% min)"
+						},
+						{
+							"label": "Bentuk",
+							"value": "Granular"
+						},
+						{
+							"label": "Negara Asal",
+							"value": "Malaysia"
+						}
+					]
+				}
+			},
+			{
+				"id": "product-sebatian-25-c25:en",
+				"slug": "sebatian-25-c25",
+				"status": "published",
+				"locale": "en",
+				"translationOf": "product-sebatian-25-c25:ms",
+				"data": {
+					"title": "Compound 25 (C25)",
+					"category": "baja-sebatian",
+					"sort_order": 20,
+					"specs": [
+						{
+							"label": "Nutrient Content",
+							"value": "14/13/9/2.5MgO+TE (+ / - 0.5%)"
+						},
+						{
+							"label": "Moisture",
+							"value": "1.5% max"
+						},
+						{
+							"label": "Size",
+							"value": "2 - 4 mm (90% min)"
+						},
+						{
+							"label": "Form",
+							"value": "Granular"
+						},
+						{
+							"label": "Country of Origin",
+							"value": "Malaysia"
+						}
+					]
+				}
+			},
+			{
+				"id": "product-sebatian-48-c48:ms",
+				"slug": "sebatian-48-c48",
+				"status": "published",
+				"locale": "ms",
+				"data": {
+					"title": "Sebatian 48 (C48)",
+					"category": "baja-sebatian",
+					"sort_order": 21,
+					"specs": [
+						{
+							"label": "Kandungan Nutrien",
+							"value": "10/5/25/3MgO (+ / - 0.5%)"
+						},
+						{
+							"label": "Kelembapan",
+							"value": "1.5% max"
+						},
+						{
+							"label": "Saiz",
+							"value": "2 - 4 mm (90% min)"
+						},
+						{
+							"label": "Bentuk",
+							"value": "Granular"
+						},
+						{
+							"label": "Negara Asal",
+							"value": "Malaysia"
+						}
+					]
+				}
+			},
+			{
+				"id": "product-sebatian-48-c48:en",
+				"slug": "sebatian-48-c48",
+				"status": "published",
+				"locale": "en",
+				"translationOf": "product-sebatian-48-c48:ms",
+				"data": {
+					"title": "Compound 48 (C48)",
+					"category": "baja-sebatian",
+					"sort_order": 21,
+					"specs": [
+						{
+							"label": "Nutrient Content",
+							"value": "10/5/25/3MgO (+ / - 0.5%)"
+						},
+						{
+							"label": "Moisture",
+							"value": "1.5% max"
+						},
+						{
+							"label": "Size",
+							"value": "2 - 4 mm (90% min)"
+						},
+						{
+							"label": "Form",
+							"value": "Granular"
+						},
+						{
+							"label": "Country of Origin",
+							"value": "Malaysia"
+						}
+					]
+				}
+			},
+			{
+				"id": "product-mpob-f3:ms",
+				"slug": "mpob-f3",
+				"status": "published",
+				"locale": "ms",
+				"data": {
+					"title": "MPOB F3",
+					"category": "baja-sebatian",
+					"sort_order": 22,
+					"specs": [
+						{
+							"label": "Kandungan Nutrien",
+							"value": "10/7/19/1.5MgO+0.5B+17%Zeolite (+ / - 0.5%)"
+						},
+						{
+							"label": "Kelembapan",
+							"value": "1.5% max"
+						},
+						{
+							"label": "Saiz",
+							"value": "2 - 4 mm (90% min)"
+						},
+						{
+							"label": "Bentuk",
+							"value": "Granular"
+						},
+						{
+							"label": "Negara Asal",
+							"value": "Malaysia"
+						}
+					]
+				}
+			},
+			{
+				"id": "product-mpob-f3:en",
+				"slug": "mpob-f3",
+				"status": "published",
+				"locale": "en",
+				"translationOf": "product-mpob-f3:ms",
+				"data": {
+					"title": "MPOB F3",
+					"category": "baja-sebatian",
+					"sort_order": 22,
+					"specs": [
+						{
+							"label": "Nutrient Content",
+							"value": "10/7/19/1.5MgO+0.5B+17%Zeolite (+ / - 0.5%)"
+						},
+						{
+							"label": "Moisture",
+							"value": "1.5% max"
+						},
+						{
+							"label": "Size",
+							"value": "2 - 4 mm (90% min)"
+						},
+						{
+							"label": "Form",
+							"value": "Granular"
+						},
+						{
+							"label": "Country of Origin",
+							"value": "Malaysia"
+						}
+					]
+				}
+			},
+			{
+				"id": "product-mcb-f1-hyfer:ms",
+				"slug": "mcb-f1-hyfer",
+				"status": "published",
+				"locale": "ms",
+				"data": {
+					"title": "MCB F1 HYFER",
+					"category": "baja-sebatian",
+					"sort_order": 23,
+					"specs": [
+						{
+							"label": "Kandungan Nutrien",
+							"value": "15/7/20/2MgO+7%Zeolite+TE (+ / - 0.5%)"
+						},
+						{
+							"label": "Kelembapan",
+							"value": "1.5% max"
+						},
+						{
+							"label": "Saiz",
+							"value": "2 - 4 mm (90% min)"
+						},
+						{
+							"label": "Bentuk",
+							"value": "Granular"
+						},
+						{
+							"label": "Negara Asal",
+							"value": "Malaysia"
+						}
+					]
+				}
+			},
+			{
+				"id": "product-mcb-f1-hyfer:en",
+				"slug": "mcb-f1-hyfer",
+				"status": "published",
+				"locale": "en",
+				"translationOf": "product-mcb-f1-hyfer:ms",
+				"data": {
+					"title": "MCB F1 HYFER",
+					"category": "baja-sebatian",
+					"sort_order": 23,
+					"specs": [
+						{
+							"label": "Nutrient Content",
+							"value": "15/7/20/2MgO+7%Zeolite+TE (+ / - 0.5%)"
+						},
+						{
+							"label": "Moisture",
+							"value": "1.5% max"
+						},
+						{
+							"label": "Size",
+							"value": "2 - 4 mm (90% min)"
+						},
+						{
+							"label": "Form",
+							"value": "Granular"
+						},
+						{
+							"label": "Country of Origin",
+							"value": "Malaysia"
+						}
+					]
+				}
+			},
+			{
+				"id": "product-ultra-k:ms",
+				"slug": "ultra-k",
+				"status": "published",
+				"locale": "ms",
+				"data": {
+					"title": "Ultra K",
+					"category": "baja-sebatian",
+					"sort_order": 24,
+					"specs": [
+						{
+							"label": "Kandungan Nutrien",
+							"value": "7/4/34+TE (+ / - 0.5%)"
+						},
+						{
+							"label": "Kelembapan",
+							"value": "1.5% max"
+						},
+						{
+							"label": "Saiz",
+							"value": "2 - 4 mm (90% min)"
+						},
+						{
+							"label": "Bentuk",
+							"value": "Granular"
+						},
+						{
+							"label": "Negara Asal",
+							"value": "Malaysia"
+						}
+					]
+				}
+			},
+			{
+				"id": "product-ultra-k:en",
+				"slug": "ultra-k",
+				"status": "published",
+				"locale": "en",
+				"translationOf": "product-ultra-k:ms",
+				"data": {
+					"title": "Ultra K",
+					"category": "baja-sebatian",
+					"sort_order": 24,
+					"specs": [
+						{
+							"label": "Nutrient Content",
+							"value": "7/4/34+TE (+ / - 0.5%)"
+						},
+						{
+							"label": "Moisture",
+							"value": "1.5% max"
+						},
+						{
+							"label": "Size",
+							"value": "2 - 4 mm (90% min)"
+						},
+						{
+							"label": "Form",
+							"value": "Granular"
+						},
+						{
+							"label": "Country of Origin",
+							"value": "Malaysia"
+						}
+					]
+				}
+			},
+			{
+				"id": "product-hikay:ms",
+				"slug": "hikay",
+				"status": "published",
+				"locale": "ms",
+				"data": {
+					"title": "HiKay",
+					"category": "baja-sebatian",
+					"sort_order": 25,
+					"specs": [
+						{
+							"label": "Kandungan Nutrien",
+							"value": "13/6/27/4MgO+0.65B (+ / - 0.5%)"
+						},
+						{
+							"label": "Kelembapan",
+							"value": "1.5% max"
+						},
+						{
+							"label": "Saiz",
+							"value": "2 - 4 mm (90% min)"
+						},
+						{
+							"label": "Bentuk",
+							"value": "Granular"
+						},
+						{
+							"label": "Negara Asal",
+							"value": "Malaysia"
+						}
+					]
+				}
+			},
+			{
+				"id": "product-hikay:en",
+				"slug": "hikay",
+				"status": "published",
+				"locale": "en",
+				"translationOf": "product-hikay:ms",
+				"data": {
+					"title": "HiKay",
+					"category": "baja-sebatian",
+					"sort_order": 25,
+					"specs": [
+						{
+							"label": "Nutrient Content",
+							"value": "13/6/27/4MgO+0.65B (+ / - 0.5%)"
+						},
+						{
+							"label": "Moisture",
+							"value": "1.5% max"
+						},
+						{
+							"label": "Size",
+							"value": "2 - 4 mm (90% min)"
+						},
+						{
+							"label": "Form",
+							"value": "Granular"
+						},
+						{
+							"label": "Country of Origin",
+							"value": "Malaysia"
+						}
+					]
+				}
+			},
+			{
+				"id": "product-mf3:ms",
+				"slug": "mf3",
+				"status": "published",
+				"locale": "ms",
+				"data": {
+					"title": "MF3",
+					"category": "baja-sebatian",
+					"sort_order": 26,
+					"specs": [
+						{
+							"label": "Kandungan Nutrien",
+							"value": "8/6/21/2.5MgO (+ / - 0.5%)"
+						},
+						{
+							"label": "Kelembapan",
+							"value": "1.5% max"
+						},
+						{
+							"label": "Saiz",
+							"value": "2 - 4 mm (90% min)"
+						},
+						{
+							"label": "Bentuk",
+							"value": "Granular"
+						},
+						{
+							"label": "Negara Asal",
+							"value": "Malaysia"
+						}
+					]
+				}
+			},
+			{
+				"id": "product-mf3:en",
+				"slug": "mf3",
+				"status": "published",
+				"locale": "en",
+				"translationOf": "product-mf3:ms",
+				"data": {
+					"title": "MF3",
+					"category": "baja-sebatian",
+					"sort_order": 26,
+					"specs": [
+						{
+							"label": "Nutrient Content",
+							"value": "8/6/21/2.5MgO (+ / - 0.5%)"
+						},
+						{
+							"label": "Moisture",
+							"value": "1.5% max"
+						},
+						{
+							"label": "Size",
+							"value": "2 - 4 mm (90% min)"
+						},
+						{
+							"label": "Form",
+							"value": "Granular"
+						},
+						{
+							"label": "Country of Origin",
+							"value": "Malaysia"
+						}
+					]
+				}
+			},
+			{
+				"id": "product-super-16-s16:ms",
+				"slug": "super-16-s16",
+				"status": "published",
+				"locale": "ms",
+				"data": {
+					"title": "Super 16 (S16)",
+					"category": "baja-sebatian-kompak",
+					"sort_order": 27,
+					"specs": [
+						{
+							"label": "Kandungan Nutrien",
+							"value": "16/16/16+TE (+ / - 0.5%)"
+						},
+						{
+							"label": "Kelembapan",
+							"value": "1.5% max"
+						},
+						{
+							"label": "Saiz",
+							"value": "3 - 5 mm (90% min)"
+						},
+						{
+							"label": "Bentuk",
+							"value": "Compacted"
+						},
+						{
+							"label": "Negara Asal",
+							"value": "Malaysia"
+						}
+					]
+				}
+			},
+			{
+				"id": "product-super-16-s16:en",
+				"slug": "super-16-s16",
+				"status": "published",
+				"locale": "en",
+				"translationOf": "product-super-16-s16:ms",
+				"data": {
+					"title": "Super 16 (S16)",
+					"category": "baja-sebatian-kompak",
+					"sort_order": 27,
+					"specs": [
+						{
+							"label": "Nutrient Content",
+							"value": "16/16/16+TE (+ / - 0.5%)"
+						},
+						{
+							"label": "Moisture",
+							"value": "1.5% max"
+						},
+						{
+							"label": "Size",
+							"value": "3 - 5 mm (90% min)"
+						},
+						{
+							"label": "Form",
+							"value": "Compacted"
+						},
+						{
+							"label": "Country of Origin",
+							"value": "Malaysia"
+						}
+					]
+				}
+			},
+			{
+				"id": "product-super-65-s65:ms",
+				"slug": "super-65-s65",
+				"status": "published",
+				"locale": "ms",
+				"data": {
+					"title": "Super 65 (S65)",
+					"category": "baja-sebatian-kompak",
+					"sort_order": 28,
+					"specs": [
+						{
+							"label": "Kandungan Nutrien",
+							"value": "15/15/15 (+ / - 0.5%)"
+						},
+						{
+							"label": "Kelembapan",
+							"value": "1.5% max"
+						},
+						{
+							"label": "Saiz",
+							"value": "3 - 5 mm (90% min)"
+						},
+						{
+							"label": "Bentuk",
+							"value": "Compacted"
+						},
+						{
+							"label": "Negara Asal",
+							"value": "Malaysia"
+						}
+					]
+				}
+			},
+			{
+				"id": "product-super-65-s65:en",
+				"slug": "super-65-s65",
+				"status": "published",
+				"locale": "en",
+				"translationOf": "product-super-65-s65:ms",
+				"data": {
+					"title": "Super 65 (S65)",
+					"category": "baja-sebatian-kompak",
+					"sort_order": 28,
+					"specs": [
+						{
+							"label": "Nutrient Content",
+							"value": "15/15/15 (+ / - 0.5%)"
+						},
+						{
+							"label": "Moisture",
+							"value": "1.5% max"
+						},
+						{
+							"label": "Size",
+							"value": "3 - 5 mm (90% min)"
+						},
+						{
+							"label": "Form",
+							"value": "Compacted"
+						},
+						{
+							"label": "Country of Origin",
+							"value": "Malaysia"
+						}
+					]
+				}
+			},
+			{
+				"id": "product-super-45-s45:ms",
+				"slug": "super-45-s45",
+				"status": "published",
+				"locale": "ms",
+				"data": {
+					"title": "Super 45 (S45)",
+					"category": "baja-sebatian-kompak",
+					"sort_order": 29,
+					"specs": [
+						{
+							"label": "Kandungan Nutrien",
+							"value": "12/12/17/2MgO (+ / - 0.5%)"
+						},
+						{
+							"label": "Kelembapan",
+							"value": "1.5% max"
+						},
+						{
+							"label": "Saiz",
+							"value": "3 - 5 mm (90% min)"
+						},
+						{
+							"label": "Bentuk",
+							"value": "Compacted"
+						},
+						{
+							"label": "Negara Asal",
+							"value": "Malaysia"
+						}
+					]
+				}
+			},
+			{
+				"id": "product-super-45-s45:en",
+				"slug": "super-45-s45",
+				"status": "published",
+				"locale": "en",
+				"translationOf": "product-super-45-s45:ms",
+				"data": {
+					"title": "Super 45 (S45)",
+					"category": "baja-sebatian-kompak",
+					"sort_order": 29,
+					"specs": [
+						{
+							"label": "Nutrient Content",
+							"value": "12/12/17/2MgO (+ / - 0.5%)"
+						},
+						{
+							"label": "Moisture",
+							"value": "1.5% max"
+						},
+						{
+							"label": "Size",
+							"value": "3 - 5 mm (90% min)"
+						},
+						{
+							"label": "Form",
+							"value": "Compacted"
+						},
+						{
+							"label": "Country of Origin",
+							"value": "Malaysia"
+						}
+					]
+				}
+			},
+			{
+				"id": "product-super-45d-s45d:ms",
+				"slug": "super-45d-s45d",
+				"status": "published",
+				"locale": "ms",
+				"data": {
+					"title": "Super 45D (S45D)",
+					"category": "baja-sebatian-kompak",
+					"sort_order": 30,
+					"specs": [
+						{
+							"label": "Kandungan Nutrien",
+							"value": "12/12/17/2MgO+8S+TE (+ / - 0.5%)"
+						},
+						{
+							"label": "Kelembapan",
+							"value": "1.5% max"
+						},
+						{
+							"label": "Saiz",
+							"value": "3 - 5 mm (90% min)"
+						},
+						{
+							"label": "Bentuk",
+							"value": "Compacted"
+						},
+						{
+							"label": "Negara Asal",
+							"value": "Malaysia"
+						}
+					]
+				}
+			},
+			{
+				"id": "product-super-45d-s45d:en",
+				"slug": "super-45d-s45d",
+				"status": "published",
+				"locale": "en",
+				"translationOf": "product-super-45d-s45d:ms",
+				"data": {
+					"title": "Super 45D (S45D)",
+					"category": "baja-sebatian-kompak",
+					"sort_order": 30,
+					"specs": [
+						{
+							"label": "Nutrient Content",
+							"value": "12/12/17/2MgO+8S+TE (+ / - 0.5%)"
+						},
+						{
+							"label": "Moisture",
+							"value": "1.5% max"
+						},
+						{
+							"label": "Size",
+							"value": "3 - 5 mm (90% min)"
+						},
+						{
+							"label": "Form",
+							"value": "Compacted"
+						},
+						{
+							"label": "Country of Origin",
+							"value": "Malaysia"
+						}
+					]
+				}
+			},
+			{
+				"id": "product-super-44-s44:ms",
+				"slug": "super-44-s44",
+				"status": "published",
+				"locale": "ms",
+				"data": {
+					"title": "Super 44 (S44)",
+					"category": "baja-sebatian-kompak",
+					"sort_order": 31,
+					"specs": [
+						{
+							"label": "Kandungan Nutrien",
+							"value": "12/6/22/3MgO (+ / - 0.5%)"
+						},
+						{
+							"label": "Kelembapan",
+							"value": "1.5% max"
+						},
+						{
+							"label": "Saiz",
+							"value": "3 - 5 mm (90% min)"
+						},
+						{
+							"label": "Bentuk",
+							"value": "Compacted"
+						},
+						{
+							"label": "Negara Asal",
+							"value": "Malaysia"
+						}
+					]
+				}
+			},
+			{
+				"id": "product-super-44-s44:en",
+				"slug": "super-44-s44",
+				"status": "published",
+				"locale": "en",
+				"translationOf": "product-super-44-s44:ms",
+				"data": {
+					"title": "Super 44 (S44)",
+					"category": "baja-sebatian-kompak",
+					"sort_order": 31,
+					"specs": [
+						{
+							"label": "Nutrient Content",
+							"value": "12/6/22/3MgO (+ / - 0.5%)"
+						},
+						{
+							"label": "Moisture",
+							"value": "1.5% max"
+						},
+						{
+							"label": "Size",
+							"value": "3 - 5 mm (90% min)"
+						},
+						{
+							"label": "Form",
+							"value": "Compacted"
+						},
+						{
+							"label": "Country of Origin",
+							"value": "Malaysia"
+						}
+					]
+				}
+			},
+			{
+				"id": "product-super-34-s34:ms",
+				"slug": "super-34-s34",
+				"status": "published",
+				"locale": "ms",
+				"data": {
+					"title": "Super 34 (S34)",
+					"category": "baja-sebatian-kompak",
+					"sort_order": 32,
+					"specs": [
+						{
+							"label": "Kandungan Nutrien",
+							"value": "10/4/18/2MgO (+ / - 0.5%)"
+						},
+						{
+							"label": "Kelembapan",
+							"value": "1.5% max"
+						},
+						{
+							"label": "Saiz",
+							"value": "3 - 5 mm (90% min)"
+						},
+						{
+							"label": "Bentuk",
+							"value": "Compacted"
+						},
+						{
+							"label": "Negara Asal",
+							"value": "Malaysia"
+						}
+					]
+				}
+			},
+			{
+				"id": "product-super-34-s34:en",
+				"slug": "super-34-s34",
+				"status": "published",
+				"locale": "en",
+				"translationOf": "product-super-34-s34:ms",
+				"data": {
+					"title": "Super 34 (S34)",
+					"category": "baja-sebatian-kompak",
+					"sort_order": 32,
+					"specs": [
+						{
+							"label": "Nutrient Content",
+							"value": "10/4/18/2MgO (+ / - 0.5%)"
+						},
+						{
+							"label": "Moisture",
+							"value": "1.5% max"
+						},
+						{
+							"label": "Size",
+							"value": "3 - 5 mm (90% min)"
+						},
+						{
+							"label": "Form",
+							"value": "Compacted"
+						},
+						{
+							"label": "Country of Origin",
+							"value": "Malaysia"
+						}
+					]
+				}
+			},
+			{
+				"id": "product-super-ultra-k:ms",
+				"slug": "super-ultra-k",
+				"status": "published",
+				"locale": "ms",
+				"data": {
+					"title": "Super Ultra K",
+					"category": "baja-sebatian-kompak",
+					"sort_order": 33,
+					"specs": [
+						{
+							"label": "Kandungan Nutrien",
+							"value": "7/4/34+TE (+ / - 0.5%)"
+						},
+						{
+							"label": "Kelembapan",
+							"value": "1.5% max"
+						},
+						{
+							"label": "Saiz",
+							"value": "3 - 5 mm (90% min)"
+						},
+						{
+							"label": "Bentuk",
+							"value": "Compacted"
+						},
+						{
+							"label": "Negara Asal",
+							"value": "Malaysia"
+						}
+					]
+				}
+			},
+			{
+				"id": "product-super-ultra-k:en",
+				"slug": "super-ultra-k",
+				"status": "published",
+				"locale": "en",
+				"translationOf": "product-super-ultra-k:ms",
+				"data": {
+					"title": "Super Ultra K",
+					"category": "baja-sebatian-kompak",
+					"sort_order": 33,
+					"specs": [
+						{
+							"label": "Nutrient Content",
+							"value": "7/4/34+TE (+ / - 0.5%)"
+						},
+						{
+							"label": "Moisture",
+							"value": "1.5% max"
+						},
+						{
+							"label": "Size",
+							"value": "3 - 5 mm (90% min)"
+						},
+						{
+							"label": "Form",
+							"value": "Compacted"
+						},
+						{
+							"label": "Country of Origin",
+							"value": "Malaysia"
+						}
+					]
+				}
+			},
+			{
+				"id": "product-peladang-25-p25:ms",
+				"slug": "peladang-25-p25",
+				"status": "published",
+				"locale": "ms",
+				"data": {
+					"title": "Peladang 25 (P25)",
+					"category": "baja-foliar",
+					"sort_order": 34,
+					"specs": [
+						{
+							"label": "Kandungan Nutrien",
+							"value": "25/0/0+0.5B+0.5SiO+0.5Cu+NUE"
+						},
+						{
+							"label": "Kelembapan",
+							"value": "100% max"
+						},
+						{
+							"label": "Saiz",
+							"value": "Liquid"
+						},
+						{
+							"label": "Bentuk",
+							"value": "Liquid Green"
+						},
+						{
+							"label": "Negara Asal",
+							"value": "Malaysia"
+						}
+					]
+				}
+			},
+			{
+				"id": "product-peladang-25-p25:en",
+				"slug": "peladang-25-p25",
+				"status": "published",
+				"locale": "en",
+				"translationOf": "product-peladang-25-p25:ms",
+				"data": {
+					"title": "Peladang 25 (P25)",
+					"category": "baja-foliar",
+					"sort_order": 34,
+					"specs": [
+						{
+							"label": "Nutrient Content",
+							"value": "25/0/0+0.5B+0.5SiO+0.5Cu+NUE"
+						},
+						{
+							"label": "Moisture",
+							"value": "100% max"
+						},
+						{
+							"label": "Size",
+							"value": "Liquid"
+						},
+						{
+							"label": "Form",
+							"value": "Liquid Green"
+						},
+						{
+							"label": "Country of Origin",
+							"value": "Malaysia"
+						}
+					]
+				}
+			},
+			{
+				"id": "product-nexbooster:ms",
+				"slug": "nexbooster",
+				"status": "published",
+				"locale": "ms",
+				"data": {
+					"title": "Nexbooster",
+					"category": "baja-foliar",
+					"sort_order": 35,
+					"specs": [
+						{
+							"label": "Kandungan Nutrien",
+							"value": "Bio Organik + NPK <5% + EM"
+						},
+						{
+							"label": "Kelembapan",
+							"value": "100% max"
+						},
+						{
+							"label": "Saiz",
+							"value": "Liquid"
+						},
+						{
+							"label": "Bentuk",
+							"value": "Black"
+						},
+						{
+							"label": "Negara Asal",
+							"value": "Malaysia"
+						}
+					]
+				}
+			},
+			{
+				"id": "product-nexbooster:en",
+				"slug": "nexbooster",
+				"status": "published",
+				"locale": "en",
+				"translationOf": "product-nexbooster:ms",
+				"data": {
+					"title": "Nexbooster",
+					"category": "baja-foliar",
+					"sort_order": 35,
+					"specs": [
+						{
+							"label": "Nutrient Content",
+							"value": "Bio Organic + NPK <5% + EM"
+						},
+						{
+							"label": "Moisture",
+							"value": "100% max"
+						},
+						{
+							"label": "Size",
+							"value": "Liquid"
+						},
+						{
+							"label": "Form",
+							"value": "Black"
+						},
+						{
+							"label": "Country of Origin",
+							"value": "Malaysia"
+						}
+					]
+				}
+			},
+			{
+				"id": "product-baja-organik:ms",
+				"slug": "baja-organik",
+				"status": "published",
+				"locale": "ms",
+				"data": {
+					"title": "Baja Organik",
+					"category": "baja-organik",
+					"sort_order": 36,
+					"specs": [
+						{
+							"label": "Nutrien Utama",
+							"value": "±5% NPK"
+						},
+						{
+							"label": "Kandungan Organik",
+							"value": "50%"
+						},
+						{
+							"label": "Bentuk Fizikal",
+							"value": "Serbuk Halus"
+						},
+						{
+							"label": "Kelembapan",
+							"value": "<30%"
+						},
+						{
+							"label": "Paras pH",
+							"value": "7–8%"
+						},
+						{
+							"label": "CEC",
+							"value": "±25–35 cmol(+)/kg"
+						},
+						{
+							"label": "Pembungkusan",
+							"value": "25kg/bag"
+						}
+					],
+					"note": "Sila sahkan kandungan NPK dan spesifikasi terkini dengan pasukan kami sebelum membuat pesanan."
+				}
+			},
+			{
+				"id": "product-baja-organik:en",
+				"slug": "baja-organik",
+				"status": "published",
+				"locale": "en",
+				"translationOf": "product-baja-organik:ms",
+				"data": {
+					"title": "Organic Fertilizers",
+					"category": "baja-organik",
+					"sort_order": 36,
+					"specs": [
+						{
+							"label": "Main Nutrients",
+							"value": "±5% NPK"
+						},
+						{
+							"label": "Organic Content",
+							"value": "50%"
+						},
+						{
+							"label": "Physical Form",
+							"value": "Fine Powder"
+						},
+						{
+							"label": "Moisture",
+							"value": "<30%"
+						},
+						{
+							"label": "pH Level",
+							"value": "7–8%"
+						},
+						{
+							"label": "CEC",
+							"value": "±25–35 cmol(+)/kg"
+						},
+						{
+							"label": "Packaging",
+							"value": "25kg/bag"
+						}
+					],
+					"note": "Please confirm the current NPK content and specifications with our team before ordering."
+				}
+			},
+			{
+				"id": "product-urea-mop:ms",
+				"slug": "urea-mop",
+				"status": "published",
+				"locale": "ms",
+				"data": {
+					"title": "Urea + MOP",
+					"category": "baja-campuran",
+					"sort_order": 37,
+					"specs": []
+				}
+			},
+			{
+				"id": "product-urea-mop:en",
+				"slug": "urea-mop",
+				"status": "published",
+				"locale": "en",
+				"translationOf": "product-urea-mop:ms",
+				"data": {
+					"title": "Urea + MOP",
+					"category": "baja-campuran",
+					"sort_order": 37,
+					"specs": []
+				}
+			},
+			{
+				"id": "product-urea-phosphate-rock-mop:ms",
+				"slug": "urea-phosphate-rock-mop",
+				"status": "published",
+				"locale": "ms",
+				"data": {
+					"title": "Urea + Phosphate Rock + MOP",
+					"category": "baja-campuran",
+					"sort_order": 38,
+					"specs": []
+				}
+			},
+			{
+				"id": "product-urea-phosphate-rock-mop:en",
+				"slug": "urea-phosphate-rock-mop",
+				"status": "published",
+				"locale": "en",
+				"translationOf": "product-urea-phosphate-rock-mop:ms",
+				"data": {
+					"title": "Urea + Phosphate Rock + MOP",
+					"category": "baja-campuran",
+					"sort_order": 38,
+					"specs": []
+				}
+			}
+		],
+		"news": [
+			{
+				"id": "news-pengiktirafan-kecemerlangan-operasi:ms",
+				"slug": "pengiktirafan-kecemerlangan-operasi",
+				"status": "published",
+				"locale": "ms",
+				"data": {
+					"title": "Pengiktirafan Kecemerlangan Operasi",
+					"category": "Anugerah",
+					"excerpt": "NAFAS Bajakimia menerima Anugerah Emas semasa Contractor Forum 2023 bagi pencapaian tahun 2022.",
+					"content": [
+						{
+							"_type": "block",
+							"_key": "p-0",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "p-0-s",
+									"text": "Anugerah Emas telah dianugerahkan semasa Contractor Forum 2023 oleh Petronas Chemical Fertiliser Kedah Sdn. Bhd. bagi pencapaian tahun 2022.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "p-1",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "p-1-s",
+									"text": "Pengiktirafan ini menyusuli anugerah terdahulu, termasuk Anugerah Gangsa pada tahun 2016 dan Anugerah Perak pada tahun 2018.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "p-2",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "p-2-s",
+									"text": "Perkhidmatan NAFAS Bajakimia merangkumi pembekalan, pembungkusan semula, pergudangan dan perdagangan baja.",
+									"marks": []
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"id": "news-pengiktirafan-kecemerlangan-operasi:en",
+				"slug": "pengiktirafan-kecemerlangan-operasi",
+				"status": "published",
+				"locale": "en",
+				"translationOf": "news-pengiktirafan-kecemerlangan-operasi:ms",
+				"data": {
+					"title": "Recognition of Operational Excellence",
+					"category": "Awards",
+					"excerpt": "NAFAS Bajakimia received the Gold Award at Contractor Forum 2023 for its achievements in 2022.",
+					"content": [
+						{
+							"_type": "block",
+							"_key": "p-0",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "p-0-s",
+									"text": "The Gold Award was presented at Contractor Forum 2023 by Petronas Chemical Fertiliser Kedah Sdn. Bhd. for achievements in 2022.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "p-1",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "p-1-s",
+									"text": "This recognition follows earlier awards, including the Bronze Award in 2016 and Silver Award in 2018.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "p-2",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "p-2-s",
+									"text": "NAFAS Bajakimia's services include fertilizer supply, repackaging, warehousing and trading.",
+									"marks": []
+								}
+							]
+						}
+					]
+				}
+			}
+		],
+		"distributors": [
+			{
+				"id": "dist-kedah-1",
+				"slug": null,
+				"status": "published",
+				"locale": "ms",
+				"data": {
+					"title": "ONE AGRO TRADING",
+					"state": "kedah",
+					"sort_order": 1,
+					"address": "NO. 9, JALAN JERAI EMAS 2, TAMAN JERAI EMAS, GURUN",
+					"postcode": "08300",
+					"phones": [
+						{
+							"number": "017-7148186"
+						},
+						{
+							"number": "017-5642761"
+						}
+					],
+					"email": "oneagrotrading@gmail.com",
+					"map_url": "https://share.google/xhLQjb5ku37z45JWD"
+				}
+			},
+			{
+				"id": "dist-kedah-2",
+				"slug": null,
+				"status": "published",
+				"locale": "ms",
+				"data": {
+					"title": "SSS NORTTHERN SDN BHD",
+					"state": "kedah",
+					"sort_order": 2,
+					"address": "SHOP LOT NO. 16, TAMAN TANJUNG INDAH, JALAN JUNJUNG, KULIM",
+					"postcode": "09000",
+					"phones": [
+						{
+							"number": "013-5918333"
+						},
+						{
+							"number": "013-5865333"
+						}
+					],
+					"email": "sssnorthern@yahoo.com",
+					"registrar": "SSM",
+					"reg_no": "1488480-W"
+				}
+			},
+			{
+				"id": "dist-kedah-3",
+				"slug": null,
+				"status": "published",
+				"locale": "ms",
+				"data": {
+					"title": "HARVESTPOINT (M) SDN BHD",
+					"state": "kedah",
+					"sort_order": 3,
+					"address": "NO. 544, JALAN WAJA 5, TAMAN INDUSTRI WAJA, KULIM",
+					"postcode": "09000",
+					"phones": [
+						{
+							"number": "012-5752617"
+						}
+					],
+					"email": "biebie_yen@yahoo.com",
+					"registrar": "SSM",
+					"reg_no": "199201014661",
+					"map_url": "https://share.google/wuVeez099klzsUOuZ"
+				}
+			},
+			{
+				"id": "dist-kedah-4",
+				"slug": null,
+				"status": "published",
+				"locale": "ms",
+				"data": {
+					"title": "BAN GUAN",
+					"state": "kedah",
+					"sort_order": 4,
+					"address": "NO. 287-A4, JALAN AMAN, KULIM",
+					"postcode": "09000",
+					"phones": [
+						{
+							"number": "04-4907660"
+						}
+					],
+					"email": "banguan287@gmail.com",
+					"registrar": "SSM",
+					"reg_no": "000149823-W",
+					"map_url": "https://share.google/RF36QenmSBARVXVJH"
+				}
+			},
+			{
+				"id": "dist-kedah-5",
+				"slug": null,
+				"status": "published",
+				"locale": "ms",
+				"data": {
+					"title": "KLPK NIAGA SDN BHD",
+					"state": "kedah",
+					"sort_order": 5,
+					"address": "LOT 159, KOMPLEKS ALOR SETAR, LEBUHRAYA DARUL AMAN, ALOR SETAR",
+					"postcode": "05100",
+					"phones": [
+						{
+							"number": "04-7311933"
+						}
+					],
+					"email": "rohaizalhalim@yahoo.com",
+					"registrar": "SSM",
+					"reg_no": "411149-D",
+					"map_url": "https://share.google/s797gsMhO2G0E0XnO"
+				}
+			},
+			{
+				"id": "dist-kedah-6",
+				"slug": null,
+				"status": "published",
+				"locale": "ms",
+				"data": {
+					"title": "EDAMAYUTI ENTERPRISE",
+					"state": "kedah",
+					"sort_order": 6,
+					"address": "NO. 41, TINGKAT BAWAH, KOMPLEKS PERNIAGAAN UTAMA, JALAN SULTANAH SAMBUNGAN, ALOR SETAR",
+					"postcode": "05150",
+					"phones": [
+						{
+							"number": "019-5456114"
+						}
+					],
+					"email": "edamayuti44@yahoo.com.my",
+					"registrar": "SSM",
+					"reg_no": "AS0255414P",
+					"map_url": "https://share.google/AFZx8GuFgFh7HXNzj"
+				}
+			},
+			{
+				"id": "dist-perak-1",
+				"slug": null,
+				"status": "published",
+				"locale": "ms",
+				"data": {
+					"title": "MANA LAGI AGRO",
+					"state": "perak",
+					"sort_order": 1,
+					"address": "NO. 19, LORONG PERMAI 1, TAMAN KURAU PERMAI, BATU KURAU",
+					"postcode": "34500",
+					"phones": [
+						{
+							"number": "017-438 6522"
+						}
+					],
+					"email": "laysar@yahoo.com",
+					"map_url": "https://share.google/6AYgoTEMxJ7MyZIDY"
+				}
+			},
+			{
+				"id": "dist-perak-2",
+				"slug": null,
+				"status": "published",
+				"locale": "ms",
+				"data": {
+					"title": "S&B AGRICULTURAL",
+					"state": "perak",
+					"sort_order": 2,
+					"address": "NO. 72, LORONG 1, TAMAN SUNGAI SUMUN, SUNGAI SUMUN",
+					"postcode": "36300",
+					"phones": [
+						{
+							"number": "01136049319"
+						}
+					],
+					"email": "badzrul87@gmail.com",
+					"registrar": "SSM",
+					"reg_no": "201903209709",
+					"map_url": "https://share.google/xsCrPt8pxrKjYHnBL"
+				}
+			},
+			{
+				"id": "dist-selangor-1",
+				"slug": null,
+				"status": "published",
+				"locale": "ms",
+				"data": {
+					"title": "AONIC SDN BHD",
+					"state": "selangor",
+					"sort_order": 1,
+					"address": "NO 9, JALAN TP6 TAMAN PERINDUSTRIAN UEP, SUBANG JAYA",
+					"postcode": "47600",
+					"phones": [
+						{
+							"number": "0123759239"
+						}
+					],
+					"email": "sales.my@aonic.com",
+					"registrar": "SSM",
+					"reg_no": "201601018803",
+					"map_url": "https://share.google/H3Sq6wk8gX9hJsIUm"
+				}
+			},
+			{
+				"id": "dist-selangor-2",
+				"slug": null,
+				"status": "published",
+				"locale": "ms",
+				"data": {
+					"title": "SAIHAR RESOURCES",
+					"state": "selangor",
+					"sort_order": 2,
+					"address": "NO. 41, JALAN JENJARUM 1C, TAMAN BUKIT BERUNTUNG, RAWANG",
+					"postcode": "48300",
+					"phones": [
+						{
+							"number": "017-3537788"
+						}
+					],
+					"email": "azharsalipon@gmail.com",
+					"registrar": "SSM",
+					"reg_no": "201903106656",
+					"map_url": "https://share.google/yAoILNpSHQWXZUme3"
+				}
+			},
+			{
+				"id": "dist-melaka-1",
+				"slug": null,
+				"status": "published",
+				"locale": "ms",
+				"data": {
+					"title": "ARM AGRO TECHNOLOGY SDN BHD",
+					"state": "melaka",
+					"sort_order": 1,
+					"address": "NO. 8653, JALAN PEJABAT, FELDA HUTAN PERCHA, ALOR GAJAH",
+					"postcode": "47110",
+					"phones": [
+						{
+							"number": "03-80511894"
+						}
+					],
+					"email": "armagrotechnologysdn20@gmail.com",
+					"registrar": "SSM",
+					"reg_no": "202001015299",
+					"map_url": "https://www.google.com/maps/search/?api=1&query=2.443306,102.299972"
+				}
+			},
+			{
+				"id": "dist-pahang-1",
+				"slug": null,
+				"status": "published",
+				"locale": "ms",
+				"data": {
+					"title": "SALSABILA GLOBAL",
+					"state": "pahang",
+					"sort_order": 1,
+					"address": "D 10 G, LORONG TARBP 5, BANDAR TUN RAZAK BUSINESS PARK, BANDAR PUSAT JENGKA",
+					"postcode": "26400",
+					"phones": [
+						{
+							"number": "0199321405"
+						}
+					],
+					"email": "salsabilaglobal2023@gmail.com",
+					"registrar": "OTH",
+					"reg_no": "202303009843",
+					"map_url": "https://share.google/3AH76lskLFbHHaPOK"
+				}
+			},
+			{
+				"id": "dist-labuan-1",
+				"slug": null,
+				"status": "published",
+				"locale": "ms",
+				"data": {
+					"title": "PERTUBUHAN PELADANG NEGERI (PPN) WILAYAH PERSEKUTUAN LABUAN",
+					"state": "labuan",
+					"sort_order": 1,
+					"address": "KM. 5, JALAN POHON BATU, KAMPUNG PANTAI, PETI SURAT 81095, LABUAN",
+					"postcode": "87020",
+					"phones": [
+						{
+							"number": "087-428457"
+						}
+					],
+					"email": "ppnwilayah@yahoo.com.my",
+					"registrar": "GOV",
+					"reg_no": "PPN12",
+					"map_url": "https://share.google/FDyDJ3Aegbyovi61U"
+				}
+			},
+			{
+				"id": "dist-sarawak-1",
+				"slug": null,
+				"status": "published",
+				"locale": "ms",
+				"data": {
+					"title": "PERTUBUHAN PELADANG KAWASAN (PPK) BINTULU",
+					"state": "sarawak",
+					"sort_order": 1,
+					"address": "JALAN PISANG EMAS, OFF JALAN TUN RAZAK, BINTULU",
+					"postcode": "97000",
+					"phones": [
+						{
+							"number": "086-331113"
+						}
+					],
+					"email": "ppkbintulu@yahoo.com",
+					"registrar": "GOV",
+					"reg_no": "AFO 0006",
+					"map_url": "https://share.google/QLQ0hlgJnH8o0t9j6"
+				}
+			},
+			{
+				"id": "dist-sarawak-2",
+				"slug": null,
+				"status": "published",
+				"locale": "ms",
+				"data": {
+					"title": "KOPERASI PENANAM SAWIT MAMPAN DAERAH TATAU BERHAD (KPSM)",
+					"state": "sarawak",
+					"sort_order": 2,
+					"address": "BLOCK 35, JALAN PESISIR JEPAK-KUALA TATAU, SG. SELAT, BINTULU",
+					"postcode": "97000",
+					"phones": [
+						{
+							"number": "016-8412603"
+						}
+					],
+					"email": "kpsmdtatau@gmail.com",
+					"registrar": "SKM",
+					"reg_no": "201967401088",
+					"map_url": "https://maps.app.goo.gl/WCwrcBCHWm8BPU9b9?g_st=aw"
+				}
+			},
+			{
+				"id": "dist-sarawak-3",
+				"slug": null,
+				"status": "published",
+				"locale": "ms",
+				"data": {
+					"title": "PERTUBUHAN PELADANG KAWASAN (PPK) BAU",
+					"state": "sarawak",
+					"sort_order": 3,
+					"address": "GROUND & 1ST. FLOOR, KOMPLEKS PPK BAU, JALAN LLOYD THOMAS, BAU",
+					"postcode": "94000",
+					"phones": [
+						{
+							"number": "082-764500"
+						}
+					],
+					"email": "marzuka1@sarawak.gov.my",
+					"registrar": "GOV",
+					"reg_no": "AFO 0012",
+					"map_url": "https://maps.app.goo.gl/4tt8ZBbEt1j9kt8k9?g_st=aw"
+				}
+			},
+			{
+				"id": "dist-sarawak-4",
+				"slug": null,
+				"status": "published",
+				"locale": "ms",
+				"data": {
+					"title": "PERTUBUHAN PELADANG KAWASAN (PPK) SUBIS",
+					"state": "sarawak",
+					"sort_order": 4,
+					"address": "LOT 2426, BLOK 5, MCLD BOULEVAERD COMMERCIAL CENTRE, JALAN MIRI-PUJUT, MIRI",
+					"postcode": "98000",
+					"phones": [
+						{
+							"number": "013-8375376"
+						},
+						{
+							"number": "019-8441933"
+						}
+					],
+					"email": "ppksubis910@yahoo.com",
+					"registrar": "GOV",
+					"reg_no": "AFO 0003",
+					"map_url": "https://share.google/A4i6ojGBH5bp5O47M"
+				}
+			},
+			{
+				"id": "dist-sabah-1",
+				"slug": null,
+				"status": "published",
+				"locale": "ms",
+				"data": {
+					"title": "PERTUBUHAN PELADANG KAWASAN (PPK) PITAS",
+					"state": "sabah",
+					"sort_order": 1,
+					"address": "LOT 9 & 10, BLOK B, BANGUNAN SEDCO, PEKAN BARU PITAS, CAWANGAN POS MINI, PETI POS 203, PITAS, KOTA MARUDU",
+					"postcode": "89100",
+					"phones": [
+						{
+							"number": "088-613200"
+						},
+						{
+							"number": "088-680100"
+						}
+					],
+					"email": "ppkpitas@gmail.com",
+					"registrar": "OTH",
+					"reg_no": "PPK 0239",
+					"map_url": "https://share.google/Jq1o1IFg2VCLI24ZV"
+				}
+			},
+			{
+				"id": "dist-sabah-2",
+				"slug": null,
+				"status": "published",
+				"locale": "ms",
+				"data": {
+					"title": "PERTUBUHAN PELADANG KAWASAN (PPK) NABAWAN",
+					"state": "sabah",
+					"sort_order": 2,
+					"address": "KAMPUNG INDAH, JALAN MASJID, PETI SURAT 77, NABAWAN",
+					"postcode": "89957",
+					"phones": [
+						{
+							"number": "019-4993886"
+						}
+					],
+					"email": "penyadau_azr@yahoo.com",
+					"registrar": "GOV",
+					"reg_no": "PPK0246",
+					"map_url": "https://share.google/J2J8zw7sdntzMhATT"
+				}
+			},
+			{
+				"id": "dist-sabah-3",
+				"slug": null,
+				"status": "published",
+				"locale": "ms",
+				"data": {
+					"title": "NORSECHEM (SABAH) SDN BHD",
+					"state": "sabah",
+					"sort_order": 3,
+					"address": "MILE 3 1/2, JALAN BATU SAPI, KARAMUNTING, W.D.T. 408, SANDAKAN",
+					"postcode": "90009",
+					"phones": [
+						{
+							"number": "089-612285"
+						}
+					],
+					"email": "ae.norsechem@gmail.com",
+					"registrar": "SSM",
+					"reg_no": "198001002343",
+					"map_url": "https://share.google/8O6q3lG7iVIklhz18"
+				}
+			},
+			{
+				"id": "dist-sabah-4",
+				"slug": null,
+				"status": "published",
+				"locale": "ms",
+				"data": {
+					"title": "PERTUBUHAN PELADANG KAWASAN (PPK) SANDAKAN",
+					"state": "sabah",
+					"sort_order": 4,
+					"address": "BLOK B3, LOT 1 & 2, BANDAR LABUK JAYA, BATU 7, W.D.T. NO. 46, SANDAKAN",
+					"postcode": "90009",
+					"phones": [
+						{
+							"number": "089-227896"
+						}
+					],
+					"email": "ppkskan@gmail.com",
+					"registrar": "GOV",
+					"reg_no": "PPK0243",
+					"map_url": "https://share.google/Jwzdfw1xcaZvDE8vl"
+				}
+			},
+			{
+				"id": "dist-sabah-5",
+				"slug": null,
+				"status": "published",
+				"locale": "ms",
+				"data": {
+					"title": "PERTUBUHAN PELADANG KAWASAN (PPK) KUNAK",
+					"state": "sabah",
+					"sort_order": 5,
+					"address": "LOT 3 & 4, MDLD, BANGUNAN KEDAI SAPANG, W.D.T. 2601, KUNAK",
+					"postcode": "91209",
+					"phones": [
+						{
+							"number": "089-851812"
+						}
+					],
+					"map_url": "https://share.google/r3sYEUMiabI5k4teZ"
+				}
+			}
+		],
+		"posters": [
+			{
+				"id": "poster-2026-09:ms",
+				"slug": null,
+				"status": "published",
+				"locale": "ms",
+				"data": {
+					"title": "Tanah Sihat Hasil Berkat",
+					"description": "Contoh poster pendidikan mengenai tanah dan pertanian.",
+					"year": 2026,
+					"month": 9,
+					"image_path": "/sites/nafas/figma/poster-september.png",
+					"sample": true
+				}
+			},
+			{
+				"id": "poster-2026-09:en",
+				"slug": null,
+				"status": "published",
+				"locale": "en",
+				"translationOf": "poster-2026-09:ms",
+				"data": {
+					"title": "Healthy Soil, Fruitful Harvests",
+					"description": "Sample educational poster about soil and agriculture.",
+					"year": 2026,
+					"month": 9,
+					"image_path": "/sites/nafas/figma/poster-september.png",
+					"sample": true
+				}
+			},
+			{
+				"id": "poster-2026-08:ms",
+				"slug": null,
+				"status": "published",
+				"locale": "ms",
+				"data": {
+					"title": "Bersama Komuniti Lebih Maju",
+					"description": "Contoh poster pendidikan mengenai komuniti pertanian.",
+					"year": 2026,
+					"month": 8,
+					"image_path": "/sites/nafas/figma/poster-august.png",
+					"sample": true
+				}
+			},
+			{
+				"id": "poster-2026-08:en",
+				"slug": null,
+				"status": "published",
+				"locale": "en",
+				"translationOf": "poster-2026-08:ms",
+				"data": {
+					"title": "Growing Together as a Community",
+					"description": "Sample educational poster about farming communities.",
+					"year": 2026,
+					"month": 8,
+					"image_path": "/sites/nafas/figma/poster-august.png",
+					"sample": true
+				}
+			},
+			{
+				"id": "poster-2026-07:ms",
+				"slug": null,
+				"status": "published",
+				"locale": "ms",
+				"data": {
+					"title": "Setiap Titisan Bermakna",
+					"description": "Contoh poster pendidikan mengenai pemuliharaan sumber air.",
+					"year": 2026,
+					"month": 7,
+					"image_path": "/sites/nafas/figma/poster-july.png",
+					"sample": true
+				}
+			},
+			{
+				"id": "poster-2026-07:en",
+				"slug": null,
+				"status": "published",
+				"locale": "en",
+				"translationOf": "poster-2026-07:ms",
+				"data": {
+					"title": "Every Drop Matters",
+					"description": "Sample educational poster about water conservation.",
+					"year": 2026,
+					"month": 7,
+					"image_path": "/sites/nafas/figma/poster-july.png",
+					"sample": true
+				}
+			}
+		],
+		"reports": [
+			{
+				"id": "report-2025:ms",
+				"slug": null,
+				"status": "published",
+				"locale": "ms",
+				"data": {
+					"title": "Laporan Kemampanan dan ESG 2025",
+					"year": 2025,
+					"description": "Laporan tahunan NAFAS Bajakimia mengenai prestasi alam sekitar, sosial dan tadbir urus (ESG) serta usaha kemampanan syarikat.",
+					"cover_path": "/sites/nafas/reports/laporan-kemampanan-esg-2025-cover.webp",
+					"pdf_path": "/sites/nafas/reports/laporan-kemampanan-esg-2025-nbksb.pdf"
+				}
+			},
+			{
+				"id": "report-2025:en",
+				"slug": null,
+				"status": "published",
+				"locale": "en",
+				"translationOf": "report-2025:ms",
+				"data": {
+					"title": "Sustainability and ESG Report 2025",
+					"year": 2025,
+					"description": "NAFAS Bajakimia's annual report on its environmental, social and governance (ESG) performance and sustainability efforts.",
+					"cover_path": "/sites/nafas/reports/sustainability-esg-report-2025-cover.webp",
+					"pdf_path": "/sites/nafas/reports/sustainability-esg-report-2025-nbksb.pdf"
+				}
+			}
+		],
+		"testimonials": [
+			{
+				"id": "testimonial-sample-1:ms",
+				"slug": null,
+				"status": "published",
+				"locale": "ms",
+				"data": {
+					"title": "Kualiti Baik",
+					"quote": "Kualiti baja NAFAS konsisten dan mudah diselaraskan dengan keperluan operasi ladang kami. Hasil tanaman lebih seragam dan memberangsangkan.",
+					"attribution": "Encik Ahmad",
+					"role": "Pengurus Ladang",
+					"location": "Petaling Jaya, Selangor",
+					"sort_order": 1,
+					"sample": true
+				}
+			},
+			{
+				"id": "testimonial-sample-1:en",
+				"slug": null,
+				"status": "published",
+				"locale": "en",
+				"translationOf": "testimonial-sample-1:ms",
+				"data": {
+					"title": "Quality You Can Trust",
+					"quote": "NAFAS fertilizer quality is consistent and easy to align with our farm's operational needs. Crop yields are more uniform and encouraging.",
+					"attribution": "Mr Ahmad",
+					"role": "Farm Manager",
+					"location": "Petaling Jaya, Selangor",
+					"sort_order": 1,
+					"sample": true
+				}
+			},
+			{
+				"id": "testimonial-sample-2:ms",
+				"slug": null,
+				"status": "published",
+				"locale": "ms",
+				"data": {
+					"title": "Bekalan Konsisten",
+					"quote": "Bekalan baja yang konsisten membantu kami merancang operasi dengan lebih yakin.",
+					"attribution": "Contoh pelanggan",
+					"role": "Pengurusan Ladang",
+					"location": "Malaysia",
+					"sort_order": 2,
+					"sample": true
+				}
+			},
+			{
+				"id": "testimonial-sample-2:en",
+				"slug": null,
+				"status": "published",
+				"locale": "en",
+				"translationOf": "testimonial-sample-2:ms",
+				"data": {
+					"title": "Consistent Supply",
+					"quote": "Consistent fertilizer supply helps us plan operations with greater confidence.",
+					"attribution": "Sample customer",
+					"role": "Farm Management",
+					"location": "Malaysia",
+					"sort_order": 2,
+					"sample": true
+				}
+			},
+			{
+				"id": "testimonial-sample-3:ms",
+				"slug": null,
+				"status": "published",
+				"locale": "ms",
+				"data": {
+					"title": "Maklumat yang Jelas",
+					"quote": "Maklumat produk yang jelas memudahkan pemilihan baja mengikut keperluan tanaman.",
+					"attribution": "Contoh pelanggan",
+					"role": "Komuniti Pertanian",
+					"location": "Malaysia",
+					"sort_order": 3,
+					"sample": true
+				}
+			},
+			{
+				"id": "testimonial-sample-3:en",
+				"slug": null,
+				"status": "published",
+				"locale": "en",
+				"translationOf": "testimonial-sample-3:ms",
+				"data": {
+					"title": "Clear Information",
+					"quote": "Clear product information makes it easier to choose fertilizers for crop needs.",
+					"attribution": "Sample customer",
+					"role": "Farming Community",
+					"location": "Malaysia",
+					"sort_order": 3,
+					"sample": true
+				}
+			},
+			{
+				"id": "testimonial-sample-4:ms",
+				"slug": null,
+				"status": "published",
+				"locale": "ms",
+				"data": {
+					"title": "Perancangan Ladang",
+					"quote": "Rangkaian produk membantu kami merancang pembajaan mengikut keperluan ladang.",
+					"attribution": "Contoh pelanggan",
+					"role": "Pengurusan Ladang",
+					"location": "Malaysia",
+					"sort_order": 4,
+					"sample": true
+				}
+			},
+			{
+				"id": "testimonial-sample-4:en",
+				"slug": null,
+				"status": "published",
+				"locale": "en",
+				"translationOf": "testimonial-sample-4:ms",
+				"data": {
+					"title": "Farm Planning",
+					"quote": "The product range helps us plan fertilization around our farm's needs.",
+					"attribution": "Sample customer",
+					"role": "Farm Management",
+					"location": "Malaysia",
+					"sort_order": 4,
+					"sample": true
+				}
+			},
+			{
+				"id": "testimonial-sample-5:ms",
+				"slug": null,
+				"status": "published",
+				"locale": "ms",
+				"data": {
+					"title": "Sokongan Pertanian",
+					"quote": "Penerangan produk membantu kami memahami pilihan baja untuk tanaman.",
+					"attribution": "Contoh pelanggan",
+					"role": "Komuniti Pertanian",
+					"location": "Malaysia",
+					"sort_order": 5,
+					"sample": true
+				}
+			},
+			{
+				"id": "testimonial-sample-5:en",
+				"slug": null,
+				"status": "published",
+				"locale": "en",
+				"translationOf": "testimonial-sample-5:ms",
+				"data": {
+					"title": "Agricultural Support",
+					"quote": "Product descriptions help us understand fertilizer options for our crops.",
+					"attribution": "Sample customer",
+					"role": "Farming Community",
+					"location": "Malaysia",
+					"sort_order": 5,
+					"sample": true
+				}
+			}
+		]
+	}
+}

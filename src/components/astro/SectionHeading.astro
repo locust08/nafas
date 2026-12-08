@@ -1,0 +1,5 @@
+---
+interface Props { label?: string; center?: boolean }
+const { label, center = false } = Astro.props;
+---
+<div class={`section-heading ${center ? "center" : ""}`}>{label && <p class="eyebrow">{label}</p>}<h2><slot /></h2></div>

@@ -1,0 +1,20 @@
+---
+import Site from "@/layouts/Site.astro";
+import { ArrowUpRight } from 'lucide-react';
+import { SolidIcon } from '@/components/sites/nafas/shared/solid-icon';
+import { EnquiryForm } from "@/components/sites/nafas/en/enquiry-form";
+import Breadcrumbs from "@/components/astro/Breadcrumbs.astro";
+import PageHero from "@/components/astro/PageHero.astro";
+import SectionHeading from "@/components/astro/SectionHeading.astro";
+
+const title = 'Contact Us';
+const description = 'Contact NAFAS Bajakimia for fertilizer product and service enquiries.';
+const address = 'Lot 1, Jalan Teknologi 3/5, Taman Sains Selangor 1, Kota Damansara, 47810 Petaling Jaya, Selangor Darul Ehsan.';
+const product = (Astro.url.searchParams.get('produk') ?? '').trim().slice(0, 200);
+---
+
+<Site title={title} description={description}>
+<div class="contact-page"><PageHero image="/sites/nafas/assets/contact-conference.webp" class="contact-banner image-content-banner"><Fragment slot="title">Let&apos;s <span class="accent">Connect</span><br />with NAFAS Bajakimia</Fragment><Fragment slot="before-title"><Breadcrumbs items={[{ label: "Contact Us" }]} /><p class="eyebrow">Contact Us</p></Fragment></PageHero>
+    <section class="container contact-location content-section"><SectionHeading label="Our Location">We&apos;re here to help</SectionHeading><div class="contact-location-grid"><article class="contact-address"><SolidIcon name="location" className="solid-icon-large" /><p class="eyebrow">Head Office</p><h3>NAFAS Bajakimia Sdn. Bhd.</h3><address>{address}</address><a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`} target="_blank" rel="noopener noreferrer" class="text-link">Get Directions <ArrowUpRight size={20} /></a></article><div class="contact-methods"><article><SolidIcon name="mail" /><div><h3>Email</h3><a href="mailto:info@nafas.com.my">info@nafas.com.my</a></div></article><article><SolidIcon name="phone" /><div><h3>Phone Number</h3><a href="tel:+60361441200">03 6144 1200</a></div></article><article><SolidIcon name="fax" /><div><h3>Fax</h3><p>03 6144 1399</p></div></article></div></div></section>
+    <section class="contact-enquiry content-section" id="pertanyaan"><div class="container"><SectionHeading label="Enquiry Form">How can we help?</SectionHeading><p>Tell us what you need and we&apos;ll help with your product or service enquiry.</p>{product && <p class="selected-products"><strong>Selected products:</strong> {product}</p>}<EnquiryForm client:load product={product} /></div></section></div>
+</Site>

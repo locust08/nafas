@@ -3,7 +3,7 @@
 import { useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { SolidIcon } from './shared/solid-icon';
-import { distributorCount, distributorStates, type Distributor } from '@/lib/nafas/distributors';
+import type { Distributor, DistributorState } from '@/lib/nafas/distributors';
 import './distributor-directory.css';
 
 export type DistributorLabels = {
@@ -26,7 +26,8 @@ function mapLinks(distributor: Distributor, state: string) {
   };
 }
 
-export function DistributorDirectory({ labels }: { labels: DistributorLabels }) {
+export function DistributorDirectory({ labels, states: distributorStates }: { labels: DistributorLabels; states: DistributorState[] }) {
+  const distributorCount = distributorStates.reduce((total, state) => total + state.distributors.length, 0);
   const [active, setActive] = useState('all');
   const visible = distributorStates.filter((state) => active === 'all' || state.slug === active);
   const shown = visible.reduce((total, state) => total + state.distributors.length, 0);

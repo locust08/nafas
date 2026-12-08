@@ -1,0 +1,17 @@
+---
+import Site from "@/layouts/Site.astro";
+import { PortableText } from "emdash/ui";
+import { ArrowLeft } from 'lucide-react';
+import { assets } from "@/lib/nafas/en/assets";
+import Breadcrumbs from "@/components/astro/Breadcrumbs.astro";
+import Media from "@/components/astro/Media.astro";
+import CallToAction from "@/components/astro/CallToAction.astro";
+import { getArticle } from "@/lib/cms";
+
+const article = await getArticle(Astro.params.slug ?? "", "en", Astro);
+if (!article) return Astro.rewrite("/en/404");
+---
+
+<Site title={article.title} description={article.excerpt} ogType="article">
+<article class="container article article-page"><Breadcrumbs items={[{label:"News & Media",href:"/en/berita-media"},{label:article.title}]} /><p class="eyebrow">{article.category}</p><h1>{article.title}</h1><p>{article.excerpt}</p><Media src={article.image ?? assets.services} alt="Fertilizer supply chain operations" /><div class="article-body"><PortableText value={article.content} /><a class="text-link" href="/en/berita-media"><ArrowLeft size={18} />Back to News & Media</a></div></article><CallToAction />
+</Site>

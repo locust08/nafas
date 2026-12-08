@@ -1,0 +1,10 @@
+---
+import ButtonLink from "./ButtonLink.astro";
+import SectionHeading from "./SectionHeading.astro";
+const en = Astro.currentLocale === "en";
+---
+{en ? (
+	<section class="cta container"><SectionHeading label="Let's Work Together" center>Looking for a reliable fertilizer supply partner?</SectionHeading><p>Contact us to discuss your needs or any enquiries.</p><ButtonLink href="/en/hubungi-kami">Contact Us</ButtonLink></section>
+) : (
+	<section class="cta container"><SectionHeading label="Mari Bekerjasama" center>Mencari rakan pembekal baja yang boleh dipercayai?</SectionHeading><p>Hubungi kami untuk membincangkan keperluan anda atau sebarang pertanyaan.</p><ButtonLink href="/hubungi-kami">Hubungi Kami</ButtonLink></section>
+)}

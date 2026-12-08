@@ -1,0 +1,6 @@
+---
+import { ArrowRight } from "lucide-react";
+interface Props { href: string; outline?: boolean }
+const { href, outline = false } = Astro.props;
+---
+<a class={`button ${outline ? "button-outline" : ""}`} href={href}><slot /><ArrowRight size={20} aria-hidden="true" /></a>

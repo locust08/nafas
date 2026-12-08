@@ -1,0 +1,8 @@
+---
+// Slots: default (body copy), "title" (rich title, else the `title` prop), "before-title", "action".
+import Media from "./Media.astro";
+interface Props { title?: string; image: string; foreground?: string; class?: string }
+const { title, image, foreground, class: className = "" } = Astro.props;
+const productHero = className.includes("product-category-hero");
+---
+<section class={`page-hero ${className}`}><Media src={image} priority class="hero-background" sizes={productHero ? "100vw" : undefined} />{foreground && <Media src={foreground} priority class="product-hero-bags" sizes="(max-width: 767px) 100vw, 68vw" />}<div class="container hero-copy"><slot name="before-title" /><h1>{Astro.slots.has("title") ? <slot name="title" /> : title}</h1><div><slot /></div><slot name="action" /></div></section>

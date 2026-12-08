@@ -1,0 +1,9 @@
+---
+import Site from "@/layouts/Site.astro";
+import ButtonLink from "@/components/astro/ButtonLink.astro";
+Astro.response.status = 404;
+---
+
+<Site title="Page not found">
+<section class="container empty-state article-page"><h1>Page not found</h1><p>The page you are looking for is unavailable.</p><ButtonLink href="/en">Back to Home</ButtonLink></section>
+</Site>
