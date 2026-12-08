@@ -82,9 +82,9 @@ body .career-benefit-grid .career-benefit{transform:skewX(-6deg)}
 @media(min-width:1300px){.career-story-arrow.previous{left:calc(50% - var(--card) / 2 - 205px)}.career-story-arrow.next{left:calc(50% + var(--card) / 2 + 205px)}}
 .career-story-arrow svg{width:22px;height:22px}
 .career-story-dots{display:flex;justify-content:center;gap:4px;margin-top:28px}
-.career-story-dots button{width:24px;height:24px;padding:0;border:0;background:none;display:grid;place-items:center;cursor:pointer}
-.career-story-dots button:before{content:'';width:12px;height:12px;border-radius:50%;background:#d3e3bb;transition:background .3s ease,transform .3s ease}
-.career-story-dots button.is-active:before{background:var(--green);transform:scale(1.2)}
+.career-story-dots button{width:20px;height:24px;padding:0;border:0;background:none;display:grid;place-items:center;cursor:pointer}
+.career-story-dots button:before{content:'';width:8px;height:8px;border-radius:50%;background:#d3e3bb;transition:background .3s ease,transform .3s ease}
+.career-story-dots button.is-active:before{background:var(--green);transform:scale(1.25)}
 .career-story-arrow:focus-visible,.career-read-more:focus-visible,.career-story-dots button:focus-visible{outline:3px solid var(--green-dark);outline-offset:3px}
 @media(max-width:1099px){
   .career-story-carousel{--card:calc(100% - 120px)}

@@ -342,7 +342,26 @@ body main .career-page .career-banner{background:#fff}
 body main .career-page .career-banner .hero-copy,body main .career-page .career-banner .hero-copy p{text-shadow:none}
 body main .career-page .career-banner .hero-copy>div p{color:var(--muted)}
 @media(min-width:768px){body main .career-page .career-banner .hero-background img{transform:translateX(12%);mask-image:linear-gradient(90deg,transparent,#000 24%)}}
+/* BugHerd #78: same banner height as other pages on tablet and mobile; tighter copy keeps the button visible (#66) */
 @media(max-width:1099px){
-  body main .career-page .page-hero.career-banner{height:auto;min-height:600px;max-height:none}
-  body main .career-page .career-banner .hero-copy{height:auto;padding-bottom:64px}
+  body main .career-page .career-banner .hero-copy{padding-top:112px;padding-bottom:0}
+  body main .career-page .career-banner .hero-copy h1{font-size:34px;margin-bottom:12px}
+  body main .career-page .career-banner .hero-copy p{font-size:14px;line-height:1.55}
+  body main .career-page .career-banner .hero-copy>div p{margin:0 0 10px}
 }
+@media(max-width:1023px){body main .career-page .page-hero.career-banner{height:600px;min-height:600px}}
+@media(max-width:767px){
+  body main .career-page .career-banner .hero-copy h1{font-size:30px}
+  body main .career-page .career-banner .hero-copy p{font-size:13.5px}
+}
+
+@media(max-width:359px){
+  body main .career-page .career-banner .hero-copy{padding-top:96px}
+  body main .career-page .career-banner .hero-copy h1{font-size:26px}
+  body main .career-page .career-banner .hero-copy p{font-size:12.5px;line-height:1.5}
+  body main .career-page .career-banner .hero-copy>div p{margin-bottom:8px}
+}
+
+/* BugHerd #75: Pengedar banner photo shifted right so the heading is clear of the warehouse */
+body main .distributor-page .distributor-banner{background:#fff}
+@media(min-width:768px){body main .distributor-page .distributor-banner .hero-background img{transform:translateX(13%);mask-image:linear-gradient(90deg,transparent,#000 24%)}}
