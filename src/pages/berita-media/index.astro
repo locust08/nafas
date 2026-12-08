@@ -1,0 +1,18 @@
+---
+import Site from "@/layouts/Site.astro";
+import { ArrowRight } from 'lucide-react';
+import { assets } from '@/lib/nafas/assets';
+import Breadcrumbs from "@/components/astro/Breadcrumbs.astro";
+import SectionHeading from "@/components/astro/SectionHeading.astro";
+import Media from "@/components/astro/Media.astro";
+import CallToAction from "@/components/astro/CallToAction.astro";
+import { getArticles } from "@/lib/cms";
+
+const title = 'Berita & Media';
+const description = 'Berita, pengiktirafan dan inisiatif NAFAS Bajakimia Sdn Bhd.';
+const articles = await getArticles("ms", Astro);
+---
+
+<Site title={title} description={description}>
+<div class="news-page"><section class="page-hero news-banner"><Media src="/sites/nafas/assets/news-farmland.webp" class="hero-background" priority sizes="100vw" /><div class="container hero-copy"><Breadcrumbs items={[{label:'Berita & Media'}]} /><p class="eyebrow">Berita &amp; Media</p><h1>Berita dan <span class="accent">Inisiatif</span><br />Terkini NAFAS Bajakimia</h1><p>Perkembangan, pengiktirafan dan cerita daripada rantaian bekalan pertanian negara.</p></div></section><section class="container content-section news-listing"><SectionHeading label="Berita Terkini">Cerita daripada NAFAS Bajakimia</SectionHeading><p>Ketahui perkembangan syarikat serta inisiatif dalam menyokong sektor pertanian.</p><div class="news-grid">{articles.map(article => <article class="news-card reveal"><a href={`/berita-media/${article.slug}`} aria-label={article.title}><Media src={article.image ?? assets.services} alt="Operasi rantaian bekalan baja NAFAS Bajakimia" class="hover-media" /></a><div class="news-card-content"><p class="eyebrow">{article.category}</p><h3><a href={`/berita-media/${article.slug}`}>{article.title}</a></h3><p>{article.excerpt}</p><a class="text-link" href={`/berita-media/${article.slug}`}>Baca Selanjutnya <ArrowRight size={18} /></a></div></article>)}</div></section><CallToAction /></div>
+</Site>

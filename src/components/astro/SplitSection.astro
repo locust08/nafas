@@ -1,0 +1,8 @@
+---
+import Media from "./Media.astro";
+import SectionHeading from "./SectionHeading.astro";
+interface Props { label?: string; title?: string; image: string; imageAlt?: string; reverse?: boolean; class?: string }
+const { label, title, image, imageAlt = "", reverse = false, class: className = "" } = Astro.props;
+const mapImage = image === "/sites/nafas/assets/depot-map.webp";
+---
+<section class={`split-section ${reverse ? "reverse" : ""} ${className}`}><div class="container split-grid"><div class="split-copy"><SectionHeading label={label}>{Astro.slots.has("title") ? <slot name="title" /> : title}</SectionHeading><slot /></div><Media src={image} alt={imageAlt} class="split-media" sizes={mapImage ? "(max-width: 767px) 85vw, 48vw" : undefined} /></div></section>

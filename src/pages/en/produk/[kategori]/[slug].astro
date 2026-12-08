@@ -1,0 +1,30 @@
+---
+import Site from "@/layouts/Site.astro";
+import { ArrowRight } from 'lucide-react';
+import { ProductTestimonials } from "@/components/sites/nafas/en/products/testimonials";
+import Breadcrumbs from "@/components/astro/Breadcrumbs.astro";
+import ButtonLink from "@/components/astro/ButtonLink.astro";
+import CallToAction from "@/components/astro/CallToAction.astro";
+import SectionHeading from "@/components/astro/SectionHeading.astro";
+import { ProductGrid } from "@/components/sites/nafas/en/products/catalog";
+import { ProductGallery } from "@/components/sites/nafas/en/products/gallery";
+import { ProductCertificates } from "@/components/sites/nafas/en/products/certificates";
+import '@/components/sites/nafas/inner-pages.css';
+import styles from '@/components/sites/nafas/products/products.module.css';
+import { getCategories, getProduct, getProducts, getTestimonials } from "@/lib/cms";
+
+const { kategori = "", slug = "" } = Astro.params;
+const [product, categories, products, testimonials] = await Promise.all([getProduct(slug, "en", Astro), getCategories("en", Astro), getProducts("en", Astro), getTestimonials("en", Astro)]);
+const category = categories.find((item) => item.slug === kategori);
+if (!product || !category || product.category !== kategori) return Astro.rewrite("/en/404");
+const related = products.filter((item) => item.category === kategori && item.slug !== slug).slice(0, 4);
+const title = product.name;
+const description = `Information and specifications for ${product.name} from NAFAS Bajakimia. Contact us for product enquiries.`;
+---
+
+<Site title={title} description={description}>
+<div class="figma-page product-inner-page"><div class={`wide-container ${styles.detailWrap}`}><div class={styles.detailBreadcrumb}><Breadcrumbs items={[{ label: "Products", href: "/en/produk" }, { label: category.name, href: `/en/produk/${kategori}` }, { label: product.name === category.name ? `Information ${product.name}` : product.name }]} /></div><section class={`product-detail ${styles.detailGrid}`}>
+    <ProductGallery client:load name={product.name} images={[product.imageUrl ?? "/sites/nafas/figma/product-bag.png", product.backImageUrl ?? "/sites/nafas/figma/product-back.png"]} />
+    <div class={styles.detailInfo}><h1 class={styles.detailTitle}>{product.name}</h1><p><strong>Product Category:</strong> {category.name}</p>{product.specs.length ? <table class={`product-specs ${styles.specs}`}><caption class="sr-only">Specifications {product.name}</caption><tbody>{product.specs.map((spec) => <tr><th scope="row">{spec.label}</th><td>{spec.value}</td></tr>)}</tbody></table> : <p class={styles.description}>Please contact us for blended fertilizer formulations and specifications.</p>}{product.description && <p class={styles.description}>{product.description}</p>}{product.note && <p class={styles.description}>{product.note}</p>}<div class="actions"><ButtonLink href={`/en/hubungi-kami?produk=${encodeURIComponent(product.name)}`}>Send Enquiry</ButtonLink>{product.brochureUrl ? <a class="button product-brochure-button" href={product.brochureUrl} download>Download Brochure<ArrowRight aria-hidden="true" /></a> : <button class="button product-brochure-button" type="button" disabled title="Brochure not yet available">Download Brochure<ArrowRight aria-hidden="true" /></button>}</div><details class={styles.documents}><summary>Product Documents</summary><p class="product-document-unavailable">The brochure, Material Safety Data Sheet (MSDS) and Certificate of Analysis (COA) are not yet available for download. Please contact us for product documents.</p></details></div>
+  </section></div><ProductCertificates client:visible /><ProductTestimonials client:visible items={testimonials} /><section class={`container ${styles.related}`}><SectionHeading label="Products" center>Related <span class="green">Products</span></SectionHeading><ProductGrid items={related} categories={categories} /></section><CallToAction /></div>
+</Site>

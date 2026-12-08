@@ -1,23 +1,19 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { categories, getCategory, productHref, type FertilizerProduct } from '@/lib/nafas/products';
+import { productHref, type FertilizerProduct, type ProductCategory } from '@/lib/nafas/products';
 import { Media, SectionHeading } from '../shared/sections';
 import styles from './products.module.css';
 
-export function CategoryNavigation({ active }: { active?: string }) {
-  return <nav aria-label="Kategori produk" className="category-tabs">{categories.map((category) => <Link key={category.slug} href={`/produk/${category.slug}`} aria-current={active === category.slug ? 'page' : undefined}>{category.name}</Link>)}</nav>;
-}
-
-export function ProductCard({ product, listing = false }: { product: FertilizerProduct; listing?: boolean }) {
-  const category = getCategory(product.category);
+export function ProductCard({ product, categories, listing = false }: { product: FertilizerProduct; categories: ProductCategory[]; listing?: boolean }) {
+  const category = categories.find((item) => item.slug === product.category);
   return <Link href={productHref(product)} className={`product-card ${styles.card} ${listing ? styles.listingCard : ""}`}>
-    <Media src="/sites/nafas/figma/product-bag.png" alt={`Contoh pembungkusan ${product.name}`} />
+    <Media src={product.imageUrl ?? "/sites/nafas/figma/product-bag.png"} alt={`Contoh pembungkusan ${product.name}`} />
     <p>{category?.name}</p><h3>{product.name}</h3><span className={listing ? styles.cardAction : "sr-only"}>Maklumat Produk</span>
   </Link>;
 }
 
-export function ProductGrid({ items, listing = false }: { items: FertilizerProduct[]; listing?: boolean }) {
-  return <div className={`product-grid ${styles.grid} ${listing ? styles.categoryGrid : ""}`}>{items.map((product) => <ProductCard product={product} key={product.slug} listing={listing} />)}</div>;
+export function ProductGrid({ items, categories, listing = false }: { items: FertilizerProduct[]; categories: ProductCategory[]; listing?: boolean }) {
+  return <div className={`product-grid ${styles.grid} ${listing ? styles.categoryGrid : ""}`}>{items.map((product) => <ProductCard product={product} categories={categories} key={product.slug} listing={listing} />)}</div>;
 }
 
 const audience = [

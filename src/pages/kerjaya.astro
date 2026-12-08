@@ -1,0 +1,16 @@
+---
+import Site from "@/layouts/Site.astro";
+import { CareerExperience } from '@/components/sites/nafas/career-experience';
+import ButtonLink from "@/components/astro/ButtonLink.astro";
+import PageHero from "@/components/astro/PageHero.astro";
+import '@/components/sites/nafas/inner-pages.css';
+
+const title = 'Kerjaya';
+const description = 'Kerjaya dan peluang bersama NAFAS Bajakimia Sdn Bhd.';
+---
+
+<Site title={title} description={description}>
+<div class="nafas-inner career-page"><PageHero image="/sites/nafas/assets/career-teamwork.webp" class="career-banner image-content-banner"><Fragment slot="title">Mungkin Di Sinilah<br /><span class="accent">Perjalanan Anda Bermula.</span></Fragment><Fragment slot="before-title"><p class="eyebrow">Kerjaya</p></Fragment><Fragment slot="action"><ButtonLink href="/hubungi-kami">Lihat Peluang Kerjaya</ButtonLink></Fragment><p>Setiap orang mempunyai perjalanan kerjaya yang berbeza. Ada yang baru memulakan langkah pertama, ada juga yang bersedia untuk mencuba sesuatu yang baharu.</p><p>Apa pun perjalanan anda, kami mengalu-alukan anda untuk mengenali NAFAS Bajakimia dan meneroka peluang untuk berkembang bersama kami.</p><p>Siapa tahu, langkah seterusnya mungkin bermula di sini.</p></PageHero>
+    <CareerExperience client:load locale="ms" />
+  </div>
+</Site>

@@ -1,0 +1,28 @@
+---
+import Site from "@/layouts/Site.astro";
+import CallToAction from "@/components/astro/CallToAction.astro";
+import PageHero from "@/components/astro/PageHero.astro";
+import SectionHeading from "@/components/astro/SectionHeading.astro";
+import { ProductAudience, ProductBenefits, ProductGrid } from '@/components/sites/nafas/products/catalog';
+import styles from '@/components/sites/nafas/products/products.module.css';
+import { getCategories, getCategory, getProducts } from "@/lib/cms";
+
+const slug = Astro.params.kategori ?? "";
+const [category, categories, products] = await Promise.all([getCategory(slug, "ms", Astro), getCategories("ms", Astro), getProducts("ms", Astro)]);
+if (!category) return Astro.rewrite("/404");
+const items = products.filter((product) => product.category === category.slug);
+const pages = Math.max(1, Math.ceil(items.length / 12));
+const requested = Number(Astro.url.searchParams.get("page"));
+const page = Number.isInteger(requested) && requested > 0 ? Math.min(requested, pages) : 1;
+const visibleItems = items.slice((page - 1) * 12, page * 12);
+// The CMS "Hero introduction" field overrides the default copy.
+const description = category.intro ?? (category.slug === 'baja-tunggal'
+    ? 'NAFAS Bajakimia Sdn. Bhd. menyediakan rangkaian Baja Tunggal yang lengkap untuk memenuhi keperluan nutrien tanaman secara khusus di sektor pertanian dan perladangan di seluruh Malaysia. Produk yang ditawarkan merangkumi Urea Prill (UP), Urea Granular (UG), Muriate of Potash (MOP), Phosphate Rock (CIRP / ERP), Ammonium Sulphate (AS), Ammonium Chloride (AC), Borate (B), Zeolite (Zeo), Ground Magnesium Limestone (GML), Calcium Magnesium Carbonate (Dolomite), Kieserite (Kies) dan Magnesium Oxide (MgO), yang diformulasikan selaras dengan piawaian industri dan keperluan nutrien tanaman yang berbeza.'
+    : `NAFAS Bajakimia Sdn. Bhd. menyediakan rangkaian ${category.name} untuk memenuhi keperluan sektor pertanian dan perladangan di seluruh Malaysia. Setiap produk diformulasikan selaras dengan piawaian industri dan keperluan nutrien tanaman yang berbeza.`);
+const title = category.name;
+const metaDescription = `Rangkaian ${category.name} NAFAS Bajakimia. Terokai maklumat dan spesifikasi produk untuk keperluan pertanian anda.`;
+---
+
+<Site title={title} description={metaDescription}>
+<div class="figma-page product-category-page"><PageHero title={category.name} image="/sites/nafas/figma/category-background.png" foreground="/sites/nafas/figma/category-bags.png" class="product-category-hero"><p>{description}</p></PageHero><ProductAudience /><ProductBenefits /><section class={`container ${styles.listing}`}><SectionHeading label="Produk" center>Rangkaian <span class="green">{category.name}</span></SectionHeading><ProductGrid items={visibleItems} categories={categories} />{pages > 1 && <nav class={styles.pagination} aria-label="Halaman produk">{page > 1 ? <a href={page === 2 ? `/produk/${category.slug}` : `/produk/${category.slug}?page=${page - 1}`}>Sebelumnya</a> : <span aria-disabled="true">Sebelumnya</span>}{Array.from({ length: pages }, (_, index) => index + 1).map(number => <a href={number === 1 ? `/produk/${category.slug}` : `/produk/${category.slug}?page=${number}`} aria-current={page === number ? 'page' : undefined}>{number}</a>)}{page < pages ? <a href={`/produk/${category.slug}?page=${page + 1}`}>Seterusnya</a> : <span aria-disabled="true">Seterusnya</span>}</nav>}</section><CallToAction /></div>
+</Site>

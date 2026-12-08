@@ -1,0 +1,18 @@
+---
+import Site from "@/layouts/Site.astro";
+import { ArrowRight } from 'lucide-react';
+import { assets } from "@/lib/nafas/en/assets";
+import Breadcrumbs from "@/components/astro/Breadcrumbs.astro";
+import SectionHeading from "@/components/astro/SectionHeading.astro";
+import Media from "@/components/astro/Media.astro";
+import CallToAction from "@/components/astro/CallToAction.astro";
+import { getArticles } from "@/lib/cms";
+
+const title = 'News & Media';
+const description = 'News, recognition and initiatives from NAFAS Bajakimia Sdn Bhd.';
+const articles = await getArticles("en", Astro);
+---
+
+<Site title={title} description={description}>
+<div class="news-page"><section class="page-hero news-banner"><Media src="/sites/nafas/assets/news-farmland.webp" class="hero-background" priority sizes="100vw" /><div class="container hero-copy"><Breadcrumbs items={[{label:"News & Media"}]} /><p class="eyebrow">News &amp; Media</p><h1>News and <span class="accent">Initiatives</span><br />from NAFAS Bajakimia</h1><p>Developments, recognition and stories from the nation&apos;s agricultural supply chain.</p></div></section><section class="container content-section news-listing"><SectionHeading label="Latest News">Stories from NAFAS Bajakimia</SectionHeading><p>Discover company developments and initiatives supporting the agricultural sector.</p><div class="news-grid">{articles.map(article => <article class="news-card reveal"><a href={`/en/berita-media/${article.slug}`} aria-label={article.title}><Media src={article.image ?? assets.services} alt="NAFAS Bajakimia fertilizer supply chain operations" class="hover-media" /></a><div class="news-card-content"><p class="eyebrow">{article.category}</p><h3><a href={`/en/berita-media/${article.slug}`}>{article.title}</a></h3><p>{article.excerpt}</p><a class="text-link" href={`/en/berita-media/${article.slug}`}>Read More <ArrowRight size={18} /></a></div></article>)}</div></section><CallToAction /></div>
+</Site>

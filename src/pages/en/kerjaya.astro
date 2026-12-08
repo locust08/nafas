@@ -1,0 +1,16 @@
+---
+import Site from "@/layouts/Site.astro";
+import { CareerExperience } from '@/components/sites/nafas/career-experience';
+import ButtonLink from "@/components/astro/ButtonLink.astro";
+import PageHero from "@/components/astro/PageHero.astro";
+import '@/components/sites/nafas/inner-pages.css';
+
+const title = 'Careers';
+const description = 'Careers and opportunities at NAFAS Bajakimia Sdn Bhd.';
+---
+
+<Site title={title} description={description}>
+<div class="nafas-inner career-page"><PageHero image="/sites/nafas/assets/career-teamwork.webp" class="career-banner image-content-banner"><Fragment slot="title">Your Journey May<br /><span class="accent">Begin Here.</span></Fragment><Fragment slot="before-title"><p class="eyebrow">Careers</p></Fragment><Fragment slot="action"><ButtonLink href="/en/hubungi-kami">View Career Opportunities</ButtonLink></Fragment><p>Everyone has a different career journey. Some are just taking their first step, while others are ready to try something new.</p><p>Whatever your journey, we welcome you to get to know NAFAS Bajakimia and explore opportunities to grow with us.</p><p>Who knows, your next step may start here.</p></PageHero>
+    <CareerExperience client:load locale="en" />
+  </div>
+</Site>

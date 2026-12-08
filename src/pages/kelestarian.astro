@@ -1,0 +1,28 @@
+---
+import Site from "@/layouts/Site.astro";
+import Image from 'next/image';
+import ButtonLink from "@/components/astro/ButtonLink.astro";
+import CallToAction from "@/components/astro/CallToAction.astro";
+import Media from "@/components/astro/Media.astro";
+import PageHero from "@/components/astro/PageHero.astro";
+import SectionHeading from "@/components/astro/SectionHeading.astro";
+import '@/components/sites/nafas/inner-pages.css';
+import { MonthlyPosters, ReportLibrary } from '@/components/sites/nafas/education-resources';
+import { getEducationContent } from "@/lib/cms";
+
+const title = 'Kelestarian';
+const description = 'Komitmen NAFAS Bajakimia terhadap pertanian lestari, operasi bertanggungjawab dan pendidikan komuniti.';
+const content = await getEducationContent("ms", Astro);
+const approaches = [{title:'Operasi yang Terkawal',text:'Kami amalkan proses operasi jelas terkawal, pastikan kecekapan, keselamatan dan pematuhan.',icon:'approach-operations'},{title:'Rantaian bekalan mampan',text:'Pendekatan sumber pelbagai dan logistik nasional sokong bekalan baja bertanggungjawab.',icon:'approach-supply'},{title:'Pematuhan Piawaian',text:'Pemeriksaan dalaman dan kawalan kualiti pastikan produk sesuai industri.',icon:'approach-standards'}];
+---
+
+<Site title={title} description={description}>
+<div class="nafas-inner sustainability-page figma-page">
+    <PageHero title="Komitmen Kami terhadap Pertanian Lestari" image="/sites/nafas/figma/sustainability-hero.png"><Fragment slot="action"><ButtonLink href="#laporan">Muat Turun Laporan Kelestarian 2025</ButtonLink></Fragment><p>NAFAS Bajakimia Sdn. Bhd. komited dalam menyokong kelestarian sektor pertanian melalui operasi yang bertanggungjawab, pengurusan rantaian bekalan yang berstruktur dan pematuhan piawaian industri. Pendekatan kami menekankan kesinambungan bekalan, kecekapan sumber dan sokongan jangka panjang kepada keselamatan makanan negara.</p></PageHero>
+    <blockquote class="quote container sustainability-quote">“ <small>Kami</small> <strong>percaya kelestarian dicapai</strong> <small>melalui</small> <strong>tadbir urus yang kukuh,</strong> kecekapan sumber <small>dan</small> <strong>komitmen berterusan</strong> <small>terhadap</small> <strong>piawaian industri.</strong> ”<cite>— NAFAS Bajakimia Sdn. Bhd.</cite></blockquote>
+    <section class="sustainability-approach container"><div class="approach-copy"><SectionHeading label="Pendekatan Kami"><span class="accent">Bagaimana</span> Kami Mengintegrasikan Kelestarian</SectionHeading><p>Pendekatan kelestarian NAFAS Bajakimia fokus operasi berstruktur dan kecekapan sumber.</p><div class="approach-list">{approaches.map(({title,text,icon}) => <article><span class="approach-icon"><Image src={`/sites/nafas/figma/${icon}.svg`} alt="" width={icon === 'approach-standards' ? 36 : icon === 'approach-operations' ? 44.838 : 44} height={44} /></span><div><h3>{title}</h3><p>{text}</p></div></article>)}</div></div><div class="sustainability-farmer"><Media src="/sites/nafas/figma/sustainability-ghost.png" class="sustainability-ghost reveal" /><Media src="/sites/nafas/figma/sustainability-farmer.png" alt="Peladang memeriksa hasil tanaman" class="sustainability-front reveal" /></div></section>
+    <section id="poster-bulanan" class="educational-section content-section"><div class="container"><SectionHeading label="Pendidikan & Komuniti" center>Poster Bulanan</SectionHeading><p class="center">Melalui penerbitan berkala kami, NAFAS Bajakimia berkongsi ilmu yang memberi inspirasi kepada komuniti dalam alam sekitar.</p><MonthlyPosters client:visible items={content.posters} /></div></section>
+    <section id="laporan" class="educational-section content-section"><div class="container"><SectionHeading label="Pendidikan & Komuniti" center>Laporan Kelestarian</SectionHeading><p class="center">Ketahui lebih lanjut mengenai usaha kelestarian kami dan impak kepada alam sekitar serta komuniti.</p><ReportLibrary client:visible items={content.reports} /></div></section>
+    <CallToAction />
+  </div>
+</Site>

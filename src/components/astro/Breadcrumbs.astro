@@ -1,0 +1,6 @@
+---
+interface Props { items: { label: string; href?: string }[] }
+const { items } = Astro.props;
+const en = Astro.currentLocale === "en";
+---
+<nav aria-label={en ? "Breadcrumbs" : "Jejak halaman"} class="breadcrumbs"><a href={en ? "/en" : "/"}>{en ? "Home" : "Utama"}</a>{items.map((item) => <span><span aria-hidden="true"> / </span>{item.href ? <a href={item.href}>{item.label}</a> : <span aria-current="page">{item.label}</span>}</span>)}</nav>

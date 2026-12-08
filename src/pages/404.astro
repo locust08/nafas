@@ -1,0 +1,9 @@
+---
+import Site from "@/layouts/Site.astro";
+import ButtonLink from "@/components/astro/ButtonLink.astro";
+Astro.response.status = 404;
+---
+
+<Site title="Halaman tidak ditemui">
+<section class="container empty-state article-page"><h1>Halaman tidak ditemui</h1><p>Halaman yang anda cari tidak tersedia.</p><ButtonLink href="/">Kembali ke Utama</ButtonLink></section>
+</Site>
