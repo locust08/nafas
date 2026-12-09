@@ -1,18 +1,17 @@
 'use client';
-import { useState } from 'react';
+import { useRef, useState, type KeyboardEvent } from 'react';
 import Image from 'next/image';
-import { ArrowLeft, ArrowRight, Quote } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Quote, X } from 'lucide-react';
 import { SolidIcon } from '@/components/sites/nafas/shared/solid-icon';
-import { assets } from '@/lib/nafas/assets';
 import { Media, SectionHeading } from './shared/sections';
 import './career-experience.css';
 
 const benefits = [
-  { icon: 'holiday' as const, image: '/sites/nafas/assets/career-teamwork.webp', en: ['Flexible Working Hours', 'We understand the importance of balancing work and personal life. Flexible working hours help our people manage their time more effectively.'], ms: ['Waktu Kerja Fleksibel', 'Kami memahami kepentingan mengimbangi kerja dan kehidupan peribadi. Waktu kerja fleksibel membantu warga kerja kami mengurus masa dengan lebih berkesan.'] },
-  { icon: 'learning' as const, image: '/sites/nafas/career/gallery-1.jpg', en: ['Learning & Development', 'We encourage our people to keep learning, enhance their skills and explore their potential through various learning and development opportunities.'], ms: ['Pembelajaran & Pembangunan', 'Kami menggalakkan warga kerja terus belajar, meningkatkan kemahiran dan meneroka potensi diri melalui pelbagai peluang pembelajaran dan pembangunan.'] },
-  { icon: 'building' as const, image: assets.warehouse, en: ['Industry Exposure & Experience', 'Gain practical experience in the fertiliser and agriculture industry while exploring different aspects of business and operations.'], ms: ['Pendedahan & Pengalaman Industri', 'Dapatkan pengalaman praktikal dalam industri baja dan pertanian sambil meneroka pelbagai aspek perniagaan dan operasi.'] },
-  { icon: 'health' as const, image: '/sites/nafas/career/gallery-3.jpg', en: ['Facilities for Our People', "Enjoy facilities such as a gym and childcare centre that support our people's wellbeing and everyday needs."], ms: ['Kemudahan untuk Warga Kerja', 'Nikmati kemudahan seperti gim dan pusat jagaan kanak-kanak yang menyokong kesejahteraan dan keperluan harian warga kerja.'] },
-  { icon: 'team' as const, image: '/sites/nafas/career/gallery-2.jpg', en: ['Team Building & Staff Activities', 'Various staff activities and programmes are organised to strengthen relationships, encourage teamwork and create meaningful experiences together.'], ms: ['Aktiviti Pasukan & Staf', 'Pelbagai aktiviti dan program staf dianjurkan untuk mengeratkan hubungan, menggalakkan kerjasama berpasukan dan mencipta pengalaman bermakna bersama.'] },
+  { icon: 'holiday' as const, image: '/sites/nafas/career/perk-flexible.webp', en: ['Flexible Working Hours', 'We understand the importance of balancing work and personal life. Flexible working hours help our people manage their time more effectively.'], ms: ['Waktu Kerja Fleksibel', 'Kami memahami kepentingan mengimbangi kerja dan kehidupan peribadi. Waktu kerja fleksibel membantu warga kerja kami mengurus masa dengan lebih berkesan.'] },
+  { icon: 'learning' as const, image: '/sites/nafas/career/perk-learning.webp', en: ['Learning & Development', 'We encourage our people to keep learning, enhance their skills and explore their potential through various learning and development opportunities.'], ms: ['Pembelajaran & Pembangunan', 'Kami menggalakkan warga kerja terus belajar, meningkatkan kemahiran dan meneroka potensi diri melalui pelbagai peluang pembelajaran dan pembangunan.'] },
+  { icon: 'building' as const, image: '/sites/nafas/career/perk-industry.webp', en: ['Industry Exposure & Experience', 'Gain practical experience in the fertiliser and agriculture industry while exploring different aspects of business and operations.'], ms: ['Pendedahan & Pengalaman Industri', 'Dapatkan pengalaman praktikal dalam industri baja dan pertanian sambil meneroka pelbagai aspek perniagaan dan operasi.'] },
+  { icon: 'health' as const, image: '/sites/nafas/career/perk-facilities.webp', en: ['Facilities for Our People', "Enjoy facilities such as a gym and childcare centre that support our people's wellbeing and everyday needs."], ms: ['Kemudahan untuk Warga Kerja', 'Nikmati kemudahan seperti gim dan pusat jagaan kanak-kanak yang menyokong kesejahteraan dan keperluan harian warga kerja.'] },
+  { icon: 'team' as const, image: '/sites/nafas/career/perk-teamwork.webp', en: ['Team Building & Staff Activities', 'Various staff activities and programmes are organised to strengthen relationships, encourage teamwork and create meaningful experiences together.'], ms: ['Aktiviti Pasukan & Staf', 'Pelbagai aktiviti dan program staf dianjurkan untuk mengeratkan hubungan, menggalakkan kerjasama berpasukan dan mencipta pengalaman bermakna bersama.'] },
 ];
 // Two justified rows. `shape` is the photo's own proportion, so nothing is cropped.
 const gallery = [
@@ -90,12 +89,37 @@ function CareerTestimonials({ locale }: { locale: 'en' | 'ms' }) {
   </div></section>;
 }
 
+function GalleryLightbox({ locale }: { locale: 'en' | 'ms' }) {
+  const photos = gallery.flat();
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [index, setIndex] = useState<number | null>(null);
+  const en = locale === 'en';
+  const photo = index === null ? null : photos[index];
+  function open(next: number) { setIndex(next); dialog.current?.showModal(); }
+  function step(direction: 1 | -1) { setIndex(value => value === null ? value : (value + direction + photos.length) % photos.length); }
+  function onKeyDown(event: KeyboardEvent) {
+    if (event.key === 'ArrowLeft') { event.preventDefault(); step(-1); }
+    if (event.key === 'ArrowRight') { event.preventDefault(); step(1); }
+  }
+  return <>
+    <div className="career-mosaic">{gallery.map(row => <div className="career-mosaic-row" key={row[0].src}>{row.map(item => <figure className={`career-mosaic-item is-${item.shape}`} key={item.src}><Media src={item.src} sizes="(max-width: 767px) 100vw, 50vw" alt={item[locale]} /><figcaption>{item.title[locale]}</figcaption><button type="button" className="career-mosaic-open" aria-label={`${en ? 'View full photo' : 'Lihat gambar penuh'}: ${item.title[locale]}`} onClick={() => open(photos.indexOf(item))} /></figure>)}</div>)}</div>
+    <dialog ref={dialog} className={`career-lightbox is-${photo?.shape ?? 'photo'}`} aria-label={en ? 'Photo viewer' : 'Pemapar gambar'} onKeyDown={onKeyDown} onClick={event => { if (event.target === event.currentTarget) dialog.current?.close(); }} onClose={() => setIndex(null)}>
+      <button type="button" className="career-lightbox-close" aria-label={en ? 'Close photo' : 'Tutup gambar'} onClick={() => dialog.current?.close()}><X /></button>
+      {photo && <>
+        <div className="career-lightbox-stage"><Media key={photo.src} src={photo.src} alt={photo[locale]} sizes="(max-width: 767px) 94vw, 1200px" /></div>
+        <button type="button" className="career-lightbox-arrow is-previous" aria-label={en ? 'Previous photo' : 'Gambar sebelumnya'} onClick={() => step(-1)}><ArrowLeft /></button>
+        <button type="button" className="career-lightbox-arrow is-next" aria-label={en ? 'Next photo' : 'Gambar seterusnya'} onClick={() => step(1)}><ArrowRight /></button>
+      </>}
+    </dialog>
+  </>;
+}
+
 export function CareerExperience({ locale }: { locale: 'en' | 'ms' }) {
   const en = locale === 'en';
   return <>
     <section className="career-life content-section"><div className="container">
       <div className="reveal"><SectionHeading label={en ? 'Life at NAFAS' : 'Kehidupan di NAFAS'} center>{en ? 'Good people. Shared purpose.' : 'Insan hebat. Matlamat bersama.'}</SectionHeading><p className="career-section-intro">{en ? 'A glimpse of the people, places and moments that bring us together.' : 'Sekilas pandang insan, tempat dan detik yang menyatukan kami.'}</p></div>
-      <div className="career-mosaic">{gallery.map(row => <div className="career-mosaic-row" key={row[0].src}>{row.map(item => <figure className={`career-mosaic-item is-${item.shape}`} key={item.src}><Media src={item.src} sizes="(max-width: 767px) 100vw, 50vw" alt={item[locale]} /><figcaption>{item.title[locale]}</figcaption></figure>)}</div>)}</div>
+      <GalleryLightbox locale={locale} />
     </div></section>
     <section className="career-perks content-section"><div className="container"><div className="reveal"><SectionHeading label={en ? 'Perks & Benefits' : 'Faedah & Manfaat'} center>{en ? 'A little more for you.' : 'Lebih lagi untuk anda.'}</SectionHeading><p className="career-section-intro">{en ? 'Support for your wellbeing, your ambitions and your everyday life.' : 'Sokongan untuk kesejahteraan, cita-cita dan kehidupan harian anda.'}</p></div><div className="career-benefit-grid">{benefits.map(({ icon, image, ...item }) => { const [title, description] = item[locale]; return <article className="career-benefit reveal" key={title}><Media src={image} sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw" /><div className="career-benefit-copy"><span className="career-benefit-icon"><SolidIcon name={icon} /></span><h3>{title}</h3><p>{description}</p></div></article>; })}</div></div></section>
     <CareerTestimonials locale={locale} />

@@ -9,3 +9,9 @@
 
 New uploads to Drive do not appear by themselves: add the files under `public/sites/nafas/posters` and list them in
 `src/lib/nafas/posters.ts`, then redeploy.
+
+## Kerjaya gallery and benefit cards
+
+- Gallery photos open in a full-size viewer (arrows, keys, close on outside click or Esc). Photo fills the box, no title.
+- The five benefit cards no longer reuse gallery, banner or warehouse photos. Each has its own AI-generated image
+  (DBee Nano Banana Pro) in `public/sites/nafas/career/perk-*.webp`. The people shown are not real staff.
