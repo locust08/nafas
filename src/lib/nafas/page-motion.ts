@@ -82,7 +82,7 @@ export function registerPageMotion(root: HTMLElement, register: Register) {
     { selector: '.sustainability-ghost', variant: 'diagonal-left', duration: 1200 },
     { selector: '.sustainability-front', variant: 'diagonal-right', delay: 120, duration: 1200 },
   ]);
-  groups('.monthly-poster-card,.sustainability-report', 'up', 120);
+  groups('.monthly-poster-gallery,.sustainability-report', 'up', 120);
   groups('.news-card', 'diagonal-left', 120);
 
   root.querySelectorAll<HTMLElement>('.article-page').forEach(article => {
