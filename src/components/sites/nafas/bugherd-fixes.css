@@ -378,7 +378,8 @@ body .resource-dialog.poster-preview-dialog[open]{display:block;width:min(640px,
 .poster-slider-track::-webkit-scrollbar{display:none}
 .poster-slide{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always}
 .poster-slide .media{position:relative;height:min(72dvh,calc((94vw - 40px) * 1.414))}
-.poster-slide .media img{object-fit:contain}
+/* BugHerd #83: the Cloudflare build sets object-fit:cover inline, so this needs priority. */
+.poster-slide .media img{object-fit:contain!important}
 .poster-slider-arrow{position:absolute;top:50%;translate:0 -50%;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:var(--green);color:#fff;box-shadow:0 4px 14px #0004;cursor:pointer}
 .poster-slider-arrow.is-previous{left:4px}.poster-slider-arrow.is-next{right:4px}
 .resource-dialog .poster-slider-arrow:disabled{opacity:0;cursor:default}
