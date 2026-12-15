@@ -25,7 +25,7 @@ export const newsItems: NewsItem[] = [
     title: 'NAFAS hasil baja premium teknologi NPE tingkat hasil tanaman',
     excerpt: {
       ms: 'NAFAS melancarkan baja Premium Care berteknologi NPE di MAHA 2026 dan memeterai perjanjian penyelidikan dua tahun dengan MARDI.',
-      en: 'NAFAS launched its NPE-technology Premium Care fertiliser at MAHA 2026 and signed a two-year research agreement with MARDI.',
+      en: 'NAFAS launched its NPE-technology Premium Care fertilizer at MAHA 2026 and signed a two-year research agreement with MARDI.',
     },
   },
   {
@@ -34,7 +34,7 @@ export const newsItems: NewsItem[] = [
     title: 'NAFAS Bajakimia lancar buku panduan pembajaan',
     excerpt: {
       ms: 'Buku panduan pembajaan tanaman komoditi, hasil kerjasama dengan UiTM Melaka kampus Jasin, dilancarkan di festival Agro Madani Peladang, Muar.',
-      en: 'A fertiliser guide book for commodity crops, developed with UiTM Melaka (Jasin campus), was launched at the Agro Madani Peladang festival in Muar.',
+      en: 'A fertilizer guide book for commodity crops, developed with UiTM Melaka (Jasin campus), was launched at the Agro Madani Peladang festival in Muar.',
     },
   },
   {
