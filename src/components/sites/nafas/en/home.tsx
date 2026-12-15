@@ -86,9 +86,9 @@ export function HomePage() {
         </div>
       </section>
     </div>
-    <section className="capacity reveal"><SectionHeading label="Expertise / Capabilities" center>Our Expertise <span className="accent">dalam</span> The Nation&apos;s Fertilizer Supply Chain</SectionHeading><Media src={assets.capacity} className="capacity-image" alt="Agricultural facilities and supply chain" /><div className="metrics container">{[[350000,"Total Capacity"],[200000,"Strategic Import Capacity"],[220000,"Packaging Capacity"]].map(([number,label]) => <div className="metric" key={label}><CountUp value={Number(number)} suffix=" MT" /><span>{label}</span></div>)}</div></section>
+    <section className="capacity reveal"><SectionHeading label="Expertise / Capabilities" center>Our Expertise <span className="accent">in</span> the Nation&apos;s Fertilizer Supply Chain</SectionHeading><Media src={assets.capacity} className="capacity-image" alt="Agricultural facilities and supply chain" /><div className="metrics container">{[[350000,"Total Capacity"],[200000,"Strategic Import Capacity"],[220000,"Packaging Capacity"]].map(([number,label]) => <div className="metric" key={label}><CountUp value={Number(number)} suffix=" MT" /><span>{label}</span></div>)}</div></section>
     <section className="location split-section reveal"><div className="container split-grid"><HomeMap /><div className="split-copy"><SectionHeading label="Our Location">A Closer Network for <span className="accent">the Whole Nation</span></SectionHeading><p>We operate throughout Malaysia with a network of depots and distribution centres to ensure consistent and reliable fertilizer supply.</p></div></div></section>
-    <section className="background-section reveal"><Media src={assets.values} /><div className="container"><div className="split-copy"><SectionHeading label="Values That Drive Change"><span className="accent">Driven by</span> pengalaman,<br /><span className="accent">disokong</span> kepercayaan</SectionHeading><p>We ensure a stable supply of quality fertilizers through integrated operations and a strong nationwide network, supporting sustainable agricultural growth.</p></div></div></section>
+    <section className="background-section reveal"><Media src={assets.values} /><div className="container"><div className="split-copy"><SectionHeading label="Values That Drive Change"><span className="accent">Driven by</span> experience,<br /><span className="accent">backed by</span> trust</SectionHeading><p>We ensure a stable supply of quality fertilizers through integrated operations and a strong nationwide network, supporting sustainable agricultural growth.</p></div></div></section>
     <section className="wide-container expertise-grid" aria-label="NAFAS Bajakimia Expertise">
       {expertise.map((item) => {
         const iconSrc = `/sites/nafas/figma/bugherd-v3-1/${item.icon}.svg`;
@@ -108,7 +108,7 @@ export function HomePage() {
     <section className="background-section planet-section reveal">
       <Media src={assets.planet} className="planet-visual" alt="Agricultural landscape at dusk" sizes="100vw" />
       <div className="container"><div className="split-copy">
-        <SectionHeading label="For Our Planet"><span className="accent">Our Commitment</span> Sustainability for Food Security</SectionHeading>
+        <SectionHeading label="For Our Planet"><span className="accent">Our Commitment</span> to Sustainability and Food Security</SectionHeading>
         <p>We support sustainable agriculture through responsible fertilizers, efficient supply chains and standards compliance for national productivity and food security.</p>
         <ButtonLink href="/en/kelestarian">Learn More</ButtonLink>
       </div></div>
@@ -116,7 +116,7 @@ export function HomePage() {
     <section className="news-section">
       <Media src={asset(105)} className="news-landscape" alt="" sizes="100vw" />
       <div className="container">
-        <SectionHeading label="Latest News" center><span className="accent">News</span> and <span className="accent">inisiatif</span> from NBK</SectionHeading>
+        <SectionHeading label="Latest News" center><span className="accent">News</span> and <span className="accent">initiatives</span> from NBK</SectionHeading>
         <div className="center"><ButtonLink href="/en/berita-media">Learn More</ButtonLink></div>
         <div className="home-news-layout">
           {articles.slice(0, 1).map((article) => <article className="home-news-featured reveal" key={article.slug}>

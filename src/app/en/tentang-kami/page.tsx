@@ -99,7 +99,7 @@ export default function AboutPage() {
     </section>
 
     <section id="nilai-teras" className="content-section wide-container about-values-section">
-      <SectionHeading label="Core Values" center><span className="accent">Our Commitment</span> to Ensuring a Fertilizer Supply of <span className="accent">berkualiti</span></SectionHeading>
+      <SectionHeading label="Core Values" center><span className="accent">Our Commitment</span> to Ensuring a Fertilizer Supply of <span className="accent">Quality</span></SectionHeading>
       <p className="center">By combining industry expertise with efficient operations management, we ensure every process contributes to productivity.</p>
       <div className="about-values">{values.map(({ title, text, image, icon }) => <article className="about-value" key={title}>
         <Media src={asset(image)} className="hover-media" alt="" />

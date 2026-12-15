@@ -10,7 +10,7 @@ import { partnerLogoBox } from '@/lib/nafas/partner-logo-size';
 
 const expertise = [
   { image:19, icon:'ship', title:'Kepakaran Pembekalan Urea Berskala Besar', text:'Mengkhusus dalam pengimportan, pengedaran baja Urea berskala besar.' },
-  { image:107, icon:'building', title:'Kebolehpercayaan Disokong Institusi dan Industri', text:'Beroperasi di bawah NAFAS dengan tadbir urus kukuh dan kestabilan jangka Panjang.' },
+  { image:107, icon:'building', title:'Kebolehpercayaan Disokong Institusi dan Industri', text:'Beroperasi di bawah NAFAS dengan tadbir urus kukuh dan kestabilan jangka panjang.' },
   { image:58, icon:'truck', title:'Kawalan Rantaian Bekalan Bersepadu', text:'Pengurusan sumber hingga pengedaran memastikan bekalan boleh dipercayai.' },
   { image:6, icon:'sprout', title:'Pengalaman Terbukti Selama Beberapa Dekad', text:'Pengalaman lebih 50 tahun dalam rangkaian bekalan baja dan pertanian.' },
 ];
