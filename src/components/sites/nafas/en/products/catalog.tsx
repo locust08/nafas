@@ -1,5 +1,6 @@
 // Generated from the BM design source by scripts/generate-english.mjs.
 import Link from 'next/link';
+import { hasProductPhoto, productImages } from '@/lib/nafas/product-photos';
 import Image from 'next/image';
 import { categories, getCategory, productHref, type FertilizerProduct } from "@/lib/nafas/en/products";
 import { Media, SectionHeading } from '../shared/sections';
@@ -12,7 +13,7 @@ export function CategoryNavigation({ active }: { active?: string }) {
 export function ProductCard({ product, listing = false }: { product: FertilizerProduct; listing?: boolean }) {
   const category = getCategory(product.category);
   return <Link href={productHref(product)} className={`product-card ${styles.card} ${listing ? styles.listingCard : ""}`}>
-    <Media src="/sites/nafas/figma/product-bag.png" alt={`Sample packaging ${product.name}`} />
+    <Media src={productImages(product.slug)[0]} alt={hasProductPhoto(product.slug) ? `Packaging ${product.name}` : ''} />
     <p>{category?.name}</p><h3>{product.name}</h3><span className={listing ? styles.cardAction : "sr-only"}>Product Details</span>
   </Link>;
 }
