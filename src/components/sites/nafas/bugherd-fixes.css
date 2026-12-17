@@ -404,3 +404,8 @@ body .resource-dialog.poster-preview-dialog[open]{display:block;width:min(640px,
 .news-filter button:focus-visible{outline:2px solid var(--green-dark);outline-offset:-2px}
 .news-empty{margin:56px 0;text-align:center;color:#5f6b61;font-size:18px}
 body .news-page .news-card-content h3 a{color:inherit}
+
+/* About banner: show the corporate video in its natural colours (no red overlay/tint) */
+body .about-page .corporate-banner{background:#000}
+body .about-page .corporate-banner:after{content:none;display:none}
+body .about-page .corporate-banner .hero-video{filter:none}

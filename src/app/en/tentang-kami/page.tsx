@@ -77,7 +77,7 @@ function FactMarker({ icon }: { icon: keyof typeof factIcons }) {
 export default function AboutPage() {
   return <div className="nafas-inner about-page">
     <section className="corporate-banner">
-      <HeroVideo poster="/sites/nafas/assets/about-dividend-2024-poster.jpg" src="/sites/nafas/assets/about-dividend-2024.mp4" />
+      <HeroVideo poster="/sites/nafas/assets/about-corporate-2026-poster.jpg" src="/sites/nafas/assets/about-corporate-2026.mp4" />
     </section>
 
     <section id="gambaran-syarikat" className="about-overview">
