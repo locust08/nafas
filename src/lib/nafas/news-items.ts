@@ -15,12 +15,7 @@ export type NewsItem = {
 
 export const newsItems: NewsItem[] = [
   {
-    id: 'pengiktirafan-kecemerlangan-operasi', tab: 'news', slug: 'pengiktirafan-kecemerlangan-operasi', image: '/sites/nafas/assets/371c-851a-4b26d6336a36e7952c542973e5ce1fee.webp',
-    title: '', // taken from the article data of each language
-    excerpt: { ms: '', en: '' },
-  },
-  {
-    id: 'bharian-npe', tab: 'media', outlet: 'Berita Harian', date: '2026-09-03', image: '/sites/nafas/news/bharian-premium-care.webp',
+    id: 'bharian-npe', tab: 'media', outlet: 'Berita Harian', date: '2026-09-03', image: '/sites/nafas/news/bharian-original.webp',
     url: 'https://www.bharian.com.my/amp/berita/nasional/2026/09/1617758/nafas-hasil-baja-premium-teknologi-npe-tingkat-hasil-tanaman',
     title: 'NAFAS hasil baja premium teknologi NPE tingkat hasil tanaman',
     excerpt: {
@@ -29,7 +24,7 @@ export const newsItems: NewsItem[] = [
     },
   },
   {
-    id: 'sinarharian-buku-panduan', tab: 'media', outlet: 'Sinar Harian', date: '2026-05-18', image: '/sites/nafas/news/sinarharian-buku-panduan.webp',
+    id: 'sinarharian-buku-panduan', tab: 'media', outlet: 'Sinar Harian', date: '2026-05-18', image: '/sites/nafas/news/sinarharian-original.webp',
     url: 'https://www.sinarharian.com.my/ampArticle/780544',
     title: 'NAFAS Bajakimia lancar buku panduan pembajaan',
     excerpt: {
@@ -38,7 +33,7 @@ export const newsItems: NewsItem[] = [
     },
   },
   {
-    id: 'malaysiagazette-baja-super', tab: 'media', outlet: 'MalaysiaGazette', date: '2025-08-02', image: '/sites/nafas/news/malaysiagazette-baja-super.webp',
+    id: 'malaysiagazette-baja-super', tab: 'media', outlet: 'MalaysiaGazette', date: '2025-08-02', image: '/sites/nafas/news/malaysiagazette-original.webp',
     url: 'https://malaysiagazette.com/2025/08/02/nafas-perkenal-produk-wajah-baharu-baja-super-peladang/',
     title: 'NAFAS perkenal produk, wajah baharu Baja Super Peladang',
     excerpt: {
@@ -47,7 +42,7 @@ export const newsItems: NewsItem[] = [
     },
   },
   {
-    id: 'astroawani-baja-isi-rumah', tab: 'media', outlet: 'Astro AWANI', image: '/sites/nafas/news/astroawani-baja-isi-rumah.webp',
+    id: 'astroawani-baja-isi-rumah', tab: 'media', outlet: 'Astro AWANI', image: '/sites/nafas/news/astroawani-original.webp',
     url: 'https://www.astroawani.com/berita-malaysia/nafas-lancar-baja-berskala-kecil-jenama-peladang-untuk-tanaman-isi-rumah-375611',
     title: 'NAFAS lancar baja berskala kecil jenama Peladang untuk tanaman isi rumah',
     excerpt: { ms: '', en: '' },
