@@ -1018,14 +1018,14 @@ export const products: FertilizerProduct[] = [
     "note": "Sila sahkan kandungan NPK dan spesifikasi terkini dengan pasukan kami sebelum membuat pesanan."
   },
   {
-    "slug": "urea-mop",
-    "name": "Urea + MOP",
+    "slug": "as-ac-mop",
+    "name": "AS/AC + MOP",
     "category": "baja-campuran",
     "specs": []
   },
   {
-    "slug": "urea-phosphate-rock-mop",
-    "name": "Urea + Phosphate Rock + MOP",
+    "slug": "as-ac-phosphate-rock-mop",
+    "name": "AS/AC + Phosphate Rock + MOP",
     "category": "baja-campuran",
     "specs": []
   }

@@ -410,3 +410,19 @@ body .news-page .news-card-content h3 a{color:inherit}
 body .about-page .corporate-banner{background:#000}
 body .about-page .corporate-banner:after{content:none;display:none}
 body .about-page .corporate-banner .hero-video{filter:none}
+
+/* #91: client product banner. Bags sit on the bottom-right corner as in the supplied 1920x1047 artwork.
+   --bags-space is the visible bag height plus a gap; it keeps the copy clear of the bags at every width. */
+body main .figma-page .product-category-hero{--bags-space:calc(25.4vw + 24px);height:auto;min-height:54.53vw;max-height:none}
+body main .figma-page .product-category-hero .hero-copy{padding-bottom:var(--bags-space)}
+body main .figma-page .product-category-hero .hero-background:after{content:none}
+body main .figma-page .product-category-hero .product-hero-bags{left:auto;right:0;top:auto;bottom:0;width:65.3125vw;height:auto;aspect-ratio:1254 / 669;max-width:none;max-height:none}
+/* Narrow screens: anchor the field to the bottom so the horizon stays below the copy; the sky colour fills the rest. */
+@media(max-width:1023px){
+  body main .figma-page .product-category-hero{min-height:650px;background:#edeffd}
+  body main .figma-page .product-category-hero .hero-background{top:auto;bottom:0;height:calc(var(--bags-space) / .44);-webkit-mask-image:linear-gradient(transparent,#000 35%);mask-image:linear-gradient(transparent,#000 35%)}
+}
+@media(max-width:767px){
+  body main .figma-page .product-category-hero{--bags-space:calc(min(120vw,640px) * .39 + 32px)}
+  body main .figma-page .product-category-hero .product-hero-bags{right:auto;left:max(8%,calc(100% - 640px));width:min(120vw,640px)}
+}
