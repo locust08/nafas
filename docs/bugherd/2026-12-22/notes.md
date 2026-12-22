@@ -9,3 +9,4 @@ Notes
 - Scope (all product pages, both blends, address change) chosen by the user.
 - Old files category-background.png and category-bags.png are no longer used; left in the repo.
 - The supplied bag artwork contains spelling errors ("POSTASH", "MOOO AMMONIUM"); used as supplied.
+- The first deploy returned 404 for the old #92 addresses: the inline nextConfig in vite.config.ts replaces next.config.ts in the Cloudflare build. The rules now live in src/lib/nafas/redirects.ts and are passed to both configs.

@@ -4,6 +4,7 @@ import { cloudflare } from "@cloudflare/vite-plugin";
 import { createHash } from "node:crypto";
 import { patchCssModules } from "vite-css-modules";
 import path from "node:path";
+import { siteRedirects } from "./src/lib/nafas/redirects";
 
 export default defineConfig({
   plugins: [
@@ -11,6 +12,7 @@ export default defineConfig({
     vinext({
       nextConfig: {
         devIndicators: false,
+        redirects: siteRedirects,
       },
     }),
     cloudflare({
