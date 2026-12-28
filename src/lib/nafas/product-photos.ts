@@ -27,6 +27,8 @@ const photos: Record<string, string[]> = {
   'peladang-25-p25': ['peladang-25-p25'],
   nexbooster: ['nexbooster'],
   'baja-organik': ['baja-organik'],
+  'premium-care-34-plus': ['premium-care-34-plus'],
+  'premium-care-5': ['premium-care-5'],
 };
 
 export function hasProductPhoto(slug: string): boolean {

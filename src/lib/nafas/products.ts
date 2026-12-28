@@ -1018,6 +1018,69 @@ export const products: FertilizerProduct[] = [
     "note": "Sila sahkan kandungan NPK dan spesifikasi terkini dengan pasukan kami sebelum membuat pesanan."
   },
   {
+    "slug": "premium-care-34-plus",
+    "name": "Premium Care 34+",
+    "category": "baja-organik",
+    "specs": [
+      {
+        "label": "Kandungan Nutrien",
+        "value": "10:4:20:2MgO+TE+Zeo+NPE"
+      },
+      {
+        "label": "Ciri",
+        "value": "Berasaskan tumbuhan, perapi tanah, penstabil pH"
+      },
+      {
+        "label": "Pembungkusan",
+        "value": "25kg/bag"
+      }
+    ],
+    "note": "Sila sahkan kandungan NPK dan spesifikasi terkini dengan pasukan kami sebelum membuat pesanan."
+  },
+  {
+    "slug": "premium-care-5",
+    "name": "Premium Care 5",
+    "category": "baja-organik",
+    "specs": [
+      {
+        "label": "Nutrien Utama",
+        "value": "NPK (±5%)"
+      },
+      {
+        "label": "Kandungan Organik",
+        "value": "≥ 50%"
+      },
+      {
+        "label": "Bentuk Fizikal",
+        "value": "Serbuk Halus"
+      },
+      {
+        "label": "Kelembapan",
+        "value": "≤ 30%"
+      },
+      {
+        "label": "Paras pH",
+        "value": "7.5–8.5"
+      },
+      {
+        "label": "CEC",
+        "value": "± 25–35 cmol(+)/kg"
+      },
+      {
+        "label": "Nisbah C/N",
+        "value": "≤ 25:1"
+      },
+      {
+        "label": "CFU",
+        "value": "≥ 10⁷ CFU/g"
+      },
+      {
+        "label": "Pembungkusan",
+        "value": "25kg/bag"
+      }
+    ]
+  },
+  {
     "slug": "as-ac-mop",
     "name": "AS/AC + MOP",
     "category": "baja-campuran",
