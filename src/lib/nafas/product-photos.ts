@@ -24,6 +24,7 @@ const photos: Record<string, string[]> = {
   'super-45d-s45d': ['super-45d-s45d'],
   'super-34-s34': ['super-34-s34'],
   'super-ultra-k': ['super-ultra-k'],
+  'peladang-25-p25': ['peladang-25-p25'],
   nexbooster: ['nexbooster'],
   'baja-organik': ['baja-organik'],
 };
