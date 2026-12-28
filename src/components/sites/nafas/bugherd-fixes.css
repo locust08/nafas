@@ -254,7 +254,7 @@ body .overview .farmer-layer{--farmer-radius:clamp(36px,4.32vw,83px);border-radi
 }
 
 /* Shared Figma roles and archive navigation, in both languages. */
-body .site-header .brand{aspect-ratio:211/87}
+body .site-header .brand-logo{display:block;aspect-ratio:211/87}
 body .site-header .brand img{height:100%;object-fit:contain}
 body .footer-brand img{width:clamp(220px,14.427083vw,277px);height:auto;aspect-ratio:277/108;object-fit:cover;object-position:50% 38%;max-width:100%}
 body .site-footer h2{font-family:var(--font-heading),sans-serif;font-size:clamp(18px,1.145833vw,22px);font-weight:500;line-height:1.2}
@@ -268,7 +268,7 @@ body .sustainability-page .poster-navigation{min-width:0}
 body .sustainability-page .resource-empty{min-height:80px}
 body .sustainability-page .monthly-poster-grid{height:auto;overflow-y:hidden}
 
-body .site-header .brand{position:relative;overflow:hidden}
+body .site-header .brand-logo{position:relative;overflow:hidden}
 body .site-header .brand img.brand-white{position:absolute;left:-.15%;top:-.57%;width:111.85%;max-width:none;height:100.28%;object-fit:fill}
 
 /* BugHerd #47/#48: year label above a solid-icon box; the timeline line runs through the box centre */
@@ -426,3 +426,14 @@ body main .figma-page .product-category-hero .product-hero-bags{left:auto;right:
   body main .figma-page .product-category-hero{--bags-space:calc(min(120vw,640px) * .39 + 32px)}
   body main .figma-page .product-category-hero .product-hero-bags{right:auto;left:max(8%,calc(100% - 640px));width:min(120vw,640px)}
 }
+
+/* BugHerd #95, #96: SSM registration number under the header and footer logos.
+   Left offsets and sizes match the word NAFAS in the last text line of each logo image.
+   The smaller header padding makes room for it without a taller header. */
+.brand>a,.footer-brand>a{display:block;width:fit-content;max-width:100%}
+.site-header .brand>a{width:100%}
+.ssm-number{display:block;white-space:nowrap;font-family:var(--font-heading),sans-serif;font-weight:500;line-height:1}
+body .site-header .header-inner{padding-block:clamp(4px,.260417vw,5px)}
+body .site-header .ssm-number{margin:2px 0 0 2%;font-size:clamp(8px,.489583vw,9.4px)}
+body .site-header .brand>a:has(.brand-white)+.ssm-number{margin-left:.9%}
+body .footer-brand .ssm-number{width:clamp(220px,14.427083vw,277px);max-width:100%;margin-top:6px;padding-left:clamp(10.1px,.664063vw,12.75px);font-size:clamp(10px,.651042vw,12.5px)}
