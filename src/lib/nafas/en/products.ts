@@ -1028,6 +1028,38 @@ export const products: FertilizerProduct[] = [
         "value": "10:4:20:2MgO+TE+Zeo+NPE"
       },
       {
+        "label": "Total Nitrogen (N)",
+        "value": "10.0%"
+      },
+      {
+        "label": "Available Phosphate (P₂O₅)",
+        "value": "4.0%"
+      },
+      {
+        "label": "Soluble Potash (K₂O)",
+        "value": "20.0%"
+      },
+      {
+        "label": "Magnesium Oxide (MgO)",
+        "value": "2.0%"
+      },
+      {
+        "label": "Trace Elements (TE)",
+        "value": "B, Zn & Cu"
+      },
+      {
+        "label": "Zeolite",
+        "value": "0.5%"
+      },
+      {
+        "label": "Nutrient Protection Enhancer (NPE)",
+        "value": "Plant-Based Technology"
+      },
+      {
+        "label": "Technology",
+        "value": "MAP Based, Zeolite Enriched, NPE Technology™"
+      },
+      {
         "label": "Features",
         "value": "Plant based, soil conditioner, pH stabilizer"
       },
@@ -1035,8 +1067,7 @@ export const products: FertilizerProduct[] = [
         "label": "Packaging",
         "value": "25kg/bag"
       }
-    ],
-    "note": "Please confirm the current NPK content and specifications with our team before ordering."
+    ]
   },
   {
     "slug": "premium-care-5",

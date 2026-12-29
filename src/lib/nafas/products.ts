@@ -1027,6 +1027,38 @@ export const products: FertilizerProduct[] = [
         "value": "10:4:20:2MgO+TE+Zeo+NPE"
       },
       {
+        "label": "Jumlah Nitrogen (N)",
+        "value": "10.0%"
+      },
+      {
+        "label": "Fosfat Tersedia (P₂O₅)",
+        "value": "4.0%"
+      },
+      {
+        "label": "Potasy Larut (K₂O)",
+        "value": "20.0%"
+      },
+      {
+        "label": "Magnesium Oksida (MgO)",
+        "value": "2.0%"
+      },
+      {
+        "label": "Unsur Surih (TE)",
+        "value": "B, Zn & Cu"
+      },
+      {
+        "label": "Zeolit",
+        "value": "0.5%"
+      },
+      {
+        "label": "Nutrient Protection Enhancer (NPE)",
+        "value": "Teknologi Berasaskan Tumbuhan"
+      },
+      {
+        "label": "Teknologi",
+        "value": "Berasaskan MAP, Diperkaya Zeolit, NPE Technology™"
+      },
+      {
         "label": "Ciri",
         "value": "Berasaskan tumbuhan, perapi tanah, penstabil pH"
       },
@@ -1034,8 +1066,7 @@ export const products: FertilizerProduct[] = [
         "label": "Pembungkusan",
         "value": "25kg/bag"
       }
-    ],
-    "note": "Sila sahkan kandungan NPK dan spesifikasi terkini dengan pasukan kami sebelum membuat pesanan."
+    ]
   },
   {
     "slug": "premium-care-5",
