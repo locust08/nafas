@@ -10,6 +10,11 @@ const shim = (file) => fileURLToPath(new URL(`./src/shims/${file}`, import.meta.
 
 export default defineConfig({
 	output: "server",
+	// BugHerd #92: blend products renamed from Urea to AS/AC; keep the old links working.
+	redirects: Object.fromEntries(["", "/en"].flatMap((locale) => [
+		[`${locale}/produk/baja-campuran/urea-mop`, `${locale}/produk/baja-campuran/as-ac-mop`],
+		[`${locale}/produk/baja-campuran/urea-phosphate-rock-mop`, `${locale}/produk/baja-campuran/as-ac-phosphate-rock-mop`],
+	])),
 	adapter: cloudflare(),
 	// Bahasa Melayu is the default (unprefixed) locale; English lives under /en.
 	i18n: {

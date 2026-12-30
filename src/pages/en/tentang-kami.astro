@@ -71,11 +71,11 @@ const factIcons = {
 <Site title={title} description={description}>
 <div class="nafas-inner about-page">
     <section class="corporate-banner">
-      <HeroVideo client:load poster="/sites/nafas/assets/about-dividend-2024-poster.jpg" src="/sites/nafas/assets/about-dividend-2024.mp4" />
+      <HeroVideo client:load poster="/sites/nafas/assets/about-corporate-2026-poster.jpg" src="/sites/nafas/assets/about-corporate-2026.mp4" />
     </section>
 
     <section id="gambaran-syarikat" class="about-overview">
-      <Media src="/sites/nafas/assets/company-overview-factory.png" class="hero-background" />
+      <Media src="/sites/nafas/assets/company-overview-factory.webp" class="hero-background" />
       <div class="container"><div class="overview-text">
         <SectionHeading label="Company Overview">Supplying the Nation&apos;s Fertilizers Since <span class="accent">1974</span></SectionHeading>
         <p>Since 1974, NAFAS Bajakimia has managed fertilizer importing, manufacturing, transport and distribution through PPK branches across Malaysia.</p>
@@ -93,7 +93,7 @@ const factIcons = {
     </section>
 
     <section id="nilai-teras" class="content-section wide-container about-values-section">
-      <SectionHeading label="Core Values" center><span class="accent">Our Commitment</span> to Ensuring a Fertilizer Supply of <span class="accent">berkualiti</span></SectionHeading>
+      <SectionHeading label="Core Values" center><span class="accent">Our Commitment</span> to Ensuring a Fertilizer Supply of <span class="accent">Quality</span></SectionHeading>
       <p class="center">By combining industry expertise with efficient operations management, we ensure every process contributes to productivity.</p>
       <div class="about-values">{values.map(({ title, text, image, icon }) => <article class="about-value">
         <Media src={asset(image)} class="hover-media" alt="" />
@@ -102,23 +102,23 @@ const factIcons = {
     </section>
 
     <section id="visi-misi" class="purpose-section content-section">
-      <Media src="/sites/nafas/figma/purpose-background.png" class="hero-background" />
+      <Media src="/sites/nafas/figma/purpose-background.webp" class="hero-background" />
       <div class="container">
         <div class="purpose-heading"><SectionHeading label="Vision, Mission & Purpose"><span class="accent">Direction</span> and Principles Guiding Our Operations</SectionHeading><p>Our principles guide every decision and action, ensuring our vision, mission and services support the growth and needs of the nation&apos;s agricultural sector.</p></div>
         <div class="purpose-grid">
-          <article class="purpose-card purpose-card-wide"><Media src="/sites/nafas/figma/purpose-wide.png" class="hero-background" /><div><h3>Why We Exist</h3><ul><li>Supporting farmers and agriculture with reliable fertilizer supply.</li><li>Contributing to food security and long-term agricultural growth.</li><li>Backed by the National Farmers Organisation (NAFAS).</li><li>Operating with professionalism and operational excellence.</li></ul></div></article>
-          <article class="purpose-card flag-card purpose-vision"><Media src="/sites/nafas/figma/vision-v31.png" class="hero-background" /><div><h3>Vision</h3><p>A farmers&apos; organisation leading the fertilizer market.</p></div></article>
-          <article class="purpose-card flag-card purpose-mission"><Media src="/sites/nafas/figma/mission-v31.png" class="hero-background" /><div><h3>Mission</h3><p>Offering the Best Products and Services to Customers and Business Partners.</p></div></article>
+          <article class="purpose-card purpose-card-wide"><Media src="/sites/nafas/figma/purpose-wide.webp" class="hero-background" /><div><h3>Why We Exist</h3><ul><li>Supporting farmers and agriculture with reliable fertilizer supply.</li><li>Contributing to food security and long-term agricultural growth.</li><li>Backed by the National Farmers Organisation (NAFAS).</li><li>Operating with professionalism and operational excellence.</li></ul></div></article>
+          <article class="purpose-card flag-card purpose-vision"><Media src="/sites/nafas/figma/vision-v31.webp" class="hero-background" /><div><h3>Vision</h3><p>A farmers&apos; organisation leading the fertilizer market.</p></div></article>
+          <article class="purpose-card flag-card purpose-mission"><Media src="/sites/nafas/figma/mission-v31.webp" class="hero-background" /><div><h3>Mission</h3><p>Offering the Best Products and Services to Customers and Business Partners.</p></div></article>
         </div>
       </div>
     </section>
 
     <section id="carta-organisasi" class="content-section leadership-section">
-      <div class="container"><SectionHeading label="Organisation Chart" center><span class="accent">Leadership</span> Driving Our Operations</SectionHeading><p class="center">NAFAS Bajakimia&apos;s leadership combines strategic, operational and agronomic expertise to achieve shared goals.</p><article class="ceo-panel"><Media src="/sites/nafas/figma/ceo-portrait.png" class="hero-background" alt="Zalifudin bin Md Arshad, Chief Executive Officer" /><div><h3>Chief Executive Officer</h3><p>Zalifudin bin Md Arshad</p></div></article></div>
+      <div class="container"><SectionHeading label="Organisation Chart" center><span class="accent">Leadership</span> Driving Our Operations</SectionHeading><p class="center">NAFAS Bajakimia&apos;s leadership combines strategic, operational and agronomic expertise to achieve shared goals.</p><article class="ceo-panel"><Media src="/sites/nafas/figma/ceo-portrait.webp" class="hero-background" alt="Zalifudin bin Md Arshad, Chief Executive Officer" /><div><h3>Chief Executive Officer</h3><p>Zalifudin bin Md Arshad</p></div></article></div>
       <div class="wide-container department-grid">{departments.map(({ name, image }) => <article class="department-card"><Media src={`/sites/nafas/figma/${image}`} alt={`Team ${name}`} sizes="(max-width: 767px) 100vw, 20vw" /><h3>{name}</h3></article>)}</div>
     </section>
 
-    <section class="milestone-section content-section"><Media src="/sites/nafas/figma/milestone.png" class="hero-background" /><MilestoneCarousel client:visible items={milestones} /></section>
+    <section class="milestone-section content-section"><Media src="/sites/nafas/figma/milestone.webp" class="hero-background" /><MilestoneCarousel client:visible items={milestones} /></section>
 
     <section id="fakta-korporat" class="corporate-facts content-section">
       <Media src={asset(83)} class="hero-background" />

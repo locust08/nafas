@@ -43,6 +43,7 @@ const basePath = english ? path.replace(/^\/en(?=\/|$)/, "") || "/" : path;
 const enPath = "/en" + (basePath === "/" ? "" : basePath);
 
 const categories = await getCategories(locale, Astro);
+const siteUrl = (process.env.NAFAS_SITE_URL ?? "").trim();
 const whatsApp = (process.env.NAFAS_WHATSAPP_NUMBER ?? "").trim();
 const whatsAppValid = /^\d{8,15}$/.test(whatsApp);
 
@@ -74,6 +75,8 @@ const whatsAppIcon = "M20.52 3.48A11.86 11.86 0 0012.05 0C5.47 0 .12 5.35.12 11.
 		<link rel="icon" href="/icon.png" type="image/png" />
 		<link rel="alternate" hreflang="ms-MY" href={new URL(basePath, Astro.url).href} />
 		<link rel="alternate" hreflang="en-MY" href={new URL(enPath, Astro.url).href} />
+		<link rel="alternate" hreflang="x-default" href={new URL(basePath, Astro.url).href} />
+		{siteUrl && <link rel="canonical" href={new URL(path, siteUrl).href} />}
 		<Font cssVariable="--font-body" preload />
 		<Font cssVariable="--font-heading" preload />
 		<Font cssVariable="--font-circular" />

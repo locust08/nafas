@@ -107,6 +107,13 @@ const collections = [
       { slug: 'description', label: 'Description', type: 'text' },
       { slug: 'image', label: 'Poster image', type: 'image', translatable: false },
       { slug: 'image_path', label: 'Poster image path (legacy)', type: 'string', translatable: false },
+      {
+        slug: 'slides', label: 'Posters for this month', type: 'repeater', translatable: false,
+        validation: { subFields: [
+          { slug: 'image_path', label: 'Image path or URL', type: 'string', required: true },
+          { slug: 'title', label: 'Headline', type: 'string', required: true },
+        ] },
+      },
       { slug: 'sample', label: 'Sample content', type: 'boolean', translatable: false },
     ],
   },
@@ -168,7 +175,7 @@ const content = {
   }))),
   posters: ms.resources.fallback.posters.flatMap((p) => {
     const e = en.resources.fallback.posters.find((x) => x.id === p.id);
-    const shared = { year: p.year, month: p.month, image_path: p.image, sample: !!p.sample };
+    const shared = { year: p.year, month: p.month, image_path: p.image, slides: p.slides?.map((s) => ({ image_path: s.image, title: s.title })), sample: !!p.sample };
     return pair(`poster-${p.id}`, null, { title: p.title, description: p.description, ...shared }, e && { title: e.title, description: e.description, ...shared });
   }),
   reports: ms.resources.fallback.reports.flatMap((r) => {

@@ -328,6 +328,28 @@
 					"translatable": false
 				},
 				{
+					"slug": "slides",
+					"label": "Posters for this month",
+					"type": "repeater",
+					"translatable": false,
+					"validation": {
+						"subFields": [
+							{
+								"slug": "image_path",
+								"label": "Image path or URL",
+								"type": "string",
+								"required": true
+							},
+							{
+								"slug": "title",
+								"label": "Headline",
+								"type": "string",
+								"required": true
+							}
+						]
+					}
+				},
+				{
 					"slug": "sample",
 					"label": "Sample content",
 					"type": "boolean",
@@ -3025,52 +3047,266 @@
 				}
 			},
 			{
-				"id": "product-urea-mop:ms",
-				"slug": "urea-mop",
+				"id": "product-premium-care-34-plus:ms",
+				"slug": "premium-care-34-plus",
 				"status": "published",
 				"locale": "ms",
 				"data": {
-					"title": "Urea + MOP",
-					"category": "baja-campuran",
+					"title": "Premium Care 34+",
+					"category": "baja-organik",
 					"sort_order": 37,
-					"specs": []
+					"specs": [
+						{
+							"label": "Kandungan Nutrien",
+							"value": "10:4:20:2MgO+TE+Zeo+NPE"
+						},
+						{
+							"label": "Jumlah Nitrogen (N)",
+							"value": "10.0%"
+						},
+						{
+							"label": "Fosfat Tersedia (P₂O₅)",
+							"value": "4.0%"
+						},
+						{
+							"label": "Potasy Larut (K₂O)",
+							"value": "20.0%"
+						},
+						{
+							"label": "Magnesium Oksida (MgO)",
+							"value": "2.0%"
+						},
+						{
+							"label": "Unsur Surih (TE)",
+							"value": "B, Zn & Cu"
+						},
+						{
+							"label": "Zeolit",
+							"value": "0.5%"
+						},
+						{
+							"label": "Nutrient Protection Enhancer (NPE)",
+							"value": "Teknologi Berasaskan Tumbuhan"
+						},
+						{
+							"label": "Teknologi",
+							"value": "Berasaskan MAP, Diperkaya Zeolit, NPE Technology™"
+						},
+						{
+							"label": "Ciri",
+							"value": "Berasaskan tumbuhan, perapi tanah, penstabil pH"
+						},
+						{
+							"label": "Pembungkusan",
+							"value": "25kg/bag"
+						}
+					]
 				}
 			},
 			{
-				"id": "product-urea-mop:en",
-				"slug": "urea-mop",
+				"id": "product-premium-care-34-plus:en",
+				"slug": "premium-care-34-plus",
 				"status": "published",
 				"locale": "en",
-				"translationOf": "product-urea-mop:ms",
+				"translationOf": "product-premium-care-34-plus:ms",
 				"data": {
-					"title": "Urea + MOP",
-					"category": "baja-campuran",
+					"title": "Premium Care 34+",
+					"category": "baja-organik",
 					"sort_order": 37,
-					"specs": []
+					"specs": [
+						{
+							"label": "Nutrient Content",
+							"value": "10:4:20:2MgO+TE+Zeo+NPE"
+						},
+						{
+							"label": "Total Nitrogen (N)",
+							"value": "10.0%"
+						},
+						{
+							"label": "Available Phosphate (P₂O₅)",
+							"value": "4.0%"
+						},
+						{
+							"label": "Soluble Potash (K₂O)",
+							"value": "20.0%"
+						},
+						{
+							"label": "Magnesium Oxide (MgO)",
+							"value": "2.0%"
+						},
+						{
+							"label": "Trace Elements (TE)",
+							"value": "B, Zn & Cu"
+						},
+						{
+							"label": "Zeolite",
+							"value": "0.5%"
+						},
+						{
+							"label": "Nutrient Protection Enhancer (NPE)",
+							"value": "Plant-Based Technology"
+						},
+						{
+							"label": "Technology",
+							"value": "MAP Based, Zeolite Enriched, NPE Technology™"
+						},
+						{
+							"label": "Features",
+							"value": "Plant based, soil conditioner, pH stabilizer"
+						},
+						{
+							"label": "Packaging",
+							"value": "25kg/bag"
+						}
+					]
 				}
 			},
 			{
-				"id": "product-urea-phosphate-rock-mop:ms",
-				"slug": "urea-phosphate-rock-mop",
+				"id": "product-premium-care-5:ms",
+				"slug": "premium-care-5",
 				"status": "published",
 				"locale": "ms",
 				"data": {
-					"title": "Urea + Phosphate Rock + MOP",
-					"category": "baja-campuran",
+					"title": "Premium Care 5",
+					"category": "baja-organik",
 					"sort_order": 38,
+					"specs": [
+						{
+							"label": "Nutrien Utama",
+							"value": "NPK (±5%)"
+						},
+						{
+							"label": "Kandungan Organik",
+							"value": "≥ 50%"
+						},
+						{
+							"label": "Bentuk Fizikal",
+							"value": "Serbuk Halus"
+						},
+						{
+							"label": "Kelembapan",
+							"value": "≤ 30%"
+						},
+						{
+							"label": "Paras pH",
+							"value": "7.5–8.5"
+						},
+						{
+							"label": "CEC",
+							"value": "± 25–35 cmol(+)/kg"
+						},
+						{
+							"label": "Nisbah C/N",
+							"value": "≤ 25:1"
+						},
+						{
+							"label": "CFU",
+							"value": "≥ 10⁷ CFU/g"
+						},
+						{
+							"label": "Pembungkusan",
+							"value": "25kg/bag"
+						}
+					]
+				}
+			},
+			{
+				"id": "product-premium-care-5:en",
+				"slug": "premium-care-5",
+				"status": "published",
+				"locale": "en",
+				"translationOf": "product-premium-care-5:ms",
+				"data": {
+					"title": "Premium Care 5",
+					"category": "baja-organik",
+					"sort_order": 38,
+					"specs": [
+						{
+							"label": "Main Nutrients",
+							"value": "NPK (±5%)"
+						},
+						{
+							"label": "Organic Content",
+							"value": "≥ 50%"
+						},
+						{
+							"label": "Physical Form",
+							"value": "Fine Powder"
+						},
+						{
+							"label": "Moisture",
+							"value": "≤ 30%"
+						},
+						{
+							"label": "pH Level",
+							"value": "7.5–8.5"
+						},
+						{
+							"label": "CEC",
+							"value": "± 25–35 cmol(+)/kg"
+						},
+						{
+							"label": "C/N Ratio",
+							"value": "≤ 25:1"
+						},
+						{
+							"label": "CFU",
+							"value": "≥ 10⁷ CFU/g"
+						},
+						{
+							"label": "Packaging",
+							"value": "25kg/bag"
+						}
+					]
+				}
+			},
+			{
+				"id": "product-as-ac-mop:ms",
+				"slug": "as-ac-mop",
+				"status": "published",
+				"locale": "ms",
+				"data": {
+					"title": "AS/AC + MOP",
+					"category": "baja-campuran",
+					"sort_order": 39,
 					"specs": []
 				}
 			},
 			{
-				"id": "product-urea-phosphate-rock-mop:en",
-				"slug": "urea-phosphate-rock-mop",
+				"id": "product-as-ac-mop:en",
+				"slug": "as-ac-mop",
 				"status": "published",
 				"locale": "en",
-				"translationOf": "product-urea-phosphate-rock-mop:ms",
+				"translationOf": "product-as-ac-mop:ms",
 				"data": {
-					"title": "Urea + Phosphate Rock + MOP",
+					"title": "AS/AC + MOP",
 					"category": "baja-campuran",
-					"sort_order": 38,
+					"sort_order": 39,
+					"specs": []
+				}
+			},
+			{
+				"id": "product-as-ac-phosphate-rock-mop:ms",
+				"slug": "as-ac-phosphate-rock-mop",
+				"status": "published",
+				"locale": "ms",
+				"data": {
+					"title": "AS/AC + Phosphate Rock + MOP",
+					"category": "baja-campuran",
+					"sort_order": 40,
+					"specs": []
+				}
+			},
+			{
+				"id": "product-as-ac-phosphate-rock-mop:en",
+				"slug": "as-ac-phosphate-rock-mop",
+				"status": "published",
+				"locale": "en",
+				"translationOf": "product-as-ac-phosphate-rock-mop:ms",
+				"data": {
+					"title": "AS/AC + Phosphate Rock + MOP",
+					"category": "baja-campuran",
+					"sort_order": 40,
 					"specs": []
 				}
 			}
@@ -3218,33 +3454,9 @@
 				"status": "published",
 				"locale": "ms",
 				"data": {
-					"title": "SSS NORTTHERN SDN BHD",
-					"state": "kedah",
-					"sort_order": 2,
-					"address": "SHOP LOT NO. 16, TAMAN TANJUNG INDAH, JALAN JUNJUNG, KULIM",
-					"postcode": "09000",
-					"phones": [
-						{
-							"number": "013-5918333"
-						},
-						{
-							"number": "013-5865333"
-						}
-					],
-					"email": "sssnorthern@yahoo.com",
-					"registrar": "SSM",
-					"reg_no": "1488480-W"
-				}
-			},
-			{
-				"id": "dist-kedah-3",
-				"slug": null,
-				"status": "published",
-				"locale": "ms",
-				"data": {
 					"title": "HARVESTPOINT (M) SDN BHD",
 					"state": "kedah",
-					"sort_order": 3,
+					"sort_order": 2,
 					"address": "NO. 544, JALAN WAJA 5, TAMAN INDUSTRI WAJA, KULIM",
 					"postcode": "09000",
 					"phones": [
@@ -3259,14 +3471,14 @@
 				}
 			},
 			{
-				"id": "dist-kedah-4",
+				"id": "dist-kedah-3",
 				"slug": null,
 				"status": "published",
 				"locale": "ms",
 				"data": {
 					"title": "BAN GUAN",
 					"state": "kedah",
-					"sort_order": 4,
+					"sort_order": 3,
 					"address": "NO. 287-A4, JALAN AMAN, KULIM",
 					"postcode": "09000",
 					"phones": [
@@ -3281,36 +3493,14 @@
 				}
 			},
 			{
-				"id": "dist-kedah-5",
-				"slug": null,
-				"status": "published",
-				"locale": "ms",
-				"data": {
-					"title": "KLPK NIAGA SDN BHD",
-					"state": "kedah",
-					"sort_order": 5,
-					"address": "LOT 159, KOMPLEKS ALOR SETAR, LEBUHRAYA DARUL AMAN, ALOR SETAR",
-					"postcode": "05100",
-					"phones": [
-						{
-							"number": "04-7311933"
-						}
-					],
-					"email": "rohaizalhalim@yahoo.com",
-					"registrar": "SSM",
-					"reg_no": "411149-D",
-					"map_url": "https://share.google/s797gsMhO2G0E0XnO"
-				}
-			},
-			{
-				"id": "dist-kedah-6",
+				"id": "dist-kedah-4",
 				"slug": null,
 				"status": "published",
 				"locale": "ms",
 				"data": {
 					"title": "EDAMAYUTI ENTERPRISE",
 					"state": "kedah",
-					"sort_order": 6,
+					"sort_order": 4,
 					"address": "NO. 41, TINGKAT BAWAH, KOMPLEKS PERNIAGAAN UTAMA, JALAN SULTANAH SAMBUNGAN, ALOR SETAR",
 					"postcode": "05150",
 					"phones": [
@@ -3372,9 +3562,31 @@
 				"status": "published",
 				"locale": "ms",
 				"data": {
-					"title": "AONIC SDN BHD",
+					"title": "NAFAS AGRI SERVICES SDN BHD (EXCLUSIVE)",
 					"state": "selangor",
 					"sort_order": 1,
+					"address": "LOT 1, JALAN TEKNOLOGI 3/5, TAMAN SAINS SELANGOR 1, KOTA DAMANSARA, PETALING JAYA",
+					"postcode": "47810",
+					"phones": [
+						{
+							"number": "0361441320"
+						}
+					],
+					"email": "nassb.einvoice@nafas.com.my",
+					"registrar": "SSM",
+					"reg_no": "197001000155",
+					"map_url": "https://share.google/oY6smo5pPrSIoqJd3"
+				}
+			},
+			{
+				"id": "dist-selangor-2",
+				"slug": null,
+				"status": "published",
+				"locale": "ms",
+				"data": {
+					"title": "AONIC SDN BHD",
+					"state": "selangor",
+					"sort_order": 2,
 					"address": "NO 9, JALAN TP6 TAMAN PERINDUSTRIAN UEP, SUBANG JAYA",
 					"postcode": "47600",
 					"phones": [
@@ -3389,14 +3601,14 @@
 				}
 			},
 			{
-				"id": "dist-selangor-2",
+				"id": "dist-selangor-3",
 				"slug": null,
 				"status": "published",
 				"locale": "ms",
 				"data": {
 					"title": "SAIHAR RESOURCES",
 					"state": "selangor",
-					"sort_order": 2,
+					"sort_order": 3,
 					"address": "NO. 41, JALAN JENJARUM 1C, TAMAN BUKIT BERUNTUNG, RAWANG",
 					"postcode": "48300",
 					"phones": [
@@ -3620,31 +3832,9 @@
 				"status": "published",
 				"locale": "ms",
 				"data": {
-					"title": "NORSECHEM (SABAH) SDN BHD",
-					"state": "sabah",
-					"sort_order": 3,
-					"address": "MILE 3 1/2, JALAN BATU SAPI, KARAMUNTING, W.D.T. 408, SANDAKAN",
-					"postcode": "90009",
-					"phones": [
-						{
-							"number": "089-612285"
-						}
-					],
-					"email": "ae.norsechem@gmail.com",
-					"registrar": "SSM",
-					"reg_no": "198001002343",
-					"map_url": "https://share.google/8O6q3lG7iVIklhz18"
-				}
-			},
-			{
-				"id": "dist-sabah-4",
-				"slug": null,
-				"status": "published",
-				"locale": "ms",
-				"data": {
 					"title": "PERTUBUHAN PELADANG KAWASAN (PPK) SANDAKAN",
 					"state": "sabah",
-					"sort_order": 4,
+					"sort_order": 3,
 					"address": "BLOK B3, LOT 1 & 2, BANDAR LABUK JAYA, BATU 7, W.D.T. NO. 46, SANDAKAN",
 					"postcode": "90009",
 					"phones": [
@@ -3659,14 +3849,14 @@
 				}
 			},
 			{
-				"id": "dist-sabah-5",
+				"id": "dist-sabah-4",
 				"slug": null,
 				"status": "published",
 				"locale": "ms",
 				"data": {
 					"title": "PERTUBUHAN PELADANG KAWASAN (PPK) KUNAK",
 					"state": "sabah",
-					"sort_order": 5,
+					"sort_order": 4,
 					"address": "LOT 3 & 4, MDLD, BANGUNAN KEDAI SAPANG, W.D.T. 2601, KUNAK",
 					"postcode": "91209",
 					"phones": [
@@ -3675,6 +3865,48 @@
 						}
 					],
 					"map_url": "https://share.google/r3sYEUMiabI5k4teZ"
+				}
+			},
+			{
+				"id": "dist-sabah-5",
+				"slug": null,
+				"status": "published",
+				"locale": "ms",
+				"data": {
+					"title": "SINULIHAN KIMIA",
+					"state": "sabah",
+					"sort_order": 5,
+					"address": "PEKAN SOOK, BLOCK S4, P/S 489, SOOK, KENINGAU",
+					"postcode": "89008",
+					"phones": [
+						{
+							"number": "019-8321097"
+						}
+					],
+					"email": "sabirinsamrin1974@gmail.com",
+					"map_url": "https://maps.app.goo.gl/Xxd2Y6FUwrGJwobNA?g_st=aw"
+				}
+			},
+			{
+				"id": "dist-sabah-6",
+				"slug": null,
+				"status": "published",
+				"locale": "ms",
+				"data": {
+					"title": "BORNEON AGROTECH",
+					"state": "sabah",
+					"sort_order": 6,
+					"address": "LOT 13, BLOK B, TINGKAT BAWAH, BANDAR SIBUGA JAYA 3, JALAN LINTAS LABUK, SANDAKAN",
+					"postcode": "90000",
+					"phones": [
+						{
+							"number": "089-633439"
+						}
+					],
+					"email": "borneoagrotech@yahoo.com",
+					"registrar": "SSM",
+					"reg_no": "R42029/2020",
+					"map_url": "https://maps.app.goo.gl/T5Sojhcd2fiZZtNx8?g_st=aw"
 				}
 			}
 		],
@@ -3685,12 +3917,17 @@
 				"status": "published",
 				"locale": "ms",
 				"data": {
-					"title": "Tanah Sihat Hasil Berkat",
-					"description": "Contoh poster pendidikan mengenai tanah dan pertanian.",
+					"title": "Mari Kekalkan Kebersihan Pejabat",
 					"year": 2026,
 					"month": 9,
-					"image_path": "/sites/nafas/figma/poster-september.png",
-					"sample": true
+					"image_path": "/sites/nafas/posters/2026-09-1.webp",
+					"slides": [
+						{
+							"image_path": "/sites/nafas/posters/2026-09-1.webp",
+							"title": "Mari Kekalkan Kebersihan Pejabat"
+						}
+					],
+					"sample": false
 				}
 			},
 			{
@@ -3700,12 +3937,17 @@
 				"locale": "en",
 				"translationOf": "poster-2026-09:ms",
 				"data": {
-					"title": "Healthy Soil, Fruitful Harvests",
-					"description": "Sample educational poster about soil and agriculture.",
+					"title": "Mari Kekalkan Kebersihan Pejabat",
 					"year": 2026,
 					"month": 9,
-					"image_path": "/sites/nafas/figma/poster-september.png",
-					"sample": true
+					"image_path": "/sites/nafas/posters/2026-09-1.webp",
+					"slides": [
+						{
+							"image_path": "/sites/nafas/posters/2026-09-1.webp",
+							"title": "Mari Kekalkan Kebersihan Pejabat"
+						}
+					],
+					"sample": false
 				}
 			},
 			{
@@ -3714,12 +3956,25 @@
 				"status": "published",
 				"locale": "ms",
 				"data": {
-					"title": "Bersama Komuniti Lebih Maju",
-					"description": "Contoh poster pendidikan mengenai komuniti pertanian.",
+					"title": "Hidupkan Integriti, Tolak Rasuah",
 					"year": 2026,
 					"month": 8,
-					"image_path": "/sites/nafas/figma/poster-august.png",
-					"sample": true
+					"image_path": "/sites/nafas/posters/2026-08-1.webp",
+					"slides": [
+						{
+							"image_path": "/sites/nafas/posters/2026-08-1.webp",
+							"title": "Hidupkan Integriti, Tolak Rasuah"
+						},
+						{
+							"image_path": "/sites/nafas/posters/2026-08-2.webp",
+							"title": "Katakan Tidak kepada Rasuah"
+						},
+						{
+							"image_path": "/sites/nafas/posters/2026-08-3.webp",
+							"title": "Stay Alert, Stay Protected"
+						}
+					],
+					"sample": false
 				}
 			},
 			{
@@ -3729,12 +3984,25 @@
 				"locale": "en",
 				"translationOf": "poster-2026-08:ms",
 				"data": {
-					"title": "Growing Together as a Community",
-					"description": "Sample educational poster about farming communities.",
+					"title": "Hidupkan Integriti, Tolak Rasuah",
 					"year": 2026,
 					"month": 8,
-					"image_path": "/sites/nafas/figma/poster-august.png",
-					"sample": true
+					"image_path": "/sites/nafas/posters/2026-08-1.webp",
+					"slides": [
+						{
+							"image_path": "/sites/nafas/posters/2026-08-1.webp",
+							"title": "Hidupkan Integriti, Tolak Rasuah"
+						},
+						{
+							"image_path": "/sites/nafas/posters/2026-08-2.webp",
+							"title": "Katakan Tidak kepada Rasuah"
+						},
+						{
+							"image_path": "/sites/nafas/posters/2026-08-3.webp",
+							"title": "Stay Alert, Stay Protected"
+						}
+					],
+					"sample": false
 				}
 			},
 			{
@@ -3743,12 +4011,25 @@
 				"status": "published",
 				"locale": "ms",
 				"data": {
-					"title": "Setiap Titisan Bermakna",
-					"description": "Contoh poster pendidikan mengenai pemuliharaan sumber air.",
+					"title": "Cabut Plug",
 					"year": 2026,
 					"month": 7,
-					"image_path": "/sites/nafas/figma/poster-july.png",
-					"sample": true
+					"image_path": "/sites/nafas/posters/2026-07-1.webp",
+					"slides": [
+						{
+							"image_path": "/sites/nafas/posters/2026-07-1.webp",
+							"title": "Cabut Plug"
+						},
+						{
+							"image_path": "/sites/nafas/posters/2026-07-2.webp",
+							"title": "Wellness at Work Starts with You"
+						},
+						{
+							"image_path": "/sites/nafas/posters/2026-07-3.webp",
+							"title": "Kekal Selamat di Tempat Kerja"
+						}
+					],
+					"sample": false
 				}
 			},
 			{
@@ -3758,12 +4039,355 @@
 				"locale": "en",
 				"translationOf": "poster-2026-07:ms",
 				"data": {
-					"title": "Every Drop Matters",
-					"description": "Sample educational poster about water conservation.",
+					"title": "Cabut Plug",
 					"year": 2026,
 					"month": 7,
-					"image_path": "/sites/nafas/figma/poster-july.png",
-					"sample": true
+					"image_path": "/sites/nafas/posters/2026-07-1.webp",
+					"slides": [
+						{
+							"image_path": "/sites/nafas/posters/2026-07-1.webp",
+							"title": "Cabut Plug"
+						},
+						{
+							"image_path": "/sites/nafas/posters/2026-07-2.webp",
+							"title": "Wellness at Work Starts with You"
+						},
+						{
+							"image_path": "/sites/nafas/posters/2026-07-3.webp",
+							"title": "Kekal Selamat di Tempat Kerja"
+						}
+					],
+					"sample": false
+				}
+			},
+			{
+				"id": "poster-2026-06:ms",
+				"slug": null,
+				"status": "published",
+				"locale": "ms",
+				"data": {
+					"title": "Building a Healthier Workplace",
+					"year": 2026,
+					"month": 6,
+					"image_path": "/sites/nafas/posters/2026-06-1.webp",
+					"slides": [
+						{
+							"image_path": "/sites/nafas/posters/2026-06-1.webp",
+							"title": "Building a Healthier Workplace"
+						},
+						{
+							"image_path": "/sites/nafas/posters/2026-06-2.webp",
+							"title": "Satu Suis, Sejuta Impak"
+						},
+						{
+							"image_path": "/sites/nafas/posters/2026-06-3.webp",
+							"title": "Workplace Safety Rules"
+						}
+					],
+					"sample": false
+				}
+			},
+			{
+				"id": "poster-2026-06:en",
+				"slug": null,
+				"status": "published",
+				"locale": "en",
+				"translationOf": "poster-2026-06:ms",
+				"data": {
+					"title": "Building a Healthier Workplace",
+					"year": 2026,
+					"month": 6,
+					"image_path": "/sites/nafas/posters/2026-06-1.webp",
+					"slides": [
+						{
+							"image_path": "/sites/nafas/posters/2026-06-1.webp",
+							"title": "Building a Healthier Workplace"
+						},
+						{
+							"image_path": "/sites/nafas/posters/2026-06-2.webp",
+							"title": "Satu Suis, Sejuta Impak"
+						},
+						{
+							"image_path": "/sites/nafas/posters/2026-06-3.webp",
+							"title": "Workplace Safety Rules"
+						}
+					],
+					"sample": false
+				}
+			},
+			{
+				"id": "poster-2026-05:ms",
+				"slug": null,
+				"status": "published",
+				"locale": "ms",
+				"data": {
+					"title": "Budaya Etika Kerja Lestari",
+					"year": 2026,
+					"month": 5,
+					"image_path": "/sites/nafas/posters/2026-05-1.webp",
+					"slides": [
+						{
+							"image_path": "/sites/nafas/posters/2026-05-1.webp",
+							"title": "Budaya Etika Kerja Lestari"
+						},
+						{
+							"image_path": "/sites/nafas/posters/2026-05-2.webp",
+							"title": "5S Pemacu Kecemerlangan Kerja"
+						},
+						{
+							"image_path": "/sites/nafas/posters/2026-05-3.webp",
+							"title": "Jangan Tunggu Kemalangan Berlaku"
+						}
+					],
+					"sample": false
+				}
+			},
+			{
+				"id": "poster-2026-05:en",
+				"slug": null,
+				"status": "published",
+				"locale": "en",
+				"translationOf": "poster-2026-05:ms",
+				"data": {
+					"title": "Budaya Etika Kerja Lestari",
+					"year": 2026,
+					"month": 5,
+					"image_path": "/sites/nafas/posters/2026-05-1.webp",
+					"slides": [
+						{
+							"image_path": "/sites/nafas/posters/2026-05-1.webp",
+							"title": "Budaya Etika Kerja Lestari"
+						},
+						{
+							"image_path": "/sites/nafas/posters/2026-05-2.webp",
+							"title": "5S Pemacu Kecemerlangan Kerja"
+						},
+						{
+							"image_path": "/sites/nafas/posters/2026-05-3.webp",
+							"title": "Jangan Tunggu Kemalangan Berlaku"
+						}
+					],
+					"sample": false
+				}
+			},
+			{
+				"id": "poster-2026-04:ms",
+				"slug": null,
+				"status": "published",
+				"locale": "ms",
+				"data": {
+					"title": "Penggunaan Kertas Secara Berhemah",
+					"year": 2026,
+					"month": 4,
+					"image_path": "/sites/nafas/posters/2026-04-1.webp",
+					"slides": [
+						{
+							"image_path": "/sites/nafas/posters/2026-04-1.webp",
+							"title": "Penggunaan Kertas Secara Berhemah"
+						},
+						{
+							"image_path": "/sites/nafas/posters/2026-04-2.webp",
+							"title": "Selamat Hari Raya"
+						},
+						{
+							"image_path": "/sites/nafas/posters/2026-04-3.webp",
+							"title": "Take 5 to Progress: Pemeriksaan Kenderaan"
+						}
+					],
+					"sample": false
+				}
+			},
+			{
+				"id": "poster-2026-04:en",
+				"slug": null,
+				"status": "published",
+				"locale": "en",
+				"translationOf": "poster-2026-04:ms",
+				"data": {
+					"title": "Penggunaan Kertas Secara Berhemah",
+					"year": 2026,
+					"month": 4,
+					"image_path": "/sites/nafas/posters/2026-04-1.webp",
+					"slides": [
+						{
+							"image_path": "/sites/nafas/posters/2026-04-1.webp",
+							"title": "Penggunaan Kertas Secara Berhemah"
+						},
+						{
+							"image_path": "/sites/nafas/posters/2026-04-2.webp",
+							"title": "Selamat Hari Raya"
+						},
+						{
+							"image_path": "/sites/nafas/posters/2026-04-3.webp",
+							"title": "Take 5 to Progress: Pemeriksaan Kenderaan"
+						}
+					],
+					"sample": false
+				}
+			},
+			{
+				"id": "poster-2026-03:ms",
+				"slug": null,
+				"status": "published",
+				"locale": "ms",
+				"data": {
+					"title": "Kerja Lestari, Budaya Selamat, Integriti Terjaga",
+					"year": 2026,
+					"month": 3,
+					"image_path": "/sites/nafas/posters/2026-03-1.webp",
+					"slides": [
+						{
+							"image_path": "/sites/nafas/posters/2026-03-1.webp",
+							"title": "Kerja Lestari, Budaya Selamat, Integriti Terjaga"
+						},
+						{
+							"image_path": "/sites/nafas/posters/2026-03-2.webp",
+							"title": "Ibadah Diperkasa, Kelestarian Dijaga"
+						},
+						{
+							"image_path": "/sites/nafas/posters/2026-03-3.webp",
+							"title": "Gudang Selamat, Semua Tenang"
+						}
+					],
+					"sample": false
+				}
+			},
+			{
+				"id": "poster-2026-03:en",
+				"slug": null,
+				"status": "published",
+				"locale": "en",
+				"translationOf": "poster-2026-03:ms",
+				"data": {
+					"title": "Kerja Lestari, Budaya Selamat, Integriti Terjaga",
+					"year": 2026,
+					"month": 3,
+					"image_path": "/sites/nafas/posters/2026-03-1.webp",
+					"slides": [
+						{
+							"image_path": "/sites/nafas/posters/2026-03-1.webp",
+							"title": "Kerja Lestari, Budaya Selamat, Integriti Terjaga"
+						},
+						{
+							"image_path": "/sites/nafas/posters/2026-03-2.webp",
+							"title": "Ibadah Diperkasa, Kelestarian Dijaga"
+						},
+						{
+							"image_path": "/sites/nafas/posters/2026-03-3.webp",
+							"title": "Gudang Selamat, Semua Tenang"
+						}
+					],
+					"sample": false
+				}
+			},
+			{
+				"id": "poster-2026-02:ms",
+				"slug": null,
+				"status": "published",
+				"locale": "ms",
+				"data": {
+					"title": "Go Paperless Together",
+					"year": 2026,
+					"month": 2,
+					"image_path": "/sites/nafas/posters/2026-02-1.webp",
+					"slides": [
+						{
+							"image_path": "/sites/nafas/posters/2026-02-1.webp",
+							"title": "Go Paperless Together"
+						},
+						{
+							"image_path": "/sites/nafas/posters/2026-02-2.webp",
+							"title": "Program Go Paperless Together"
+						},
+						{
+							"image_path": "/sites/nafas/posters/2026-02-3.webp",
+							"title": "Keselamatan Adalah Ibadah"
+						}
+					],
+					"sample": false
+				}
+			},
+			{
+				"id": "poster-2026-02:en",
+				"slug": null,
+				"status": "published",
+				"locale": "en",
+				"translationOf": "poster-2026-02:ms",
+				"data": {
+					"title": "Go Paperless Together",
+					"year": 2026,
+					"month": 2,
+					"image_path": "/sites/nafas/posters/2026-02-1.webp",
+					"slides": [
+						{
+							"image_path": "/sites/nafas/posters/2026-02-1.webp",
+							"title": "Go Paperless Together"
+						},
+						{
+							"image_path": "/sites/nafas/posters/2026-02-2.webp",
+							"title": "Program Go Paperless Together"
+						},
+						{
+							"image_path": "/sites/nafas/posters/2026-02-3.webp",
+							"title": "Keselamatan Adalah Ibadah"
+						}
+					],
+					"sample": false
+				}
+			},
+			{
+				"id": "poster-2026-01:ms",
+				"slug": null,
+				"status": "published",
+				"locale": "ms",
+				"data": {
+					"title": "Create Recycle Area Within Community",
+					"year": 2026,
+					"month": 1,
+					"image_path": "/sites/nafas/posters/2026-01-1.webp",
+					"slides": [
+						{
+							"image_path": "/sites/nafas/posters/2026-01-1.webp",
+							"title": "Create Recycle Area Within Community"
+						},
+						{
+							"image_path": "/sites/nafas/posters/2026-01-2.webp",
+							"title": "LESTARI by NBKSB"
+						},
+						{
+							"image_path": "/sites/nafas/posters/2026-01-3.webp",
+							"title": "Take 5 to Progress"
+						}
+					],
+					"sample": false
+				}
+			},
+			{
+				"id": "poster-2026-01:en",
+				"slug": null,
+				"status": "published",
+				"locale": "en",
+				"translationOf": "poster-2026-01:ms",
+				"data": {
+					"title": "Create Recycle Area Within Community",
+					"year": 2026,
+					"month": 1,
+					"image_path": "/sites/nafas/posters/2026-01-1.webp",
+					"slides": [
+						{
+							"image_path": "/sites/nafas/posters/2026-01-1.webp",
+							"title": "Create Recycle Area Within Community"
+						},
+						{
+							"image_path": "/sites/nafas/posters/2026-01-2.webp",
+							"title": "LESTARI by NBKSB"
+						},
+						{
+							"image_path": "/sites/nafas/posters/2026-01-3.webp",
+							"title": "Take 5 to Progress"
+						}
+					],
+					"sample": false
 				}
 			}
 		],

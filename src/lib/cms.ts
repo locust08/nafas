@@ -125,7 +125,10 @@ export async function getDistributorStates(astro?: CacheTarget): Promise<Distrib
 export async function getEducationContent(locale: Locale, astro?: CacheTarget): Promise<EducationContent> {
   const [posterEntries, reportEntries] = await Promise.all([list('posters', locale, astro), list('reports', locale, astro)]);
   const posters: MonthlyPoster[] = posterEntries
-    .map((e) => ({ id: `${num(e.data.year)}-${num(e.data.month)}`, year: num(e.data.year), month: num(e.data.month), title: text(e.data.title), image: mediaUrl(e.data.image) ?? text(e.data.image_path), description: text(e.data.description), sample: e.data.sample === true }))
+    .map((e) => {
+      const slides = Array.isArray(e.data.slides) ? (e.data.slides as Data[]).map((s) => ({ image: text(s.image_path), title: text(s.title) })).filter((s) => s.image) : [];
+      return { id: `${num(e.data.year)}-${String(num(e.data.month)).padStart(2, '0')}`, year: num(e.data.year), month: num(e.data.month), title: text(e.data.title), image: mediaUrl(e.data.image) ?? (text(e.data.image_path) || slides[0]?.image || ''), description: text(e.data.description), slides: slides.length ? slides : undefined, sample: e.data.sample === true };
+    })
     .filter((p) => p.image && p.month >= 1 && p.month <= 12)
     .sort((a, b) => b.year - a.year || b.month - a.month);
   const reports: SustainabilityReport[] = reportEntries

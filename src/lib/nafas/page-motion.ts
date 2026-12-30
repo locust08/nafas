@@ -7,7 +7,7 @@ type Step = { selector: string; variant: MotionVariant; delay?: number; duration
 /** Corporate entrances shared by BM/English routes, with one owner per visual. */
 export function registerPageMotion(root: HTMLElement, register: Register) {
   const claimed = new Set<HTMLElement>();
-  const available = (element: HTMLElement) => !element.closest('.home-hero,.page-hero,.corporate-banner,.editorial-hero,.career-opening,.hero-background') && !Array.from(claimed).some(owner => owner.contains(element) || element.contains(owner));
+  const available = (element: HTMLElement) => !element.closest('.home-hero,.page-hero,.corporate-banner,.editorial-hero,.career-opening,.career-stories,.hero-background') && !Array.from(claimed).some(owner => owner.contains(element) || element.contains(owner));
   const target = (element: HTMLElement, variant: MotionVariant, delay = 0, duration = 1200): HomepageMotionTarget => ({ target: element, variant, delay, duration });
   const unit = (element: HTMLElement, variant: MotionVariant, delay = 0, duration?: number) => {
     if (!available(element)) return;
@@ -18,7 +18,8 @@ export function registerPageMotion(root: HTMLElement, register: Register) {
     root.querySelectorAll<HTMLElement>(selector).forEach(element => {
       const siblings = element.parentElement ? Array.from(element.parentElement.children) : [];
       const order = Math.max(0, siblings.indexOf(element));
-      const staggerOrder = element.matches('.product-card,.career-benefit') ? order % 4 : element.matches('.certificate-slide') ? order % 3 : order;
+      const perkColumns = window.innerWidth > 900 ? 3 : window.innerWidth > 600 ? 2 : 1;
+      const staggerOrder = element.matches('.career-benefit') ? order % perkColumns : element.matches('.product-card') ? order % 4 : element.matches('.certificate-slide') ? order % 3 : order;
       unit(element, variant, Math.min(staggerOrder, 7) * stagger);
     });
   };
@@ -81,7 +82,7 @@ export function registerPageMotion(root: HTMLElement, register: Register) {
     { selector: '.sustainability-ghost', variant: 'diagonal-left', duration: 1200 },
     { selector: '.sustainability-front', variant: 'diagonal-right', delay: 120, duration: 1200 },
   ]);
-  groups('.monthly-poster-card,.sustainability-report', 'up', 120);
+  groups('.monthly-poster-gallery,.sustainability-report', 'up', 120);
   groups('.news-card', 'diagonal-left', 120);
 
   root.querySelectorAll<HTMLElement>('.article-page').forEach(article => {
@@ -104,7 +105,6 @@ export function registerPageMotion(root: HTMLElement, register: Register) {
   groups('.distributor-cards>article,.distributor-panel', 'up', 120);
   groups('.career-mosaic-item', 'up', 120);
   groups('.career-benefit', 'diagonal-left', 120);
-  groups('.career-story-intro,.career-story-carousel', 'up');
   root.querySelectorAll<HTMLElement>('.testimonial-copy').forEach(slide => {
     const carousel = slide.closest<HTMLElement>('.testimonial-feature,.career-story-carousel');
     const changed = carousel?.dataset.motionCarouselSeen === 'true' && !slide.dataset.motionRegistered;
@@ -132,8 +132,4 @@ export function registerPageMotion(root: HTMLElement, register: Register) {
     const followsHeading = element.matches('p:not(.eyebrow)') && !!element.parentElement?.querySelector(':scope>.section-heading,:scope>h1,:scope>h2');
     unit(element, 'up', followsHeading ? 150 : 0);
   });
-
-  const footer = document.querySelector<HTMLElement>('.site-footer');
-  if (footer) register(footer, [target(footer, 'up')]);
-
 }

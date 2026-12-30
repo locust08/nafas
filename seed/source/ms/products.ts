@@ -1018,14 +1018,108 @@ export const products: FertilizerProduct[] = [
     "note": "Sila sahkan kandungan NPK dan spesifikasi terkini dengan pasukan kami sebelum membuat pesanan."
   },
   {
-    "slug": "urea-mop",
-    "name": "Urea + MOP",
+    "slug": "premium-care-34-plus",
+    "name": "Premium Care 34+",
+    "category": "baja-organik",
+    "specs": [
+      {
+        "label": "Kandungan Nutrien",
+        "value": "10:4:20:2MgO+TE+Zeo+NPE"
+      },
+      {
+        "label": "Jumlah Nitrogen (N)",
+        "value": "10.0%"
+      },
+      {
+        "label": "Fosfat Tersedia (P₂O₅)",
+        "value": "4.0%"
+      },
+      {
+        "label": "Potasy Larut (K₂O)",
+        "value": "20.0%"
+      },
+      {
+        "label": "Magnesium Oksida (MgO)",
+        "value": "2.0%"
+      },
+      {
+        "label": "Unsur Surih (TE)",
+        "value": "B, Zn & Cu"
+      },
+      {
+        "label": "Zeolit",
+        "value": "0.5%"
+      },
+      {
+        "label": "Nutrient Protection Enhancer (NPE)",
+        "value": "Teknologi Berasaskan Tumbuhan"
+      },
+      {
+        "label": "Teknologi",
+        "value": "Berasaskan MAP, Diperkaya Zeolit, NPE Technology™"
+      },
+      {
+        "label": "Ciri",
+        "value": "Berasaskan tumbuhan, perapi tanah, penstabil pH"
+      },
+      {
+        "label": "Pembungkusan",
+        "value": "25kg/bag"
+      }
+    ]
+  },
+  {
+    "slug": "premium-care-5",
+    "name": "Premium Care 5",
+    "category": "baja-organik",
+    "specs": [
+      {
+        "label": "Nutrien Utama",
+        "value": "NPK (±5%)"
+      },
+      {
+        "label": "Kandungan Organik",
+        "value": "≥ 50%"
+      },
+      {
+        "label": "Bentuk Fizikal",
+        "value": "Serbuk Halus"
+      },
+      {
+        "label": "Kelembapan",
+        "value": "≤ 30%"
+      },
+      {
+        "label": "Paras pH",
+        "value": "7.5–8.5"
+      },
+      {
+        "label": "CEC",
+        "value": "± 25–35 cmol(+)/kg"
+      },
+      {
+        "label": "Nisbah C/N",
+        "value": "≤ 25:1"
+      },
+      {
+        "label": "CFU",
+        "value": "≥ 10⁷ CFU/g"
+      },
+      {
+        "label": "Pembungkusan",
+        "value": "25kg/bag"
+      }
+    ]
+  },
+  {
+    "slug": "as-ac-mop",
+    "name": "AS/AC + MOP",
     "category": "baja-campuran",
     "specs": []
   },
   {
-    "slug": "urea-phosphate-rock-mop",
-    "name": "Urea + Phosphate Rock + MOP",
+    "slug": "as-ac-phosphate-rock-mop",
+    "name": "AS/AC + Phosphate Rock + MOP",
     "category": "baja-campuran",
     "specs": []
   }

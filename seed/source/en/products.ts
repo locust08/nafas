@@ -1019,14 +1019,108 @@ export const products: FertilizerProduct[] = [
     "note": "Please confirm the current NPK content and specifications with our team before ordering."
   },
   {
-    "slug": "urea-mop",
-    "name": "Urea + MOP",
+    "slug": "premium-care-34-plus",
+    "name": "Premium Care 34+",
+    "category": "baja-organik",
+    "specs": [
+      {
+        "label": "Nutrient Content",
+        "value": "10:4:20:2MgO+TE+Zeo+NPE"
+      },
+      {
+        "label": "Total Nitrogen (N)",
+        "value": "10.0%"
+      },
+      {
+        "label": "Available Phosphate (P₂O₅)",
+        "value": "4.0%"
+      },
+      {
+        "label": "Soluble Potash (K₂O)",
+        "value": "20.0%"
+      },
+      {
+        "label": "Magnesium Oxide (MgO)",
+        "value": "2.0%"
+      },
+      {
+        "label": "Trace Elements (TE)",
+        "value": "B, Zn & Cu"
+      },
+      {
+        "label": "Zeolite",
+        "value": "0.5%"
+      },
+      {
+        "label": "Nutrient Protection Enhancer (NPE)",
+        "value": "Plant-Based Technology"
+      },
+      {
+        "label": "Technology",
+        "value": "MAP Based, Zeolite Enriched, NPE Technology™"
+      },
+      {
+        "label": "Features",
+        "value": "Plant based, soil conditioner, pH stabilizer"
+      },
+      {
+        "label": "Packaging",
+        "value": "25kg/bag"
+      }
+    ]
+  },
+  {
+    "slug": "premium-care-5",
+    "name": "Premium Care 5",
+    "category": "baja-organik",
+    "specs": [
+      {
+        "label": "Main Nutrients",
+        "value": "NPK (±5%)"
+      },
+      {
+        "label": "Organic Content",
+        "value": "≥ 50%"
+      },
+      {
+        "label": "Physical Form",
+        "value": "Fine Powder"
+      },
+      {
+        "label": "Moisture",
+        "value": "≤ 30%"
+      },
+      {
+        "label": "pH Level",
+        "value": "7.5–8.5"
+      },
+      {
+        "label": "CEC",
+        "value": "± 25–35 cmol(+)/kg"
+      },
+      {
+        "label": "C/N Ratio",
+        "value": "≤ 25:1"
+      },
+      {
+        "label": "CFU",
+        "value": "≥ 10⁷ CFU/g"
+      },
+      {
+        "label": "Packaging",
+        "value": "25kg/bag"
+      }
+    ]
+  },
+  {
+    "slug": "as-ac-mop",
+    "name": "AS/AC + MOP",
     "category": "baja-campuran",
     "specs": []
   },
   {
-    "slug": "urea-phosphate-rock-mop",
-    "name": "Urea + Phosphate Rock + MOP",
+    "slug": "as-ac-phosphate-rock-mop",
+    "name": "AS/AC + Phosphate Rock + MOP",
     "category": "baja-campuran",
     "specs": []
   }
