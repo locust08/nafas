@@ -13,6 +13,7 @@ export default defineConfig({
       NAFAS_SITE_URL: bindings.text(
         "https://nafas-bajakimia-site.easondev.workers.dev",
       ),
+      NAFAS_WHATSAPP_NUMBER: bindings.text("601156203925"),
     },
   }),
 });
