@@ -11,6 +11,7 @@
 		{
 			"binding": "DB",
 			"database_name": "nafas-bajakimia-site",
+			"database_id": "1de70d0d-0813-41fc-976d-21895f9eaaf5",
 		},
 	],
 	"r2_buckets": [
