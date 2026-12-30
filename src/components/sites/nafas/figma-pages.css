@@ -44,9 +44,9 @@
 .figma-page .sustainability-farmer img{object-fit:fill}
 .figma-page .sustainability-farmer:after{content:'';position:absolute;left:0;top:calc(643 * var(--v3-unit));width:calc(877 * var(--v3-unit));height:calc(344 * var(--v3-unit));background:linear-gradient(transparent,#ffffffe6 43.551%);pointer-events:none}
 .figma-page.sustainability-page .educational-section{position:relative;isolation:isolate;background:none;padding-block:calc(80 * var(--v3-unit));margin:0}
-.figma-page.sustainability-page .educational-section:before{content:'';position:absolute;inset:0;background:linear-gradient(#ffffffcc,#ffffffe0),url('/sites/nafas/figma/education-background.png') center/cover;z-index:-2}
+.figma-page.sustainability-page .educational-section:before{content:'';position:absolute;inset:0;background:linear-gradient(#ffffffcc,#ffffffe0),url('/sites/nafas/figma/education-background.webp') center/cover;z-index:-2}
 .figma-page.sustainability-page #poster-bulanan:after{content:'';position:absolute;left:0;right:0;bottom:calc(-96 * var(--v3-unit));height:calc(441 * var(--v3-unit));background:url('/sites/nafas/figma/education-leaves.png') center/cover;z-index:-1;pointer-events:none}
-.figma-page.sustainability-page #laporan:before{background:linear-gradient(#ffffffd4,#ffffffe6),url('/sites/nafas/figma/education-background.png') center/cover}
+.figma-page.sustainability-page #laporan:before{background:linear-gradient(#ffffffd4,#ffffffe6),url('/sites/nafas/figma/education-background.webp') center/cover}
 .figma-page.sustainability-page #laporan{padding-top:calc(80 * var(--v3-unit))}
 .figma-page.sustainability-page .educational-section h2{font-size:calc(35 * var(--v3-unit));margin-bottom:0}
 .figma-page .educational-section>.container>p{font-size:var(--v3-body);line-height:1.8;margin:calc(20 * var(--v3-unit)) 0 0}

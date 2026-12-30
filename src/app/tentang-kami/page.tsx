@@ -80,7 +80,7 @@ export default function AboutPage() {
     </section>
 
     <section id="gambaran-syarikat" className="about-overview">
-      <Media src="/sites/nafas/assets/company-overview-factory.png" className="hero-background" />
+      <Media src="/sites/nafas/assets/company-overview-factory.webp" className="hero-background" />
       <div className="container"><div className="overview-text">
         <SectionHeading label="Gambaran Syarikat">Bekalan baja negara sejak <span className="accent">1974</span></SectionHeading>
         <p>Sejak 1974, NAFAS Bajakimia mengurus import, pengilangan, pengangkutan, dan pengedaran baja melalui cawangan PPK seluruh Malaysia.</p>
@@ -107,23 +107,23 @@ export default function AboutPage() {
     </section>
 
     <section id="visi-misi" className="purpose-section content-section">
-      <Media src="/sites/nafas/figma/purpose-background.png" className="hero-background" />
+      <Media src="/sites/nafas/figma/purpose-background.webp" className="hero-background" />
       <div className="container">
         <div className="purpose-heading"><SectionHeading label="Visi, Misi & Tujuan"><span className="accent">Arah Tuju</span> dan Prinsip yang Membimbing Operasi Kami</SectionHeading><p>Teras kami membimbing setiap Keputusan dan Tindakan, memastikan visi, misi, dan perkhidmatan menyokong pertumbuhan serta keperluan sektor pertanian negara.</p></div>
         <div className="purpose-grid">
-          <article className="purpose-card purpose-card-wide"><Media src="/sites/nafas/figma/purpose-wide.png" className="hero-background" /><div><h3>Mengapa Kami Wujud</h3><ul><li>Menyokong petani dan industri pertanian dengan bekalan baja yang boleh dipercayai.</li><li>Menyumbang kepada keselamatan makanan dan pertumbuhan pertanian jangka panjang.</li><li>Disokong oleh Pertubuhan Peladang Kebangsaan (NAFAS).</li><li>Beroperasi dengan profesionalisme dan kecemerlangan operasi.</li></ul></div></article>
-          <article className="purpose-card flag-card purpose-vision"><Media src="/sites/nafas/figma/vision-v31.png" className="hero-background" /><div><h3>Visi</h3><p>Pertubuhan peladang peneraju pasaran baja.</p></div></article>
-          <article className="purpose-card flag-card purpose-mission"><Media src="/sites/nafas/figma/mission-v31.png" className="hero-background" /><div><h3>Misi</h3><p>Menawarkan Produk dan Perkhidmatan yang Terbaik kepada Pelanggan dan Rakan Niaga.</p></div></article>
+          <article className="purpose-card purpose-card-wide"><Media src="/sites/nafas/figma/purpose-wide.webp" className="hero-background" /><div><h3>Mengapa Kami Wujud</h3><ul><li>Menyokong petani dan industri pertanian dengan bekalan baja yang boleh dipercayai.</li><li>Menyumbang kepada keselamatan makanan dan pertumbuhan pertanian jangka panjang.</li><li>Disokong oleh Pertubuhan Peladang Kebangsaan (NAFAS).</li><li>Beroperasi dengan profesionalisme dan kecemerlangan operasi.</li></ul></div></article>
+          <article className="purpose-card flag-card purpose-vision"><Media src="/sites/nafas/figma/vision-v31.webp" className="hero-background" /><div><h3>Visi</h3><p>Pertubuhan peladang peneraju pasaran baja.</p></div></article>
+          <article className="purpose-card flag-card purpose-mission"><Media src="/sites/nafas/figma/mission-v31.webp" className="hero-background" /><div><h3>Misi</h3><p>Menawarkan Produk dan Perkhidmatan yang Terbaik kepada Pelanggan dan Rakan Niaga.</p></div></article>
         </div>
       </div>
     </section>
 
     <section id="carta-organisasi" className="content-section leadership-section">
-      <div className="container"><SectionHeading label="Carta Organisasi" center><span className="accent">Kepimpinan</span> yang menggerakkan Operasi Kami</SectionHeading><p className="center">Kepimpinan NAFAS Bajakimia menyatukan kepakaran strategik, operasi dan agronomi demi mencapai matlamat bersama.</p><article className="ceo-panel"><Media src="/sites/nafas/figma/ceo-portrait.png" className="hero-background" alt="Zalifudin bin Md Arshad, Ketua Pegawai Eksekutif" /><div><h3>Ketua Pegawai Eksekutif</h3><p>Zalifudin bin Md Arshad</p></div></article></div>
+      <div className="container"><SectionHeading label="Carta Organisasi" center><span className="accent">Kepimpinan</span> yang menggerakkan Operasi Kami</SectionHeading><p className="center">Kepimpinan NAFAS Bajakimia menyatukan kepakaran strategik, operasi dan agronomi demi mencapai matlamat bersama.</p><article className="ceo-panel"><Media src="/sites/nafas/figma/ceo-portrait.webp" className="hero-background" alt="Zalifudin bin Md Arshad, Ketua Pegawai Eksekutif" /><div><h3>Ketua Pegawai Eksekutif</h3><p>Zalifudin bin Md Arshad</p></div></article></div>
       <div className="wide-container department-grid">{departments.map(({ name, image }) => <article className="department-card" key={name}><Media src={`/sites/nafas/figma/${image}`} alt={`Pasukan ${name}`} sizes="(max-width: 767px) 100vw, 20vw" /><h3>{name}</h3></article>)}</div>
     </section>
 
-    <section className="milestone-section content-section"><Media src="/sites/nafas/figma/milestone.png" className="hero-background" /><MilestoneCarousel items={milestones} /></section>
+    <section className="milestone-section content-section"><Media src="/sites/nafas/figma/milestone.webp" className="hero-background" /><MilestoneCarousel items={milestones} /></section>
 
     <section id="fakta-korporat" className="corporate-facts content-section">
       <Media src={asset(83)} className="hero-background" />

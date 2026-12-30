@@ -1,4 +1,4 @@
-// Distributor locations from "NBKSB - Pengedar - 2026.xlsx", placed on home-map-base.png (percent of image box).
+// Distributor locations from "NBKSB - Pengedar - 2026.xlsx", placed on home-map-base.webp (percent of image box).
 export type MapHotspot = { name: string; state: string; left: number; top: number };
 
 export const mapHotspots: MapHotspot[] = [

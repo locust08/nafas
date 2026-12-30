@@ -81,7 +81,7 @@ export default function AboutPage() {
     </section>
 
     <section id="gambaran-syarikat" className="about-overview">
-      <Media src="/sites/nafas/assets/company-overview-factory.png" className="hero-background" />
+      <Media src="/sites/nafas/assets/company-overview-factory.webp" className="hero-background" />
       <div className="container"><div className="overview-text">
         <SectionHeading label="Company Overview">Supplying the Nation&apos;s Fertilizers Since <span className="accent">1974</span></SectionHeading>
         <p>Since 1974, NAFAS Bajakimia has managed fertilizer importing, manufacturing, transport and distribution through PPK branches across Malaysia.</p>
@@ -108,23 +108,23 @@ export default function AboutPage() {
     </section>
 
     <section id="visi-misi" className="purpose-section content-section">
-      <Media src="/sites/nafas/figma/purpose-background.png" className="hero-background" />
+      <Media src="/sites/nafas/figma/purpose-background.webp" className="hero-background" />
       <div className="container">
         <div className="purpose-heading"><SectionHeading label="Vision, Mission & Purpose"><span className="accent">Direction</span> and Principles Guiding Our Operations</SectionHeading><p>Our principles guide every decision and action, ensuring our vision, mission and services support the growth and needs of the nation&apos;s agricultural sector.</p></div>
         <div className="purpose-grid">
-          <article className="purpose-card purpose-card-wide"><Media src="/sites/nafas/figma/purpose-wide.png" className="hero-background" /><div><h3>Why We Exist</h3><ul><li>Supporting farmers and agriculture with reliable fertilizer supply.</li><li>Contributing to food security and long-term agricultural growth.</li><li>Backed by the National Farmers Organisation (NAFAS).</li><li>Operating with professionalism and operational excellence.</li></ul></div></article>
-          <article className="purpose-card flag-card purpose-vision"><Media src="/sites/nafas/figma/vision-v31.png" className="hero-background" /><div><h3>Vision</h3><p>A farmers&apos; organisation leading the fertilizer market.</p></div></article>
-          <article className="purpose-card flag-card purpose-mission"><Media src="/sites/nafas/figma/mission-v31.png" className="hero-background" /><div><h3>Mission</h3><p>Offering the Best Products and Services to Customers and Business Partners.</p></div></article>
+          <article className="purpose-card purpose-card-wide"><Media src="/sites/nafas/figma/purpose-wide.webp" className="hero-background" /><div><h3>Why We Exist</h3><ul><li>Supporting farmers and agriculture with reliable fertilizer supply.</li><li>Contributing to food security and long-term agricultural growth.</li><li>Backed by the National Farmers Organisation (NAFAS).</li><li>Operating with professionalism and operational excellence.</li></ul></div></article>
+          <article className="purpose-card flag-card purpose-vision"><Media src="/sites/nafas/figma/vision-v31.webp" className="hero-background" /><div><h3>Vision</h3><p>A farmers&apos; organisation leading the fertilizer market.</p></div></article>
+          <article className="purpose-card flag-card purpose-mission"><Media src="/sites/nafas/figma/mission-v31.webp" className="hero-background" /><div><h3>Mission</h3><p>Offering the Best Products and Services to Customers and Business Partners.</p></div></article>
         </div>
       </div>
     </section>
 
     <section id="carta-organisasi" className="content-section leadership-section">
-      <div className="container"><SectionHeading label="Organisation Chart" center><span className="accent">Leadership</span> Driving Our Operations</SectionHeading><p className="center">NAFAS Bajakimia&apos;s leadership combines strategic, operational and agronomic expertise to achieve shared goals.</p><article className="ceo-panel"><Media src="/sites/nafas/figma/ceo-portrait.png" className="hero-background" alt="Zalifudin bin Md Arshad, Chief Executive Officer" /><div><h3>Chief Executive Officer</h3><p>Zalifudin bin Md Arshad</p></div></article></div>
+      <div className="container"><SectionHeading label="Organisation Chart" center><span className="accent">Leadership</span> Driving Our Operations</SectionHeading><p className="center">NAFAS Bajakimia&apos;s leadership combines strategic, operational and agronomic expertise to achieve shared goals.</p><article className="ceo-panel"><Media src="/sites/nafas/figma/ceo-portrait.webp" className="hero-background" alt="Zalifudin bin Md Arshad, Chief Executive Officer" /><div><h3>Chief Executive Officer</h3><p>Zalifudin bin Md Arshad</p></div></article></div>
       <div className="wide-container department-grid">{departments.map(({ name, image }) => <article className="department-card" key={name}><Media src={`/sites/nafas/figma/${image}`} alt={`Team ${name}`} sizes="(max-width: 767px) 100vw, 20vw" /><h3>{name}</h3></article>)}</div>
     </section>
 
-    <section className="milestone-section content-section"><Media src="/sites/nafas/figma/milestone.png" className="hero-background" /><MilestoneCarousel items={milestones} /></section>
+    <section className="milestone-section content-section"><Media src="/sites/nafas/figma/milestone.webp" className="hero-background" /><MilestoneCarousel items={milestones} /></section>
 
     <section id="fakta-korporat" className="corporate-facts content-section">
       <Media src={asset(83)} className="hero-background" />
